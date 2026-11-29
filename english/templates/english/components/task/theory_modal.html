@@ -30,6 +30,8 @@
             {% elif block.type == "image" %}
                 <img class="theory-image" src="{{ block.src }}" alt="{{ block.alt }}">
             {% endif %}
+        {% empty %}
+            <p class="theory-text">Теорію для цього завдання ще не додано.</p>
         {% endfor %}
     </div>
 
