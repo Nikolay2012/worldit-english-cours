@@ -25,17 +25,13 @@ World IT
             <div id="modulesContainer">
                 
                 {% if modules %}
-                    <!-- 
-                        Умова module.id == 2 — тимчасова, поки не вирішимо, 
-                        як саме блокується модуль 
-                    -->
                     {% for module in modules %}
                         <div class="module-container">
                             <div class="info-labels-container">
                                 <img 
                                 src="{% static 'english/img/info_icons/lock-open-1.svg' %}"
                                 alt="lock">
-                                <p class="module-title" title="Модуль №{{ module.order_number }} {{ module.name }}">
+                                <p class="module-title" title="Модуль №{{ module.id }} {{ module.name }}">
                                     <!-- хотя вместо module.id должен быть order_number, которого нету в модели Module -->
                                     <span class="module-number">Модуль №{{ module.id }}.</span> 
                                     <span class="module-name">{{ module.name }}</span>
@@ -45,7 +41,7 @@ World IT
                             <div class="progress-container">
                                 {% if not is_staff %}
                                     <div class="pill-container">
-                                        <p>{{ module.progress_percent }} %</p>
+                                        <p>{{ module.progress_percent }}%</p>
                                     </div>
                                 {% endif %}
                             </div>
@@ -63,7 +59,7 @@ World IT
                     </div>
                 {% endif %}
             </div>
-            {% if page_obj %}
+            {% if page_obj.has_other_pages %}
                 {% include 'english/components/all_modules/pagination_container.html' with page_obj=page_obj %}
             {% endif %}
         </div>
