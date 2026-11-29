@@ -366,7 +366,17 @@ class TaskRunner(
             kind=step.kind
         )
         
-        return handler.get_step_data(step=step)
+        # Для админа/модератора не используется повтор слов
+        # нету записи прогресса у них, от того нету смысла запускать более сложный алгоритм, 
+        # как у студента
+        if self._is_staff():
+            return handler.get_step_data(step=step)
+        
+        return handler.get_step_data(
+            step=step,
+            seed=f"{self.student.id}:{step.id}",
+            correct_count=self._get_correct_by_step().get(step.id, 0)
+        )
     
     def _is_staff(self) -> bool:
         

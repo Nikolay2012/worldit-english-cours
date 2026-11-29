@@ -84,7 +84,12 @@ class SentenceHandler(StepHandler):
     MAX_VARIANTS_PER_TOKEN = 3
     MAX_VARIANTS = 6
     
-    def get_step_data(self, step: EnglishTaskStep) -> dict:
+    def get_step_data(
+            self, 
+            step: EnglishTaskStep,
+            seed: str | None = None,
+            correct_count: int = 0
+        ) -> dict:
         
         sentence = self._get_sentence(step=step)
         # Получаем токены предложения (его части)

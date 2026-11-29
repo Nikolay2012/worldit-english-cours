@@ -54,9 +54,18 @@ from english.services.step_handlers.base import StepHandler
 
 class QuestionHandler(StepHandler):
     
+    PROMPT_IMAGES_COUNT = 2
+    PROMPT_TEXT_PLAN = ["en", "en", "uk", "uk"]
+    PROMPT_TEXT_KINDS = ["en", "uk"]
+    
     # Реализуем super().get_step_data() 
     # (слово «реализуем» здесь лишь условное, имитируем интерфейсы)
-    def get_step_data(self, step: EnglishTaskStep) -> dict:
+    def get_step_data(
+            self, 
+            step: EnglishTaskStep,
+            seed: str | None = None,
+            correct_count: int = 0
+        ) -> dict:
         
         try:
             question: Question = step.question
@@ -65,27 +74,35 @@ class QuestionHandler(StepHandler):
                 "Питання цього кроку відсутнє"
             ) from error
         
-        prompt = self._get_prompt(question=question)
-        
-        language = "en" if prompt['kind'] == 'image' else "uk"
-        answer_options = self._get_options(
+        prompt_plan = self._get_prompt_plan(
             question=question,
-            language=language
+            seed=seed
+        )
+        variant = prompt_plan[
+            correct_count % len(prompt_plan)
+        ] if seed else prompt_plan[0]
+        
+        # На случай, еесли варианты ответа битые
+        # пример ситации: выпала картинка, но английского правильного варианта нету
+        # никто не будет показвать украинские ответы для картинки
+        # будет в таком случае в вопросе показано английское слово
+        # с украинскими ответами
+        # это логично, и не сбавит сложности при повреждении ответов, 
+        # и задание можно будет пройти
+        data = self._get_variant_data(
+            question=question,
+            variant=variant
+        ) or self._get_variant_data(
+            question=question,
+            variant=("en", None)
         )
         
-        # Если английских вариантов ответа, по каким-то причинам нету, 
-        # во избежание ошибок подтянем текстовый вариант вопроса с украинскими ответами
-        if answer_options is None and language == "en":
-            prompt = {"kind": "text", "text": question.text}
-            answer_options = self._get_options(question=question, language="uk")
-        
-        if answer_options is None:
-            raise ValidationError(
+        if data is None:
+            return ValidationError(
                 "Варіанти відповіді цього кроку пошкоджені або відсутні"
             )
         
-        # КАк и было решено: сервер перемешивает варианты ответа
-        # Для того чтобы исходный порядок нельзя было восстановить на клиенте
+        prompt, answer_options = data
         random.shuffle(answer_options)
         
         return {
@@ -185,29 +202,117 @@ class QuestionHandler(StepHandler):
         
         return options
     
-    def _get_prompt(self, question: Question) -> dict:
+    # Сборка плана вопроса для студента
+    # В заданиях "Слова" должен быть план вопросов: две картинки, два англ. слова, два укр. слова
+    # Чтобы избежать повторов одних и тех же картинок подряд, и сделать прохождение разнообразнее
+    # План записывается в формате: 
+    # [
+    #     ("image", <QuestionImage: order=1>),
+    #     ("en", None),
+    #     ("en", None),
+    #     ("uk", None),
+    #     ("image", <QuestionImage: order=0>),
+    #     ("uk", None),
+    # ]
+    def _get_prompt_plan(
+            self, 
+            question: Question,
+            seed: str | None
+        ) -> dict:
         
-        # Отбираем QuestionImage-ы вопроса
-        # Для того чтобы перемешать изображений (если они есть) с текстом, в случайном порядке
-        images = [
-            image for image in question.images.all()
-            if not image.is_placeholder and image.image
+        random_number_generator = random.Random(seed)
+        images = self._get_prompt_images(
+            question=question
+        )
+        
+        plan = [
+            ("image", image) for image in images
         ]
         
-        # Из вариантов записи вопроса (текстом или картинкой) 
-        # случайно выбираем один из них
-        prompt_choice = random.choice(["text", "text"] + images)
+        plan += [
+            (random_number_generator.choice(self.PROMPT_TEXT_KINDS), None)
+            for i in range(self.PROMPT_IMAGES_COUNT - len(images))
+        ]
         
-        # Если попался текст, то на странице будет отображен текст вопроса
-        if prompt_choice == "text":
+        plan += [(kind, None) for kind in self.PROMPT_TEXT_PLAN]
+        
+        random_number_generator.shuffle(plan)
+        
+        return plan
+    
+    def _get_prompt_images(self, question: Question) -> list:
+        
+        # Выбираем картинки, 
+        # отсортированные в указанном по полю order порядке
+        images = sorted(
+            (
+                image for image in question.images.all()
+                if not image.is_placeholder and image.image
+            ),
+            key=lambda image: image.order
+        )
+        
+        # Отбираем только необходимое количество картинок
+        # на момент написания комментария (29.11.2026) - это 2 картинки
+        return images[:self.PROMPT_IMAGES_COUNT]
+    
+    def _get_variant_data(
+        self,
+        question: Question,
+        variant: tuple
+    ) -> tuple[dict, list[AnswerOption]] | None:
+        
+        kind, image = variant
+        
+        # Если вопрос задан в виде картинки, то запрашиваются ответы на английском
+        if kind == "image":
+            options = self._get_options(
+                question=question, 
+                language="en"
+            )
+            
+            if options is None:
+                return None
+            
+            return {
+                "kind": "image", 
+                "url": image.image.url
+            }, options
+        
+        # Если вопрос задан в виде украинского слова, то запрашиваются ответы на английском
+        if kind == "uk":
+            uk_options = self._get_options(
+                question=question, 
+                language="uk"
+            )
+            
+            options = self._get_options(
+                question=question, 
+                language="en"
+            )
+            
+            if uk_options is None or options is None:
+                return None
+            
+            translation = next(
+                option.text for option in uk_options if option.is_correct
+            )
+            
             return {
                 "kind": "text", 
-                "text": question.text
-            }
+                "text": translation
+            }, options
         
-        # Если попалась картинка, передаем на нее ссылку (media-url)
-        # В браузере, в таком случае, будет отображена картинка
+        # Если вопрос задан в виде английского слова, то запрашиваются ответы на украинском
+        options = self._get_options(
+            question=question, 
+            language="uk"
+        )
+        
+        if options is None:
+            return None
+        
         return {
-            "kind": "image", 
-            "url": prompt_choice.image.url
-        }
+            "kind": "text", 
+            "text": question.text
+        }, options

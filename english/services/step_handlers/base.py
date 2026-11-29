@@ -33,7 +33,13 @@ class StepHandler:
     
     # Метод получения данных шага, если угодно «сериализации»
     # Реализуется QuestioHandler, SentencesHandler и прочими
-    def get_step_data(self, step: EnglishTaskStep) -> dict:
+    def get_step_data(
+            self, 
+            step: EnglishTaskStep,
+            seed: str | None = None,
+            correct_count: int = 0
+        ) -> dict:
+        
         raise NotImplementedError
     
     # Метод анализа предоставленного пользователем (админом/студентом/ментором) ответа
