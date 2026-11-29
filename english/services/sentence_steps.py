@@ -63,6 +63,10 @@
 -Каждое изменение - {"key", "mode", "step_id", "data"}:
     -mode "create" - новое предложение, вызывается .create()
     -mode "edit" - редактирование, вызывается .update() по step_id
+    -mode "delete" - удаление предложения, вызывается .delete() по step_id (без data)
+        -Удалить все предложения пачкой нельзя - для этого «Видалити список»
+        -Если в пачке есть удаление - прогресс студентов задания пересчитывается
+        по оставшимся ответам - метод ._recalculate_progress()
     -data - то же тело, что приходит в SentenceEndpoint
 -Изменения применяются по очереди: новые предложения получают order
 в порядке добавления, регистр первого слова учитывает уже сохранённые в пачке
@@ -73,6 +77,18 @@
 Варианты слов для речень (SentenceWordVariant) этот сервис не меняет:
 они привязаны к заданию и подбираются по токенам предложения при прохождении
 
+Удаление предложения - метод .delete():
+-Проверяет, что шаг есть в этом задании
+-Сбрасывает current_step у студентов, которым это предложение сейчас показано
+-Удаляет шаг: Sentence, SentenceToken и ответы студентов удаляются каскадом
+
+Пересчёт прогресса - метод ._recalculate_progress():
+-Для всех студентов с записью прогресса по заданию
+-correct_count - правильные ответы по шагам, не больше required на шаг
+-answered_count - все ответы студента в задании
+-Статус только повышается: если после удаления пройдены все оставшиеся предложения -
+задание засчитывается
+
 .create() и .update() возвращают полный список предложений задания
 
 Из ошибок, могут подниматься:
@@ -81,16 +97,23 @@
 вариант не совпадает с остальными предложениями задания,
 некорректные пропуски или вставки, вставки не по порядку,
 в задании ещё нет предложений (при создании) или нет предложений с пропусками (при предпросмотре),
-некорректные данные изменений или неизвестный mode (в .save_batch())
+некорректные данные изменений или неизвестный mode (в .save_batch()),
+некорректные данные изменений, неизвестный mode или некорректный id речення (в .save_batch()),
+попытка удалить все предложения задания (в .save_batch())
 """
 
 from django.conf import settings
 from django.db import transaction
 from django.db.models import Max
+from django.db.models.aggregates import Count
+from django.utils import timezone
 
 from english.models.english_task import EnglishTask
 from english.models.sentence import Sentence
+from english.models.student_answer import StudentAnswer
+from english.models.student_progress import StudentProgress
 from english.services.exceptions import NotFoundError, ValidationError
+from english.services.progress import EnglishProgressService
 from english.services.task_importers.sentence import SentenceImporter
 from english.services.sentence_text import join_tokens, tokenize
 
@@ -287,19 +310,6 @@ class SentenceStepService(SentenceImporter):
             
             if first_word_gap is None:
                 first_word_gap = position in gaps
-            
-            # if index in zero_gaps:
-            #     template_tokens.append(self.GAP_MARKER)
-            #     answers.append(self.ZERO_ARTICLE)
-            
-            # if index == len(tokens):
-            #     break
-            
-            # if index in gaps:
-            #     template_tokens.append(self.GAP_MARKER)
-            #     answers.append(tokens[index])
-            # else:
-            #     template_tokens.append(tokens[index])
         
         parsed["answer"] = join_tokens(sentence_tokens)
         parsed["template"] = join_tokens(template_tokens)
@@ -454,46 +464,142 @@ class SentenceStepService(SentenceImporter):
         if not isinstance(changes, list) or not changes:
             raise ValidationError("Некоректні дані змін")
         
+        task = self._get_sentence_task(task_id=task_id)
+        
         with transaction.atomic():
             for change in changes:
                 
                 # Объект изменений и данные, указанные в нём, 
                 # должны быть в формате словаря
-                if not isinstance(change, dict) or \
-                    not isinstance(change.get("data"), dict):
-                        raise ValidationError("Некоректні дані змін")
+                if not isinstance(change, dict):
+                    raise ValidationError("Некоректні дані змін")
                 
-                data = change["data"]
-                
-                try:
-                    self._save_batch_change(
-                        task_id=task_id,
-                        change=change,
-                        data=data
-                    )
-                except ValidationError as error:
-                    raise ValidationError(
-                        f"«{data.get('answer', '')}»: {error.message}"
-                    ) from error
+                self._save_batch_change(
+                    task_id=task_id,
+                    change=change
+                )
+            
+            if not task.steps.exists():
+                raise ValidationError(
+                    "Не можна видалити всі речення. Скористайтеся «Видалити список»"
+                )
+            
+            # При удалении предложений запускаем перезапись прогресса
+            if any(change.get("mode") == "delete" for change in changes):
+                self._recalculate_progress(task=task)
     
     def _save_batch_change(
         self,
         task_id: int,
-        change: dict,
-        data: dict
+        change: dict
     ):
         
         mode = change.get("mode")
         
-        if mode == "create":
-            self.create(
-                task_id=task_id, 
-                data=data)
-        elif mode == "edit":
-            self.update(
+        if mode in ("edit", "delete") and type(change.get("step_id")) != int:
+            raise ValidationError(
+                "Некоректний id речення"
+            )
+        
+        if mode == "delete":
+            self.delete(
                 task_id=task_id,
-                data=data,
                 step_id=change.get("step_id")
             )
-        else:
-            raise ValidationError("Невідомий тип зміни")
+            return
+        
+        data = change.get("data")
+        
+        if not isinstance(data, dict):
+            raise ValidationError(
+                "Некоректні дані змін"
+            )
+        
+        try:
+            if mode == "create":
+                self.create(
+                    task_id=task_id, 
+                    data=data)
+            elif mode == "edit":
+                self.update(
+                    task_id=task_id,
+                    data=data,
+                    step_id=change.get("step_id")
+                )
+            else:
+                raise ValidationError("Невідомий тип зміни")
+        
+        except ValidationError as error:
+            raise ValidationError(
+                f"«{data.get('answer', '')}»: {error.message}"
+            ) from error
+    
+    def delete(self, task_id: int, step_id: int):
+        
+        task = self._get_sentence_task(task_id=task_id)
+        step = task.steps.filter(pk=step_id).first()
+        
+        if step is None:
+            raise NotFoundError(
+                "Речення не знайдено в цьому завданні"
+            )
+        
+        StudentProgress.objects.filter(
+            current_step=step
+        ).update(current_step=None)
+        
+        step.delete()
+    
+    def _recalculate_progress(self, task: EnglishTask):
+        
+        required = EnglishProgressService.get_required_correct_answers(task.type)
+        steps_count = task.steps.count()
+        
+        correct_by_student = {}
+        
+        correct_rows = StudentAnswer.objects.filter(
+            step__task=task,
+            is_correct=True
+        ).values(
+            "student_id", "step_id"
+        ).annotate(
+            correct=Count("id")
+        )
+        
+        for row in correct_rows:
+            correct_by_student[row["student_id"]] = (
+                correct_by_student.get(row["student_id"], 0)
+                + min(row["correct"], required)
+            )
+        
+        answered_by_student = dict(
+            StudentAnswer.objects.filter(
+                step__task=task
+            ).values(
+                "student_id"
+            ).annotate(
+                answered=Count("id")
+            ).values_list(
+                "student_id", "answered"
+            )
+        )
+        
+        progresses = list(
+            StudentProgress.objects.select_for_update().filter(task=task)
+        )
+        now = timezone.now()
+        
+        for progress in progresses:
+            progress.correct_count = correct_by_student.get(progress.student_id, 0)
+            progress.answered_count = answered_by_student.get(progress.student_id, 0)
+            
+            if progress.status != "completed" and \
+                progress.correct_count >= steps_count * required:
+                
+                progress.status = "completed"
+                progress.completed_at = now
+        
+        StudentProgress.objects.bulk_update(
+            progresses,
+            ["correct_count", "answered_count", "status", "completed_at"]
+        )

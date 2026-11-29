@@ -63,10 +63,6 @@ if (sentencesPanel) {
                 return;
             }
 
-            // временно
-            console.log(buildSentencesBatchData());
-            return;
-
             saveSentencesPanelButton.disabled = true;
 
             try {
