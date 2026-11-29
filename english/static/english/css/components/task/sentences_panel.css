@@ -3,7 +3,7 @@
 }
 
 .sentences-panel-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: auto 1fr;
     max-height: none;
 }
 
@@ -26,4 +26,9 @@
 .sentences-panel-row.is-changed .sentences-panel-text::after {
     content: " •";
     color: #F98232;
+}
+
+.sentences-panel-number {
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
 }

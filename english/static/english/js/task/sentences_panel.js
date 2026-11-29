@@ -159,19 +159,29 @@ function renderSentencesPanel() {
 
     list.className = "words-panel-list";
 
+    // номер предложения, который будет отображен в интерфейсе
+    let number = 0;
+
     for (const sentence of sentencesPanelData) {
         const key = String(sentence.step_id);
+
+        number++;
 
         list.append(createSentencesPanelRow(
             key,
             sentence,
-            pendingSentenceChanges.get(key)
+            pendingSentenceChanges.get(key),
+            number
         ));
     }
 
     for (const [key, change] of pendingSentenceChanges) {
         if (change.mode === "create") {
-            list.append(createSentencesPanelRow(key, null, change));
+            number++;
+
+            list.append(
+                createSentencesPanelRow(key, null, change, number)
+        );
         }
     }
 
@@ -191,9 +201,11 @@ function renderSentencesPanel() {
     }
 }
 
-function createSentencesPanelRow(key, sentence, change) {
+function createSentencesPanelRow(key, sentence, change, number) {
     const row = sentencesPanelRowTemplate.content.firstElementChild.cloneNode(true);
     const text = row.querySelector(".sentences-panel-text");
+
+    row.querySelector(".sentences-panel-number").textContent = `${number}.`;
 
     if (change) {
         if (change.parts) {
