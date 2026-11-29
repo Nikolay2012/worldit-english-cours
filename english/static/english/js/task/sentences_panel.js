@@ -63,6 +63,10 @@ if (sentencesPanel) {
                 return;
             }
 
+            // временно
+            console.log(buildSentencesBatchData());
+            return;
+
             saveSentencesPanelButton.disabled = true;
 
             try {
@@ -88,6 +92,16 @@ if (sentencesPanel) {
                 return;
             }
 
+            const deleteButton = event.target.closest(".sentences-panel-delete");
+
+            if (deleteButton) {
+                editingSentenceKey = deleteButton.closest(
+                    ".sentences-panel-row"
+                ).dataset.sentenceKey;
+                openUploadCsvFromSentencesPanel("delete-sentence");
+                return;
+            }
+
             const row = event.target.closest(".sentences-panel-row.is-editable");
 
             if (!row) {
@@ -109,7 +123,12 @@ if (sentencesPanel) {
             const change = event.detail?.change;
 
             if (change && editingSentenceKey) {
-                pendingSentenceChanges.set(editingSentenceKey, change);
+                if (change.mode === "delete") {
+                    applySentenceDelete(editingSentenceKey);
+                } else {
+                    pendingSentenceChanges.set(editingSentenceKey, change);
+                }
+
                 renderSentencesPanel();
             }
 
@@ -164,13 +183,18 @@ function renderSentencesPanel() {
 
     for (const sentence of sentencesPanelData) {
         const key = String(sentence.step_id);
+        const change = pendingSentenceChanges.get(key);
+
+        if (change?.mode === "delete") {
+            continue;
+        }
 
         number++;
 
         list.append(createSentencesPanelRow(
             key,
             sentence,
-            pendingSentenceChanges.get(key),
+            change,
             number
         ));
     }
@@ -243,17 +267,35 @@ function buildSentencesBatchData() {
     const changes = [];
 
     for (const [key, change] of pendingSentenceChanges) {
-        changes.push({
+        const item = {
             key: key,
             mode: change.mode,
-            step_id: change.stepId,
-            data: change.data
-        });
+            step_id: change.stepId
+        };
+
+        if (change.data) {
+            item.data = change.data;
+        }
+
+        changes.push(item);
     }
 
     return {
         changes: changes
     };
+}
+
+function applySentenceDelete(key) {
+
+    if (key.startsWith("new-")) {
+        pendingSentenceChanges.delete(key);
+        return;
+    }
+
+    pendingSentenceChanges.set(key, {
+        mode: "delete",
+        stepId: sentencesPanelByKey.get(key).sentence.step_id
+    });
 }
 
 // запрос на получение прогресса по предложениям

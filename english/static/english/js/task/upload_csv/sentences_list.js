@@ -5,10 +5,21 @@ const sentencePromptInput = document.getElementById("sentencePromptInput");
 const saveSentenceButton = document.getElementById("saveSentenceButton");
 
 const confirmSentenceButton = document.getElementById("confirmSentenceButton");
+const cancelDeleteSentenceButton = document.getElementById("cancelDeleteSentenceButton");
+const confirmDeleteSentenceButton = document.getElementById("confirmDeleteSentenceButton");
 
+const DELETE_SENTENCE_TITLE = "Видалити речення?";
 const SENTENCES_LIST_TITLE = "Список речень";
 const sentencesByStepId = new Map();
 
+
+cancelDeleteSentenceButton.addEventListener("click", () => {
+    returnToSentencesPanel();
+});
+
+confirmDeleteSentenceButton.addEventListener("click", () => {
+    returnToSentencesPanel({mode: "delete"});
+});
 
 document.addEventListener("uploadCsvImported", (event) => {
     renderSentencesList(event.detail.data);
@@ -273,6 +284,13 @@ function openUploadCsvFromSentencesPanel(mode, options = {}) {
     );
     
     setUploadCsvList(true);
+
+    if (mode === "delete-sentence") {
+        uploadCsvModal.classList.add("is-confirm-delete-sentence");
+        uploadCsvTitle.textContent = DELETE_SENTENCE_TITLE;
+        openModal(uploadCsvModal);
+        return;
+    }
 
     if (mode === "delete") {
         setUploadCsvConfirmDelete(true);

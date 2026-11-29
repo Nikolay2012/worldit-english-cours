@@ -217,6 +217,15 @@
             </p>
         </div>
 
+        {% if task.type == "sentences" %}
+            <div class="upload-csv-confirm-delete-sentence">
+                <p class="upload-csv-confirm-text">
+                    Чи впевнені ви у тому, що бажаєте видалити це речення?
+                    Після видалення, неможливо буде відновити речення
+                </p>
+            </div>
+        {% endif %}
+
         <div class="upload-csv-word-form" id="uploadCsvWordForm">
             <div class="upload-csv-field">
                 <label class="upload-csv-field-label" for="wordInput">Слово</label>
@@ -307,6 +316,15 @@
                 </button>
                 <button type="button" class="button upload-csv-confirm" id="saveSentenceGapsButton" disabled>
                     Зберегти
+                </button>
+            </div>
+
+            <div class="upload-csv-actions upload-csv-delete-sentence-actions">
+                <button type="button" class="button upload-csv-cancel" id="cancelDeleteSentenceButton">
+                    Скасувати
+                </button>
+                <button type="button" class="button upload-csv-confirm" id="confirmDeleteSentenceButton">
+                    Видалити
                 </button>
             </div>
         {% endif %}

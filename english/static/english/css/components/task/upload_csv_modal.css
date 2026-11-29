@@ -203,6 +203,60 @@
     display: flex;
 }
 
+#uploadCsvModal .upload-csv-sentence-form,
+#uploadCsvModal .upload-csv-sentence-gaps,
+#uploadCsvModal .upload-csv-sentence-actions,
+#uploadCsvModal .upload-csv-sentence-gaps-actions,
+#uploadCsvModal .sentence-build-only,
+#uploadCsvModal .sentence-fill-only {
+    display: none;
+}
+
+#uploadCsvModal.is-sentence-form .upload-csv-list,
+#uploadCsvModal.is-sentence-form .upload-csv-list-actions,
+#uploadCsvModal.is-sentence-gaps .upload-csv-list,
+#uploadCsvModal.is-sentence-gaps .upload-csv-list-actions {
+    display: none;
+}
+
+#uploadCsvModal.is-sentence-form .upload-csv-sentence-form,
+#uploadCsvModal.is-sentence-gaps .upload-csv-sentence-gaps {
+    display: flex;
+}
+
+#uploadCsvModal.is-sentence-form .upload-csv-sentence-actions,
+#uploadCsvModal.is-sentence-gaps .upload-csv-sentence-gaps-actions {
+    display: flex;
+}
+
+#uploadCsvModal:not(.is-fill-sentences) .upload-csv-hint.sentence-build-only,
+#uploadCsvModal.is-fill-sentences .upload-csv-hint.sentence-fill-only {
+    display: block;
+}
+
+#uploadCsvModal:not(.is-fill-sentences) .button.sentence-build-only,
+#uploadCsvModal.is-fill-sentences .button.sentence-fill-only {
+    display: flex;
+}
+
+#uploadCsvModal .upload-csv-confirm-delete-sentence,
+#uploadCsvModal .upload-csv-delete-sentence-actions {
+    display: none;
+}
+
+#uploadCsvModal.is-confirm-delete-sentence .upload-csv-list,
+#uploadCsvModal.is-confirm-delete-sentence .upload-csv-list-actions {
+    display: none;
+}
+
+#uploadCsvModal.is-confirm-delete-sentence .upload-csv-confirm-delete-sentence {
+    display: block;
+}
+
+#uploadCsvModal.is-confirm-delete-sentence .upload-csv-delete-sentence-actions {
+    display: flex;
+}
+
 .upload-csv-confirm-text {
     margin: 0;
     color: var(--text-fg-primary);
@@ -237,6 +291,33 @@
 .words-category-header .collapse-button {
     grid-column: 3;
     justify-self: end;
+}
+
+.words-category-body {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows 0.25s ease;
+}
+
+.words-category-body-inner {
+    overflow: hidden;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 16px;
+}
+
+.words-category.collapsed .words-category-body {
+    grid-template-rows: 0fr;
+}
+
+.words-category .collapse-button img {
+    transition: transform 0.25s ease;
+}
+
+.words-category.collapsed .collapse-button img {
+    transform: rotate(180deg);
 }
 
 .words-list {
@@ -449,10 +530,6 @@
     object-fit: contain;
 }
 
-.dark-body #uploadCsvModal .upload-csv-image-preview {
-    filter: none;
-}
-
 .upload-csv-image-delete {
     position: absolute;
     top: 0;
@@ -529,42 +606,6 @@
     text-underline-offset: 4px;
 }
 
-#uploadCsvModal .upload-csv-sentence-form,
-#uploadCsvModal .upload-csv-sentence-gaps,
-#uploadCsvModal .upload-csv-sentence-actions,
-#uploadCsvModal .upload-csv-sentence-gaps-actions,
-#uploadCsvModal .sentence-build-only,
-#uploadCsvModal .sentence-fill-only {
-    display: none;
-}
-
-#uploadCsvModal.is-sentence-form .upload-csv-list,
-#uploadCsvModal.is-sentence-form .upload-csv-list-actions,
-#uploadCsvModal.is-sentence-gaps .upload-csv-list,
-#uploadCsvModal.is-sentence-gaps .upload-csv-list-actions {
-    display: none;
-}
-
-#uploadCsvModal.is-sentence-form .upload-csv-sentence-form,
-#uploadCsvModal.is-sentence-gaps .upload-csv-sentence-gaps {
-    display: flex;
-}
-
-#uploadCsvModal.is-sentence-form .upload-csv-sentence-actions,
-#uploadCsvModal.is-sentence-gaps .upload-csv-sentence-gaps-actions {
-    display: flex;
-}
-
-#uploadCsvModal:not(.is-fill-sentences) .upload-csv-hint.sentence-build-only,
-#uploadCsvModal.is-fill-sentences .upload-csv-hint.sentence-fill-only {
-    display: block;
-}
-
-#uploadCsvModal:not(.is-fill-sentences) .button.sentence-build-only,
-#uploadCsvModal.is-fill-sentences .button.sentence-fill-only {
-    display: flex;
-}
-
 .upload-csv-sentence-form,
 .upload-csv-sentence-gaps {
     flex-direction: column;
@@ -583,10 +624,15 @@
 .sentence-gaps-preview {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 4px 12px;
     padding: 24px 32px;
     border-radius: 8px;
     background-color: #F0E8E7;
+}
+
+#uploadCsvModal .sentence-gaps-preview {
+    align-content: center;
 }
 
 .sentence-gap-token {
@@ -610,28 +656,38 @@
     border-bottom-color: var(--text-main);
 }
 
-.sentence-gaps-preview {
-    align-items: center;
+.sentence-gap-token:disabled {
+    cursor: default;
 }
 
-.dark-body .sentence-gaps-preview {
-    background-color: rgba(255, 255, 255, 0.06);
+.sentence-gap-token:disabled:hover {
+    border-bottom-color: transparent;
 }
 
-.dark-body .sentence-gap-token {
-    color: white;
+.sentence-inserted-mark,
+.sentence-zero-gap {
+    color: var(--text-main);
 }
 
-.dark-body .sentence-gap-token:hover {
-    border-bottom-color: #757aa4;
+.sentence-inserted-mark:hover,
+.sentence-zero-gap:hover {
+    border-bottom-color: transparent;
+    opacity: 0.7;
 }
 
-.dark-body .sentence-gap-token.is-gap {
-    border-bottom-color: white;
+.sentence-insert-slot {
+    width: 20px;
+    height: 36px;
+    margin: 0 -12px;
+    padding: 0;
+    flex-shrink: 0;
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
 }
 
-.dark-body .sentence-row:hover {
-    background-color: rgba(255, 255, 255, 0.06);
+#uploadCsvModal .sentence-gaps-palette .sentence-token.is-selected {
+    border-color: #0D133F;
 }
 
 .dark-body #uploadCsvModal .closeModal {
@@ -723,6 +779,10 @@
     border-color: white;
 }
 
+.dark-body #uploadCsvModal .upload-csv-image-preview {
+    filter: none;
+}
+
 .dark-body .upload-csv-image-delete {
     background-color: var(--bg-primary);
     border-color: #FAF8FF;
@@ -736,78 +796,37 @@
     filter: invert(100%) sepia(21%) saturate(222%) hue-rotate(211deg) brightness(105%) contrast(101%);
 }
 
-.words-category-body {
-    display: grid;
-    grid-template-rows: 1fr;
-    transition: grid-template-rows 0.25s ease;
+.dark-body .sentence-row:hover {
+    background-color: rgba(255, 255, 255, 0.06);
 }
 
-.words-category-body-inner {
-    overflow: hidden;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    padding-top: 16px;
+.dark-body .sentence-gaps-preview {
+    background-color: rgba(255, 255, 255, 0.06);
 }
 
-.words-category.collapsed .words-category-body {
-    grid-template-rows: 0fr;
+.dark-body .sentence-gap-token {
+    color: white;
 }
 
-.words-category .collapse-button img {
-    transition: transform 0.25s ease;
+.dark-body .sentence-gap-token:hover {
+    border-bottom-color: #757aa4;
 }
 
-.words-category.collapsed .collapse-button img {
-    transform: rotate(180deg);
-}
-
-#uploadCsvModal .sentence-gaps-preview {
-    align-content: center;
-}
-
-.sentence-gap-token:disabled {
-    cursor: default;
-}
-
-.sentence-gap-token:disabled:hover {
+.dark-body .sentence-gap-token:disabled:hover {
     border-bottom-color: transparent;
 }
 
-.sentence-inserted-mark,
-.sentence-zero-gap {
-    color: var(--text-main);
-}
-
-.sentence-inserted-mark:hover,
-.sentence-zero-gap:hover {
-    border-bottom-color: transparent;
-    opacity: 0.7;
-}
-
-.sentence-insert-slot {
-    width: 20px;
-    height: 36px;
-    margin: 0 -12px;
-    padding: 0;
-    flex-shrink: 0;
-    border: none;
-    background-color: transparent;
-    cursor: pointer;
-}
-
-#uploadCsvModal .sentence-gaps-palette .sentence-token.is-selected {
-    border-color: #0D133F;
-}
-
-.dark-body #uploadCsvModal .sentence-gaps-palette .sentence-token.is-selected {
-    border-color: #F98232;
+.dark-body .sentence-gap-token.is-gap {
+    border-bottom-color: white;
 }
 
 .dark-body .sentence-inserted-mark,
 .dark-body .sentence-zero-gap {
     color: var(--text-main);
+}
+
+.dark-body #uploadCsvModal .sentence-gaps-palette .sentence-token.is-selected {
+    border-color: #F98232;
 }
 
 @media (max-width: 750px) {
@@ -824,6 +843,14 @@
 
     .upload-csv-dropzone {
         padding: 28px 16px;
+    }
+
+    .upload-csv-dropzones {
+        grid-template-columns: 1fr;
+    }
+
+    .upload-csv-dropzone.has-file {
+        height: 100%;
     }
 
     .word-progress {
@@ -850,16 +877,8 @@
     .sentence-gap-token {
         font-size: 1.5rem;
     }
-    
-    .upload-csv-dropzones {
-        grid-template-columns: 1fr;
-    }
 
     .sentence-insert-slot {
         height: 28px;
-    }
-
-    .upload-csv-dropzone.has-file {
-        height: 100%;
     }
 }

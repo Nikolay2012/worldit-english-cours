@@ -90,7 +90,8 @@ function resetUploadCsvModal() {
     uploadCsvModal.classList.remove(
         "is-confirm-delete", "is-create-word", 
         "is-edit-word", "is-sentence-form", 
-        "is-sentence-gaps", "is-fill-sentences"
+        "is-sentence-gaps", "is-fill-sentences",
+        "is-confirm-delete-sentence"
     );
     confirmDeleteListButton.disabled = false;
 
