@@ -17,5 +17,6 @@ admin.site.register([
     Video,
     WordCategory,
     QuestionImage,
-    SentenceWordVariant
+    SentenceWordVariant,
+    TheoryImage
 ])
