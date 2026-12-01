@@ -203,6 +203,19 @@
     display: flex;
 }
 
+#uploadCsvModal .upload-csv-word-delete {
+    display: none;
+}
+
+#uploadCsvModal.is-edit-word .upload-csv-word-delete {
+    display: flex;
+}
+
+.upload-csv-word-delete img {
+    width: 16px;
+    height: 16px;
+}
+
 #uploadCsvModal .upload-csv-sentence-form,
 #uploadCsvModal .upload-csv-sentence-gaps,
 #uploadCsvModal .upload-csv-sentence-actions,
@@ -690,6 +703,10 @@
     border-color: #0D133F;
 }
 
+.dark-body .upload-csv-word-delete img {
+    filter: invert(100%) sepia(21%) saturate(222%) hue-rotate(211deg) brightness(105%) contrast(101%);
+}
+
 .dark-body #uploadCsvModal .closeModal {
     filter: invert(100%) sepia(21%) saturate(222%) hue-rotate(211deg) brightness(105%) contrast(101%);
 }
@@ -880,5 +897,9 @@
 
     .sentence-insert-slot {
         height: 28px;
+    }
+
+    #uploadCsvModal .upload-csv-word-actions {
+        flex-wrap: wrap;
     }
 }

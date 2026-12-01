@@ -243,3 +243,19 @@ bindDropzoneDrop(uploadCsvDropzone, uploadCsvInput);
 if (uploadCsvVariantsDropzone) {
     bindDropzoneDrop(uploadCsvVariantsDropzone, uploadCsvVariantsInput);
 }
+
+deleteWordButton.addEventListener("click", () => {
+
+    if (isOpenedFromWordsPanel) {
+        returnToWordsPanel({
+            mode: "delete",
+            stepId: wordFormState.stepId
+        });
+        return;
+    }
+
+    // временно
+    console.log({
+        step_id: wordFormState.stepId
+    });
+});

@@ -81,6 +81,10 @@ if (wordsPanel && openWordsPanelButton) {
                 return;
             }
 
+            // временно
+            console.log(JSON.parse(buildWordsBatchFormData().get("changes")));
+            return;
+
             saveWordsPanelButton.disabled = true;
 
             try {
@@ -96,7 +100,12 @@ if (wordsPanel && openWordsPanelButton) {
             const change = event.detail?.change;
 
             if (change && editingWordKey) {
-                pendingWordChanges.set(editingWordKey, change);
+                if (change.mode === "delete") {
+                    applyWordDelete(editingWordKey);
+                } else {
+                    pendingWordChanges.set(editingWordKey, change);
+                }
+
                 renderWordsProgress();
             }
 
@@ -148,7 +157,13 @@ function renderWordsProgress() {
         }
 
         for (const word of category.words) {
-            const change = pendingWordChanges.get(String(word.step_id));
+            const change = pendingWordChanges.get(
+                String(word.step_id)
+            );
+
+            if (change?.mode === "delete") {
+                continue;
+            }
 
             list.append(createWordsPanelRow(
                 String(word.step_id),
@@ -226,6 +241,17 @@ function buildWordsBatchFormData() {
     const changes = [];
 
     for (const [key, change] of pendingWordChanges) {
+        
+        if (change.mode === "delete") {
+            changes.push({
+                key: key,
+                mode: "delete",
+                step_id: change.stepId
+            });
+
+            continue;
+        }
+
         const removedImages = [];
 
         change.imageStates.forEach((state, order) => {
@@ -252,6 +278,19 @@ function buildWordsBatchFormData() {
     formData.append("changes", JSON.stringify(changes));
 
     return formData;
+}
+
+function applyWordDelete(key) {
+
+    if (key.startsWith("new-")) {
+        pendingWordChanges.delete(key);
+        return;
+    }
+
+    pendingWordChanges.set(key, {
+        mode: "delete",
+        stepId: Number(key)
+    });
 }
 
 async function wordsProgressRequest(url) {

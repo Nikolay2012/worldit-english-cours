@@ -23,3 +23,4 @@ const modalCover = document.getElementById("modalCover");
 const uploadCsvVariantsInput = document.getElementById("uploadCsvVariantsInput");
 const uploadCsvVariantsDropzone = document.getElementById("uploadCsvVariantsDropzone");
 const uploadCsvVariantsFileName = document.getElementById("uploadCsvVariantsFileName");
+const deleteWordButton = document.getElementById("deleteWordButton");
