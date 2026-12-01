@@ -244,7 +244,7 @@ if (uploadCsvVariantsDropzone) {
     bindDropzoneDrop(uploadCsvVariantsDropzone, uploadCsvVariantsInput);
 }
 
-deleteWordButton.addEventListener("click", () => {
+deleteWordButton.addEventListener("click", async () => {
 
     if (isOpenedFromWordsPanel) {
         returnToWordsPanel({
@@ -254,8 +254,18 @@ deleteWordButton.addEventListener("click", () => {
         return;
     }
 
-    // временно
-    console.log({
-        step_id: wordFormState.stepId
-    });
+    deleteWordButton.disabled = true;
+
+    try {
+        const responseData = await wordDeleteRequest(
+            uploadCsvModal.dataset.deleteWordUrl.replace(/\/0\/delete\/$/, `/${wordFormState.stepId}/delete/`)
+        );
+
+        renderWordsList(responseData.data);
+        closeWordForm();
+    } catch (error) {
+        showMessage(error.message);
+    } finally {
+        deleteWordButton.disabled = false;
+    };
 });

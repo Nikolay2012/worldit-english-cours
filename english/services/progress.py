@@ -46,10 +46,12 @@ EnglishProgressService(student).get_course_percent() - процент курса
 Все методы возвращают int от 0 до 100
 """
 
+from django.utils import timezone
 from django.conf import settings
 from django.db.models import F
 from django.db.models.aggregates import Count
 from english.models.english_task import EnglishTask
+from english.models.student_answer import StudentAnswer
 from english.models.student_progress import StudentProgress
 from users.models import Student
 
@@ -75,6 +77,61 @@ class EnglishProgressService:
         ) -> int:
         
         return cls.REQUIRED_CORRECT_ANSWERS.get(task_type, 1)
+    
+    @classmethod
+    def recalculate_task_progress(cls, task) -> None:
+        
+        required = cls.get_required_correct_answers(task.type)
+        steps_count = task.steps.count()
+        
+        correct_by_student = {}
+        
+        correct_rows = StudentAnswer.objects.filter(
+            step__task=task,
+            is_correct=True
+        ).values(
+            "student_id", "step_id"
+        ).annotate(
+            correct=Count("id")
+        )
+        
+        for row in correct_rows:
+            correct_by_student[row["student_id"]] = (
+                correct_by_student.get(row["student_id"], 0)
+                + min(row["correct"], required)
+            )
+        
+        answered_by_student = dict(
+            StudentAnswer.objects.filter(
+                step__task=task
+            ).values(
+                "student_id"
+            ).annotate(
+                answered=Count("id")
+            ).values_list(
+                "student_id", "answered"
+            )
+        )
+        
+        progresses = list(
+            StudentProgress.objects.select_for_update().filter(task=task)
+        )
+        now = timezone.now()
+        
+        for progress in progresses:
+            progress.correct_count = correct_by_student.get(progress.student_id, 0)
+            progress.answered_count = answered_by_student.get(progress.student_id, 0)
+            
+            if progress.status != "completed" and \
+                progress.correct_count >= steps_count * required:
+                
+                progress.status = "completed"
+                progress.completed_at = now
+        
+        StudentProgress.objects.bulk_update(
+            progresses,
+            ["correct_count", "answered_count", "status", "completed_at"]
+        )
     
     def get_task_percent(
         self, 

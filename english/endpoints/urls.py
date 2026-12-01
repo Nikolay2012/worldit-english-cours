@@ -15,6 +15,7 @@ from english.endpoints.word import WordEndpoint
 from english.endpoints.words_batch import WordsBatchEndpoint
 from english.endpoints.words_progress import WordsProgressEndpoint
 from english.endpoints.sentence_preview import SentencePreviewEndpoint
+from english.endpoints.word_delete import WordDeleteEndpoint
 
 app_name = "api"
 
@@ -89,5 +90,10 @@ urlpatterns = [
         "tasks/<int:task_id>/sentences/batch/",
         SentencesBatchEndpoint.as_view(),
         name="api_sentences_batch"
-    )
+    ),
+    path(
+        "tasks/<int:task_id>/words/<int:step_id>/delete/",
+        WordDeleteEndpoint.as_view(),
+        name="api_delete_word"
+    ),
 ]

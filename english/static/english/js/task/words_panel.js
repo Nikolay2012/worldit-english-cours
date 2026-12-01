@@ -81,10 +81,6 @@ if (wordsPanel && openWordsPanelButton) {
                 return;
             }
 
-            // временно
-            console.log(JSON.parse(buildWordsBatchFormData().get("changes")));
-            return;
-
             saveWordsPanelButton.disabled = true;
 
             try {

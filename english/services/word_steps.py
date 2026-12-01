@@ -79,6 +79,9 @@ from english.models.question import Question
 from english.models.word_category import WordCategory
 from english.services.exceptions import NotFoundError, ValidationError
 from english.services.task_importers.word import WordImporter
+from english.models.question_image import QuestionImage
+from english.models.student_progress import StudentProgress
+from english.services.progress import EnglishProgressService
 
 
 class WordStepService(WordImporter):
@@ -459,9 +462,23 @@ class WordStepService(WordImporter):
         except (TypeError, json.JSONDecodeError) as error:
             raise ValidationError("Некоректні дані змін") from error
         
+        task = self._get_task(task_id=task_id)
+        has_deletes = False
+        
         with transaction.atomic():
             for change in changes:
                 key = change.get("key")
+                
+                if change.get("mode") == "delete":
+                    if type(change.get("step_id")) != int:
+                        raise ValidationError("Некоректний id слова")
+                    
+                    self._delete_step(
+                        task=task,
+                        step_id=change["step_id"]
+                    )
+                    has_deletes = True
+                    continue
                 
                 data = {
                     "word": change.get("word", ""),
@@ -494,3 +511,50 @@ class WordStepService(WordImporter):
                     raise ValidationError(
                         f"«{data['word']}»: {error.message}"
                     ) from error
+            
+            self._validate_has_steps(task=task)
+            
+            if has_deletes:
+                EnglishProgressService.recalculate_task_progress(task=task)
+    
+    def delete(self, task_id: int, step_id: int) -> list[dict]:
+        
+        task = self._get_task(task_id=task_id)
+        with transaction.atomic():
+            self._delete_step(task=task, step_id=step_id)
+            self._validate_has_steps(task=task)
+            
+            EnglishProgressService.recalculate_task_progress(task=task)
+        
+        return self._get_words_list(task=task)
+    
+    def _delete_step(self, task: EnglishTask, step_id: int):
+        
+        step = self._get_step(task=task, step_id=step_id)
+        
+        image_names = list(
+            QuestionImage.objects.filter(
+                question__step=step,
+                is_placeholder=False
+            ).exclude(
+                image=""
+            ).values_list("image", flat=True)
+        )
+        
+        StudentProgress.objects.filter(
+            current_step=step
+        ).update(current_step=None)
+        
+        step.delete()
+        
+        # закрытие транзакции из метода delete
+        transaction.on_commit(
+            lambda: self._delete_files(image_names)
+        )
+    
+    def _validate_has_steps(self, task: EnglishTask):
+        
+        if not task.steps.exists():
+            raise ValidationError(
+                "Не можна видалити всі слова. Скористайтеся «Видалити список»"
+            )

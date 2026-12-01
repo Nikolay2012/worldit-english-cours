@@ -10,6 +10,7 @@
     {% if task.type == "words" %}
         data-create-word-url="{% url 'english:api:api_create_word' task.id %}"
         data-update-word-url="{% url 'english:api:api_update_word' task.id 0 %}"
+        data-delete-word-url="{% url 'english:api:api_delete_word' task.id 0 %}"
     {% endif %}
     {% if task.type == "sentences" %}
         data-create-sentence-url="{% url 'english:api:api_create_sentence' task.id %}"
