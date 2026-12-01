@@ -18,7 +18,7 @@ World IT
     {% endif %}
     {% if task.type == "sentences" %}
         <link rel="stylesheet" href="{% static 'english/css/components/task/steps/sentence.css' %}">
-        <link rel="stylesheet" href="{% static 'english/css/components/task/theory_modal.css' %}">
+        <link rel="stylesheet" href="{% static 'english/css/components/task/theory_panel.css' %}">
         <link rel="stylesheet" href="{% static 'english/css/components/task/words_panel.css' %}">
         <link rel="stylesheet" href="{% static 'english/css/components/task/sentences_panel.css' %}">
     {% endif %}
@@ -50,7 +50,7 @@ World IT
 
         {% if can_open_theory and can_open_answers_history and can_open_answers_list %}
             <div class="task-additional-actions-container">
-                <button type="button" class="button theory-modal-button" id="openTheoryModalButton">
+                <button type="button" class="button theory-modal-button" id="openTheoryPanelButton">
                     <img src="{% static 'english/img/action_icons/question-mark-circled.svg' %}" alt="question-mark-circled">
                     Допомога
                 </button>
@@ -77,10 +77,6 @@ World IT
         </div>
         <div id="modalCover">
             {% include 'english/components/task/upload_csv_modal.html' with task=task %}
-            
-            {% if can_open_theory %}
-                {% include 'english/components/task/theory_modal.html' with theory_blocks=theory_blocks %}
-            {% endif %}
         </div>
 
         <div class="modal" id="messageModal" role="status">
@@ -96,6 +92,10 @@ World IT
 
     {% if can_open_answers_history %}
         {% include "english/components/task/sentences_panel.html" %}
+    {% endif %}
+
+    {% if can_open_theory %}
+        {% include "english/components/task/theory_panel.html" %}
     {% endif %}
 
     {% csrf_token %}
@@ -123,7 +123,7 @@ World IT
 
     {% if task.type == "sentences" %}
         {% if can_open_theory and can_open_answers_list %}
-            <script src="{% static 'english/js/task/theory_modal.js' %}"></script>
+            <script src="{% static 'english/js/task/theory_panel.js' %}"></script>
         {% endif %}
 
         <script src="{% static 'english/js/task/sentences_panel.js' %}"></script>

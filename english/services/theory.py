@@ -23,9 +23,10 @@ class TheoryService:
         for theory in Theory.objects.filter(
             task=self.task
         ).order_by("order"):
-            blocks += self._get_theory_blocks(
-                theory=theory
-            )
+            items = self._get_theory_blocks(theory=theory)
+            
+            if items:
+                blocks.append({"items": items})
         
         return blocks
     

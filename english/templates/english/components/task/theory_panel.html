@@ -1,0 +1,33 @@
+{% load static %}
+
+<div class="words-panel-cover" id="theoryPanelCover"></div>
+
+<div class="words-panel theory-panel" id="theoryPanel">
+    <div class="words-panel-header">
+        <h3 class="words-panel-title">Допомога</h3>
+
+        <button type="button" class="words-panel-close" id="closeTheoryPanelButton">
+            <img src="{% static 'english/img/action_icons/close.svg' %}" alt="close">
+        </button>
+    </div>
+
+    <div class="words-panel-body theory-panel-body">
+        {% for block in theory_blocks %}
+            <div class="theory-block">
+                {% for item in block.items %}
+                    {% if item.type == "title" %}
+                        <h2 class="theory-title">{{ item.text }}</h2>
+
+                    {% elif item.type == "text" %}
+                        <p class="theory-text">{% for part in item.parts %}{% if part.accent %}<span class="is-accent">{{ part.text }}</span>{% else %}{{ part.text }}{% endif %}{% endfor %}</p>
+
+                    {% elif item.type == "image" %}
+                        <img class="theory-image" src="{{ item.src }}" alt="{{ item.alt }}">
+                    {% endif %}
+                {% endfor %}
+            </div>
+        {% empty %}
+            <p class="theory-text">Теорію для цього завдання ще не додано.</p>
+        {% endfor %}
+    </div>
+</div>
