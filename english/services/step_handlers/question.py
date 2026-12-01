@@ -43,6 +43,7 @@
 """
 
 import random
+from itertools import combinations
 
 from english.models.answer_option import AnswerOption
 from english.models.english_task_step import EnglishTaskStep
@@ -98,7 +99,7 @@ class QuestionHandler(StepHandler):
         )
         
         if data is None:
-            return ValidationError(
+            raise ValidationError(
                 "Варіанти відповіді цього кроку пошкоджені або відсутні"
             )
         
@@ -221,22 +222,57 @@ class QuestionHandler(StepHandler):
         ) -> dict:
         
         random_number_generator = random.Random(seed)
-        images = self._get_prompt_images(
-            question=question
-        )
-        
-        plan = [
-            ("image", image) for image in images
+        images = [
+            ("image", image)
+            for image in self._get_prompt_images(question=question)
         ]
         
-        plan += [
+        texts = [
+            (kind, None) for kind in self.PROMPT_TEXT_PLAN
+        ]
+        
+        texts += [
             (random_number_generator.choice(self.PROMPT_TEXT_KINDS), None)
             for i in range(self.PROMPT_IMAGES_COUNT - len(images))
         ]
         
-        plan += [(kind, None) for kind in self.PROMPT_TEXT_PLAN]
+        random_number_generator.shuffle(texts)
+        random_number_generator.shuffle(images)
         
-        random_number_generator.shuffle(plan)
+        # 
+        last_gap = len(texts)
+        
+        gap_variants = [
+            gaps
+            # combinations возвращает все возможные сочетания, 
+            # без вопторов и всегда в одном и том же порядке
+            # range(last_gap +1) - диапазон, в котором будут браться числа для комбинаций
+            # len(images) - количество чисел в комбинации (для картинок, 
+            # на момент написания комментария 01.12.2026 - это 2, 
+            # то есть 2 картинки для одной выборки слова)
+            for gaps in combinations(range(last_gap + 1), len(images))
+            # Картинки не могут быть поставлены на первое и последнее место выборки
+            if not (0 in gaps and last_gap in gaps)
+        ]
+        
+        image_gaps = set(
+            random_number_generator.choice(gap_variants)
+        )
+        
+        plan = []
+        images_iterator = iter(images)
+        
+        # Щелей на одну больше, чем текстов: перед каждым текстом и одна после последнего
+        # Например, 4 текста - 5 щелей: _ t _ t _ t _ t _
+        for gap in range(len(texts) +1):
+            if gap in image_gaps:
+                # Добираем следующую картинку в промежутки между словами uk и en вариантов
+                plan.append(
+                    next(images_iterator)
+                )
+            
+            if gap < len(texts):
+                plan.append(texts[gap])
         
         return plan
     
