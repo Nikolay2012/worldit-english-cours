@@ -47,10 +47,10 @@ class TheoryService:
                 "parts": self._get_parts(paragraph=paragraph)
             })
         
-        if theory.image:
+        for image in theory.images.all():
             blocks.append({
                 "type": "image",
-                "src": theory.image.url,
+                "src": image.image.url,
                 "alt": title
             })
         
