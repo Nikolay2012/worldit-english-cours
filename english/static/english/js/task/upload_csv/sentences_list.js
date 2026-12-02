@@ -12,13 +12,50 @@ const DELETE_SENTENCE_TITLE = "Видалити речення?";
 const SENTENCES_LIST_TITLE = "Список речень";
 const sentencesByStepId = new Map();
 
+let deletingSentenceStepId = null;
+
 
 cancelDeleteSentenceButton.addEventListener("click", () => {
-    returnToSentencesPanel();
+
+    if (isOpenedFromSentencesPanel) {
+        returnToSentencesPanel();
+        return;
+    }
+
+    closeSentenceDeleteConfirm();
 });
 
-confirmDeleteSentenceButton.addEventListener("click", () => {
-    returnToSentencesPanel({mode: "delete"});
+confirmDeleteSentenceButton.addEventListener("click", async () => {
+    
+    if (isOpenedFromSentencesPanel ) {
+
+        returnToSentencesPanel({
+            mode: "delete"
+        });
+        
+        return;
+    }
+
+    confirmDeleteSentenceButton.disabled = true;
+
+    try {
+        // подставляем маршрут для удаления конкретного предложения 
+        // (в отличии от sentences panel, 
+        // где один запрос подразумевает группу операций: создание предложений, редактирование и удаление)
+        const responseData = await sentenceDeleteRequest(
+            uploadCsvModal.dataset.deleteSentenceUrl.replace(
+                /\/0\/delete\/$/,
+                `/${deletingSentenceStepId}/delete/`
+            )
+        );
+
+        renderSentencesList(responseData.data);
+        closeSentenceDeleteConfirm();
+    } catch (error) {
+        showMessage(error.message);
+    } finally {
+        confirmDeleteSentenceButton.disabled = false;
+    }
 });
 
 document.addEventListener("uploadCsvImported", (event) => {
@@ -62,8 +99,19 @@ uploadCsvModal.addEventListener("click", (event) => {
         openSentenceForm("create");
         return;
     }
+    
+    // кнопка удаления предложения
+    const deleteButton = event.target.closest(".sentence-row-delete");
 
+    if (deleteButton) {
+        deletingSentenceStepId = Number(
+            deleteButton.closest(".sentence-list-item").querySelector(".sentence-row").dataset.stepId
+        );
+        openSentenceDeleteConfirm();
+        return;
+    }
 
+    // кнопка предложения (в следствии открытие модалки редактирования)
     const row = event.target.closest(".sentence-row");
 
     if (!row) {
@@ -416,4 +464,33 @@ function addSentencePartsSpaces(parts) {
     });
 
     return result;
+}
+
+function openSentenceDeleteConfirm() {
+    uploadCsvModal.classList.add("is-confirm-delete-sentence");
+    uploadCsvTitle.textContent = DELETE_SENTENCE_TITLE;
+}
+
+function closeSentenceDeleteConfirm() {
+    deletingSentenceStepId = null;
+    uploadCsvModal.classList.remove("is-confirm-delete-sentence");
+    uploadCsvTitle.textContent = SENTENCES_LIST_TITLE;
+}
+
+async function sentenceDeleteRequest(url) {
+
+    const response = await fetch(url, {
+        method: "POST",
+        headers: {
+            "X-CSRFToken": document.querySelector("[name=csrfmiddlewaretoken]").value
+        }
+    });
+
+    const responseData = await response.json();
+
+    if (!response.ok || !responseData.ok) {
+        throw new Error(responseData.error || "Не вдалося видалити речення");
+    }
+
+    return responseData;
 }
