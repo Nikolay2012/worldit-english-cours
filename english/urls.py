@@ -9,7 +9,7 @@ urlpatterns = [
     path(
         "", 
         RedirectView.as_view(
-            pattern_name="english:all_english_modules", 
+            pattern_name="all_courses", 
             permanent=False
         )
     ),
