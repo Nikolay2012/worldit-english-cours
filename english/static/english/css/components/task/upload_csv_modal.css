@@ -658,6 +658,16 @@
     text-underline-offset: 4px;
 }
 
+.upload-csv-actions-right-container {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+}
+
+.upload-csv-word-delete {
+    margin-right: auto;
+}
+
 #uploadCsvModal .upload-csv-confirm-delete-word,
 #uploadCsvModal .upload-csv-delete-word-actions {
     display: none;

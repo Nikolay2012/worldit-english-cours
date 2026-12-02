@@ -256,7 +256,10 @@ function createSentencesPanelRow(key, sentence, change, number) {
 }
 
 function isSentencesPanelFill() {
-    return sentencesPanelData.some((sentence) => Boolean(sentence.template));
+    
+    return sentencesPanelData.some(
+        (sentence) => sentence.variant === "fill"
+    );
 }
 
 function buildSentencesBatchData() {

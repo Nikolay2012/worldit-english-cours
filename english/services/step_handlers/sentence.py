@@ -98,10 +98,7 @@ class SentenceHandler(StepHandler):
             sentence.tokens.order_by("order")
         )
         
-        # Если в записи предложения (Sentence) указан шаблон (sentence.template)
-        # То это поле варианта "Доповнити"
-        # Если template не заполнен, то это вариант "Скласти"
-        if sentence.template:
+        if sentence.is_fill:
             return self._get_fill_step_data(
                 step=step,
                 sentence=sentence,
@@ -314,8 +311,10 @@ class SentenceHandler(StepHandler):
         
         sentence = self._get_sentence(step=step)
         
-        if sentence.template:
-            return self._check_fill(sentence=sentence, data=data)
+        if sentence.is_fill:
+            return self._check_fill(
+                sentence=sentence, 
+                data=data)
         
         return self._check_build(sentence=sentence, data=data)
     
@@ -443,7 +442,7 @@ class SentenceHandler(StepHandler):
     def _get_built_sentence(self, sentence: Sentence, data: dict) -> str:
         
         # Если предложение варинта "Скласти"
-        if not sentence.template:
+        if not sentence.is_fill:
             built = join_tokens(
                 data["tokens"]
             )

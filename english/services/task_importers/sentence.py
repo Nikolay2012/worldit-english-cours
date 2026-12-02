@@ -320,6 +320,7 @@ class SentenceImporter(
             "template": template,
             "answer": self._fill_gaps(template=template, answers=answers),
             "tokens": answers,
+            "variant": "fill", # "Доповнити"
             "first_lowercase": False
         }
     
@@ -423,6 +424,7 @@ class SentenceImporter(
             "answer": join_tokens(tokens),
             "template": "",
             "tokens": tokens,
+            "variant": "build", # вариант "Скласти"
             "first_lowercase": False,
         }
         

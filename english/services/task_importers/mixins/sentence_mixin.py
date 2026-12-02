@@ -94,6 +94,7 @@ class SentenceMixin(SentenceMixinBase):
             "template": sentence.template,
             "gaps": gaps,
             "zero_gaps": zero_gaps,
+            "variant": sentence.variant,
             "parts": self._get_sentence_parts(
                 sentence=sentence,
                 answers=answers
@@ -106,7 +107,7 @@ class SentenceMixin(SentenceMixinBase):
         answers: list[str]
     ) -> list[dict]:
         
-        if not sentence.template:
+        if not sentence.is_fill:
             return [{"kind": "text", "text": sentence.answer}]
         
         pieces = sentence.template.split(self.GAP_MARKER)
@@ -147,7 +148,8 @@ class SentenceMixin(SentenceMixinBase):
             step=step,
             prompt=data["prompt"],
             answer=data["answer"],
-            template=data["template"]
+            template=data["template"],
+            variant=data["variant"]
         )
         
         self._create_sentence_tokens(

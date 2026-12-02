@@ -135,8 +135,18 @@ class SentenceStepService(SentenceImporter):
                 'Спочатку завантажте список речень'
             )
         
+        task_variant = sentences.values_list(
+            "variant",
+            flat=True
+        ).first()
+        
+        if task_variant is None:
+            raise ValidationError(
+                "Спочатку завантажте список речень"
+            )
+        
         self._validate_variant(
-            task_is_fill=sentences.exclude(template="").exists(),
+            task_variant=task_variant,
             data=data
         )
         
@@ -183,7 +193,7 @@ class SentenceStepService(SentenceImporter):
             )
         
         self._validate_variant(
-            task_is_fill=sentence.is_fill, 
+            task_variant=sentence.variant, 
             data=data
         )
         
@@ -224,15 +234,12 @@ class SentenceStepService(SentenceImporter):
         
         return task
     
-    # variant - вариант предложения: "Скласти речення", "Доповнити речення"
-    def _validate_variant(self, task_is_fill: bool, data: dict):
+    # variant - вариант предложения: "Скласти речення" или "Доповнити речення"
+    def _validate_variant(self, task_variant: str, data: dict):
         
-        is_fill = False
+        variant = "fill" if "gaps" in data else "build"
         
-        if "gaps" in data.keys():
-            is_fill = True
-        
-        if is_fill != task_is_fill:
+        if variant != task_variant:
             raise ValidationError(
                 "Тип речення не збігається з іншими реченнями завдання"
             )
@@ -312,6 +319,7 @@ class SentenceStepService(SentenceImporter):
         parsed["template"] = join_tokens(template_tokens)
         parsed["tokens"] = answers
         parsed["first_word_gap"] = bool(first_word_gap)
+        parsed["variant"] = "fill"
         
         return parsed
     
@@ -423,7 +431,7 @@ class SentenceStepService(SentenceImporter):
         self._set_lowercase_flags(sentences=others + [current])
         
         # если шаблон предложения есть и НЕ начинается с пропуска, то сервер выставляет для него заглавную букву
-        if parsed["template"] and not parsed.get("first_word_gap"):
+        if parsed["variant"] == "fill" and not parsed.get("first_word_gap"):
             parsed["first_lowercase"] = False
         else:
             parsed["first_lowercase"] = current["first_lowercase"]
@@ -434,8 +442,9 @@ class SentenceStepService(SentenceImporter):
             task_id=task_id)
         
         if not Sentence.objects.filter(
-            step__task=task
-        ).exclude(template="").exists():
+            step__task=task,
+            variant="fill"
+        ).exists():
             raise ValidationError(
                 "Завдання не містить речень з пропусками"
             )

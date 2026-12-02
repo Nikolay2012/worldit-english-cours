@@ -276,84 +276,101 @@
         </div>
 
         <div class="upload-csv-actions upload-csv-file-actions">
-            <button type="button" class="button upload-csv-cancel" id="cancelUploadCsvButton">
-                Скасувати
-            </button>
-            <button type="button" class="button upload-csv-confirm" id="confirmUploadCsvButton" disabled>
-                Продовжити
-            </button>
+            <div class="upload-csv-actions-right-container">
+                <button type="button" class="button upload-csv-cancel" id="cancelUploadCsvButton">
+                    Скасувати
+                </button>
+                <button type="button" class="button upload-csv-confirm" id="confirmUploadCsvButton" disabled>
+                    Продовжити
+                </button>
+            </div>
         </div>
 
         <div class="upload-csv-actions upload-csv-list-actions">
-            <button type="button" class="button upload-csv-cancel" id="deleteWordsListButton">
-                <img src="{% static 'english/img/action_icons/trash-2.svg' %}" alt="trash-2">
-                Видалити список
-            </button>
-            <button type="button" class="button upload-csv-confirm" id="closeWordsListButton">
-                Закрити
-            </button>
+            <div class="upload-csv-actions-right-container">
+                <button type="button" class="button upload-csv-cancel" id="deleteWordsListButton">
+                    <img src="{% static 'english/img/action_icons/trash-2.svg' %}" alt="trash-2">
+                    Видалити список
+                </button>
+                <button type="button" class="button upload-csv-confirm" id="closeWordsListButton">
+                    Закрити
+                </button>
+            </div>
         </div>
 
         <div class="upload-csv-actions upload-csv-delete-actions">
-            <button type="button" class="button upload-csv-cancel" id="cancelDeleteListButton">
-                Скасувати
-            </button>
-            <button type="button" class="button upload-csv-confirm" id="confirmDeleteListButton">
-                Видалити
-            </button>
+            <div class="upload-csv-actions-right-container">
+                <button type="button" class="button upload-csv-cancel" id="cancelDeleteListButton">
+                    Скасувати
+                </button>
+                <button type="button" class="button upload-csv-confirm" id="confirmDeleteListButton">
+                    Видалити
+                </button>
+            </div>
         </div>
 
         <div class="upload-csv-actions upload-csv-word-actions">
-            <button type="button" class="button upload-csv-cancel" id="cancelWordButton">
-                Скасувати
-            </button>
             <button type="button" class="button upload-csv-cancel upload-csv-word-delete" id="deleteWordButton">
                 <img src="{% static 'english/img/action_icons/trash-2.svg' %}" alt="trash-2">
                 Видалити
             </button>
-            <button type="button" class="button upload-csv-confirm" id="saveWordButton">
-                Зберегти
-            </button>
+
+            <div class="upload-csv-actions-right-container">
+                <button type="button" class="button upload-csv-cancel" id="cancelWordButton">
+                    Скасувати
+                </button>
+                <button type="button" class="button upload-csv-confirm" id="saveWordButton">
+                    Зберегти
+                </button>
+            </div>
         </div>
         
         <div class="upload-csv-actions upload-csv-delete-word-actions">
-            <button type="button" class="button upload-csv-cancel" id="cancelDeleteWordButton">
-                Скасувати
-            </button>
-            <button type="button" class="button upload-csv-confirm" id="confirmDeleteWordButton">
-                Видалити
-            </button>
+            <div class="upload-csv-actions-right-container">
+                <button type="button" class="button upload-csv-cancel" id="cancelDeleteWordButton">
+                    Скасувати
+                </button>
+                <button type="button" class="button upload-csv-confirm" id="confirmDeleteWordButton">
+                    Видалити
+                </button>
+            </div>
         </div>
 
         {% if task.type == "sentences" %}
             <div class="upload-csv-actions upload-csv-sentence-actions">
-                <button type="button" class="button upload-csv-cancel" id="cancelSentenceButton">
-                    Скасувати
-                </button>
-                <button type="button" class="button upload-csv-confirm sentence-build-only" id="saveSentenceButton">
-                    Зберегти
-                </button>
-                <button type="button" class="button upload-csv-confirm sentence-fill-only" id="confirmSentenceButton">
-                    Підтвердити
-                </button>
+                <div class="upload-csv-actions-right-container">
+                    <button type="button" class="button upload-csv-cancel" id="cancelSentenceButton">
+                        Скасувати
+                    </button>
+                    <button type="button" class="button upload-csv-confirm sentence-build-only" id="saveSentenceButton">
+                        Зберегти
+                    </button>
+                    <button type="button" class="button upload-csv-confirm sentence-fill-only" id="confirmSentenceButton">
+                        Підтвердити
+                    </button>
+                </div>
             </div>
 
             <div class="upload-csv-actions upload-csv-sentence-gaps-actions">
-                <button type="button" class="button upload-csv-cancel" id="backSentenceGapsButton">
-                    Скасувати
-                </button>
-                <button type="button" class="button upload-csv-confirm" id="saveSentenceGapsButton" disabled>
-                    Зберегти
-                </button>
+                <div class="upload-csv-actions-right-container">
+                    <button type="button" class="button upload-csv-cancel" id="backSentenceGapsButton">
+                        Скасувати
+                    </button>
+                    <button type="button" class="button upload-csv-confirm" id="saveSentenceGapsButton" disabled>
+                        Зберегти
+                    </button>
+                </div>
             </div>
 
             <div class="upload-csv-actions upload-csv-delete-sentence-actions">
-                <button type="button" class="button upload-csv-cancel" id="cancelDeleteSentenceButton">
-                    Скасувати
-                </button>
-                <button type="button" class="button upload-csv-confirm" id="confirmDeleteSentenceButton">
-                    Видалити
-                </button>
+                <div class="upload-csv-actions-right-container">
+                    <button type="button" class="button upload-csv-cancel" id="cancelDeleteSentenceButton">
+                        Скасувати
+                    </button>
+                    <button type="button" class="button upload-csv-confirm" id="confirmDeleteSentenceButton">
+                        Видалити
+                    </button>
+                </div>
             </div>
             
         {% endif %}
