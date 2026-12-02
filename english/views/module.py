@@ -90,9 +90,7 @@ class ModuleView(ListView):
         self.module = get_object_or_404(
             Module, 
             pk=self.kwargs["pk"],
-            # чтобы получать только модули курса английского
-            # а не модули из курса python, java и прочих
-            course_id=settings.ENGLISH_COURSE_ID
+            course__english__isnull=False
         )
         
         return Lesson.objects.filter(
@@ -174,9 +172,10 @@ class ModuleView(ListView):
                     task.is_completed = progress.status == "completed"
     
     def _get_header_links(self) -> list[tuple]:
+        
         return [
             ("Курси", "all_courses"),
-            ("English", "english:all_english_modules"),
+            (self.module.course.name, reverse("english:all_english_modules", args=[self.module.course_id])),
             (
                 f"Модуль №{self.module.pk}", 
                 reverse("english:english_module", args=[self.module.pk])

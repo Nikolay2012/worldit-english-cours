@@ -32,6 +32,11 @@
     gap: 10px;
 }
 
+
+.dark-body .card-container p {
+    color: white;
+}
+
 .card-header {
     font-size: 1.2rem;
     font-weight: 600;

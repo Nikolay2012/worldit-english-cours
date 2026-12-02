@@ -13,12 +13,23 @@ urlpatterns = [
             permanent=False
         )
     ),
-    path("modules/", AllModulesView.as_view(), name="all_english_modules"),
-    path("modules/<int:pk>/", ModuleView.as_view(), name="english_module"),
+    path(
+        "<int:course_id>/modules/", 
+        AllModulesView.as_view(), 
+        name="all_english_modules"
+    ),
+    path(
+        "modules/<int:pk>/", 
+        ModuleView.as_view(), 
+        name="english_module"
+    ),
     path(
         "modules/<int:module_id>/lessons/<int:lesson_id>/tasks/<int:pk>/",
         EnglishTaskView.as_view(),
         name="english_task"
     ),
-    path("api/", include("english.endpoints.urls")),
+    path(
+        "api/", 
+        include("english.endpoints.urls")
+    )
 ]

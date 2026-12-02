@@ -29,6 +29,7 @@ from django.shortcuts import get_object_or_404
 from django.utils.decorators import method_decorator
 from django.conf import settings
 from django.views.generic import ListView
+from django.urls import reverse
 
 from WorldIT.decorators import required_type
 from courses.models import Course, Module
@@ -49,23 +50,24 @@ class AllModulesView(ListView):
     paginate_by = 10
     
     def get_queryset(self):
-        modules = Module.objects.filter(
-            course_id=settings.ENGLISH_COURSE_ID
-        ).order_by("id")
+        self.course = get_object_or_404(
+            Course,
+            pk=self.kwargs["course_id"],
+            english__isnull=False
+        )
         
-        return modules
+        return Module.objects.filter(
+            course=self.course
+        ).order_by("id")
     
     def get_context_data(self, **kwargs):
         
-        english_course = get_object_or_404(Course, pk=settings.ENGLISH_COURSE_ID)
-        
-        
         context = super().get_context_data(**kwargs)
         
-        context["course"] = english_course
+        context["course"] = self.course
         context["header_links"] = [
             ("Курси", "all_courses"),
-            ("English", "english:all_english_modules")
+            (self.course.name, reverse("english:all_english_modules", args=[self.course.pk]))
         ]
         context["is_staff"] = self._is_staff()
         

@@ -80,7 +80,7 @@ class EnglishTaskView(
             lesson__module_id=self.kwargs["module_id"],
             lesson_id=self.kwargs["lesson_id"],
             is_active=True
-        ).select_related("lesson__module")
+        ).select_related("lesson__module__course")
     
     def get(self, request, *args, **kwargs):
         
@@ -151,7 +151,7 @@ class EnglishTaskView(
         
         return [
             ("Курси", "all_courses"),
-            ("English", "english:all_english_modules"),
+            (module.course.name, reverse("english:all_english_modules", args=[module.course.pk])),
             (
                 f"Модуль №{module.pk}", 
                 reverse("english:english_module", args=[module.pk])

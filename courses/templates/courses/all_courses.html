@@ -12,7 +12,8 @@ World IT
 {% block main %}
 <div>
     <p>English Boost</p>
-    <a href="{% url 'english:all_english_modules' %}">Почати навчання</a>
+    <a href="{% url 'english:all_english_modules' course_id=1 %}">English A2+</a>
+    <a href="{% url 'english:all_english_modules' course_id=2 %}">English B1</a>
 </div>
 {% endblock %}
 
