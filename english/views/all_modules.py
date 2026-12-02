@@ -83,7 +83,8 @@ class AllModulesView(ListView):
             return
         
         progress_service = EnglishProgressService(
-            student=student
+            student=student,
+            course_id=self.course.pk
         )
         modules_percents = progress_service.get_modules_percents()
         

@@ -71,7 +71,6 @@ from django.core.files.uploadedfile import UploadedFile
 from django.db import transaction
 from django.db.models import Max
 
-from django.conf import settings
 from english.models.answer_option import AnswerOption
 from english.models.english_task import EnglishTask
 from english.models.english_task_step import EnglishTaskStep
@@ -293,7 +292,8 @@ class WordStepService(WordImporter):
         
         task = EnglishTask.objects.filter(
             pk=task_id,
-            lesson__module__course_id=settings.ENGLISH_COURSE_ID
+            type="words",
+            lesson__module__course__english__isnull=False
         ).first()
         
         if task is None:
@@ -462,11 +462,18 @@ class WordStepService(WordImporter):
         except (TypeError, json.JSONDecodeError) as error:
             raise ValidationError("Некоректні дані змін") from error
         
+        if not isinstance(changes, list) or not changes:
+            raise ValidationError("Некоректні дані змін")
+        
         task = self._get_task(task_id=task_id)
         has_deletes = False
         
         with transaction.atomic():
             for change in changes:
+                
+                if not isinstance(change, dict):
+                    raise ValidationError("Некоректні дані змін")
+                
                 key = change.get("key")
                 
                 if change.get("mode") == "delete":
@@ -488,7 +495,7 @@ class WordStepService(WordImporter):
                 
                 for order in change.get("removed_images", []):
                     data[f"remove_image_{order}"] = "1"
-                    
+                
                 item_files = {}
                 
                 for order in range(self.IMAGES_COUNT):
@@ -496,16 +503,27 @@ class WordStepService(WordImporter):
                     
                     if file is not None:
                         item_files[f"image_{order}"] = file
-                        
+                
                 try:
                     if change.get("mode") == "create":
-                        self.create(task_id=task_id, data=data, files=item_files)
-                    else:
+                        self.create(
+                            task_id=task_id, 
+                            data=data, 
+                            files=item_files
+                        )
+                    elif change.get("mode") == "edit":
+                        if type(change.get("step_id")) != int:
+                            raise ValidationError("Некоректний id слова")
+                        
                         self.update(
                             task_id=task_id,
                             step_id=change.get("step_id"),
                             data=data,
                             files=item_files
+                        )
+                    else:
+                        raise ValidationError(
+                            "Невідомий тип зміни"
                         )
                 except ValidationError as error:
                     raise ValidationError(

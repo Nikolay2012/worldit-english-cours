@@ -47,7 +47,6 @@ EnglishProgressService(student).get_course_percent() - процент курса
 """
 
 from django.utils import timezone
-from django.conf import settings
 from django.db.models import F
 from django.db.models.aggregates import Count
 from english.models.english_task import EnglishTask
@@ -64,8 +63,14 @@ class EnglishProgressService:
         "sentences": 1,
     }
     
-    def __init__(self, student: Student):
+    def __init__(
+            self, 
+            student: Student, 
+            course_id: int | None = None
+        ):
+        
         self.student = student
+        self.course_id = course_id
         
         self.tasks = None
         self.correct_by_task = None
@@ -154,7 +159,7 @@ class EnglishProgressService:
             self.correct_by_task = dict(
                 StudentProgress.objects.filter(
                     student=self.student,
-                    task__lesson__module__course_id=settings.ENGLISH_COURSE_ID
+                    task__lesson__module__course_id=self.course_id
                 ).values_list("task_id", "correct_count")
             )
         
@@ -165,7 +170,7 @@ class EnglishProgressService:
         if self.tasks is None:
             self.tasks = list(
                 EnglishTask.objects.filter(
-                    lesson__module__course_id=settings.ENGLISH_COURSE_ID,
+                    lesson__module__course_id=self.course_id,
                     # ОЧевидно, прогресс подсчитывает только по активным заданиям,
                     # т. е. тем, что не находятся в архиве
                     is_active=True

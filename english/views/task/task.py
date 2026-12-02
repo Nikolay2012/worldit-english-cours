@@ -76,7 +76,7 @@ class EnglishTaskView(
     
     def get_queryset(self):
         return EnglishTask.objects.filter(
-            lesson__module__course_id=settings.ENGLISH_COURSE_ID,
+            lesson__module__course__english__isnull=False,
             lesson__module_id=self.kwargs["module_id"],
             lesson_id=self.kwargs["lesson_id"],
             is_active=True
@@ -109,7 +109,7 @@ class EnglishTaskView(
         
         module_exists = Module.objects.filter(
             pk=module_id,
-            course_id=settings.ENGLISH_COURSE_ID,
+            course__english__isnull=False
         ).exists()
         
         if not module_exists:

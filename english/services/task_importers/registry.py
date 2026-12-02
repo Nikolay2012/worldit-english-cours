@@ -41,7 +41,7 @@ class TaskImportersRegistry:
         
         task_type = EnglishTask.objects.filter(
             pk=task_id,
-            lesson__module__course_id=settings.ENGLISH_COURSE_ID
+            lesson__module__course__english__isnull=False
         ).values_list("type", flat=True).first()
         
         if task_type is None:

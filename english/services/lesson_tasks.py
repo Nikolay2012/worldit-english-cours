@@ -33,7 +33,6 @@ LessonTasksService(lesson_id, deleted=[...], renamed=[...]).update()
 from django.core.files.storage import default_storage
 from django.db import transaction
 
-from django.conf import settings
 from courses.models import Lesson
 from english.models.english_task import EnglishTask
 from english.models.question_image import QuestionImage
@@ -120,7 +119,7 @@ class LessonTasksService:
         
         lesson = Lesson.objects.filter(
             pk=lesson_id,
-            module__course_id=settings.ENGLISH_COURSE_ID
+            module__course__english__isnull=False
         ).first()
         
         if lesson is None:

@@ -43,7 +43,6 @@ TaskStepsService(task_id).delete_all()
 from django.core.files.storage import default_storage
 from django.db import transaction
 
-from django.conf import settings
 from english.models.english_task import EnglishTask
 from english.models.question_image import QuestionImage
 from english.services.exceptions import NotFoundError
@@ -84,7 +83,7 @@ class TaskStepsService:
     def _get_task(self, task_id: int) -> EnglishTask:
         task = EnglishTask.objects.filter(
             pk=task_id,
-            lesson__module__course_id=settings.ENGLISH_COURSE_ID
+            lesson__module__course__english__isnull=False
         ).first()
         
         if task is None:

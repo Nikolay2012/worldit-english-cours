@@ -102,7 +102,6 @@
 попытка удалить все предложения задания (в .save_batch())
 """
 
-from django.conf import settings
 from django.db import transaction
 from django.db.models import Max
 
@@ -129,11 +128,6 @@ class SentenceStepService(SentenceImporter):
         
         task = self._get_sentence_task(task_id=task_id)
         sentences = Sentence.objects.filter(step__task=task)
-        
-        if not sentences.exists():
-            raise ValidationError(
-                'Спочатку завантажте список речень'
-            )
         
         task_variant = sentences.values_list(
             "variant",
@@ -224,7 +218,7 @@ class SentenceStepService(SentenceImporter):
         task = EnglishTask.objects.filter(
             id=task_id,
             type="sentences",
-            lesson__module__course_id=settings.ENGLISH_COURSE_ID
+            lesson__module__course__english__isnull=False
         ).first()
         
         if task is None:

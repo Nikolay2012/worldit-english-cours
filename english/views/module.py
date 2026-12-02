@@ -63,7 +63,6 @@ from django.urls import reverse
 from django.shortcuts import get_object_or_404
 from django.utils.decorators import method_decorator
 from django.views.generic import ListView
-from django.conf import settings
 
 from WorldIT.decorators import required_type
 from courses.models import Lesson, Module
@@ -88,7 +87,7 @@ class ModuleView(ListView):
     def get_queryset(self):
         
         self.module = get_object_or_404(
-            Module, 
+            Module.objects.select_related('course'),  # сразу подтягиваем курс
             pk=self.kwargs["pk"],
             course__english__isnull=False
         )
@@ -151,6 +150,8 @@ class ModuleView(ListView):
             ).values_list("id", "steps_count")
         )
         
+        progress_service = EnglishProgressService(student=student)
+        
         for lesson in lessons:
             for task in lesson.main_lesson_tasks + lesson.homework_tasks:
                 progress = progress_by_task.get(task.id)
@@ -162,9 +163,7 @@ class ModuleView(ListView):
                 task.is_completed = False
                 
                 if progress is not None and steps_count:
-                    task.progress_percent = EnglishProgressService(
-                        student=student
-                    ).get_task_percent(
+                    task.progress_percent = progress_service.get_task_percent(
                         steps_count=steps_count,
                         correct_count=progress.correct_count,
                         task_type=task.type
