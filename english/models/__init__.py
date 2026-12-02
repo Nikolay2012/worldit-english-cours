@@ -14,3 +14,4 @@ from .word_category import WordCategory
 from .question_image import QuestionImage
 from .sentence_word_variant import SentenceWordVariant
 from .theory_image import TheoryImage
+from .english_course import EnglishCourse

@@ -18,5 +18,6 @@ admin.site.register([
     WordCategory,
     QuestionImage,
     SentenceWordVariant,
-    TheoryImage
+    TheoryImage,
+    EnglishCourse
 ])
