@@ -91,7 +91,7 @@ function resetUploadCsvModal() {
         "is-confirm-delete", "is-create-word", 
         "is-edit-word", "is-sentence-form", 
         "is-sentence-gaps", "is-fill-sentences",
-        "is-confirm-delete-sentence"
+        "is-confirm-delete-sentence", "is-confirm-delete-word"
     );
     confirmDeleteListButton.disabled = false;
 
@@ -395,4 +395,16 @@ function bindDropzoneDrop(dropzone, input) {
         input.files = dataTransfer.files;
         input.dispatchEvent(new Event("change"));
     });
+}
+
+function openWordDeleteConfirm() {
+    uploadCsvModal.classList.remove("is-edit-word");
+    uploadCsvModal.classList.add("is-confirm-delete-word");
+    uploadCsvTitle.textContent = DELETE_WORD_TITLE;
+}
+
+function closeWordDeleteConfirm() {
+    uploadCsvModal.classList.remove("is-confirm-delete-word");
+    uploadCsvModal.classList.add("is-edit-word");
+    uploadCsvTitle.textContent = EDIT_WORD_TITLE;
 }

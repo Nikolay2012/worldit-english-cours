@@ -244,7 +244,15 @@ if (uploadCsvVariantsDropzone) {
     bindDropzoneDrop(uploadCsvVariantsDropzone, uploadCsvVariantsInput);
 }
 
-deleteWordButton.addEventListener("click", async () => {
+deleteWordButton.addEventListener("click", () => {
+    openWordDeleteConfirm();
+});
+
+cancelDeleteWordButton.addEventListener("click", () => {
+    closeWordDeleteConfirm();
+});
+
+confirmDeleteWordButton.addEventListener("click", async () => {
 
     if (isOpenedFromWordsPanel) {
         returnToWordsPanel({
@@ -254,7 +262,7 @@ deleteWordButton.addEventListener("click", async () => {
         return;
     }
 
-    deleteWordButton.disabled = true;
+    confirmDeleteWordButton.disabled = true;
 
     try {
         const responseData = await wordDeleteRequest(
@@ -262,10 +270,11 @@ deleteWordButton.addEventListener("click", async () => {
         );
 
         renderWordsList(responseData.data);
+        uploadCsvModal.classList.remove("is-confirm-delete-word");
         closeWordForm();
     } catch (error) {
         showMessage(error.message);
     } finally {
-        deleteWordButton.disabled = false;
-    };
+        confirmDeleteWordButton.disabled = false;
+    }
 });

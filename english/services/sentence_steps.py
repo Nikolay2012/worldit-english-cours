@@ -512,11 +512,11 @@ class SentenceStepService(SentenceImporter):
         try:
             if mode == "create":
                 self.create(
-                    task_id=task_id, 
+                    task_id=task.id, 
                     data=data)
             elif mode == "edit":
                 self.update(
-                    task_id=task_id,
+                    task_id=task.id,
                     data=data,
                     step_id=change.get("step_id")
                 )

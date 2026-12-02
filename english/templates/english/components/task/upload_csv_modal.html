@@ -223,6 +223,15 @@
             </p>
         </div>
 
+        {% if task.type == "words" %}
+            <div class="upload-csv-confirm-delete-word">
+                <p class="upload-csv-confirm-text">
+                    Чи впевнені ви у тому, що бажаєте видалити це слово?
+                    Після видалення, неможливо буде відновити слово
+                </p>
+            </div>
+        {% endif %}
+
         {% if task.type == "sentences" %}
             <div class="upload-csv-confirm-delete-sentence">
                 <p class="upload-csv-confirm-text">
@@ -306,6 +315,15 @@
                 Зберегти
             </button>
         </div>
+        
+        <div class="upload-csv-actions upload-csv-delete-word-actions">
+            <button type="button" class="button upload-csv-cancel" id="cancelDeleteWordButton">
+                Скасувати
+            </button>
+            <button type="button" class="button upload-csv-confirm" id="confirmDeleteWordButton">
+                Видалити
+            </button>
+        </div>
 
         {% if task.type == "sentences" %}
             <div class="upload-csv-actions upload-csv-sentence-actions">
@@ -337,6 +355,7 @@
                     Видалити
                 </button>
             </div>
+            
         {% endif %}
     </div>
 </div>

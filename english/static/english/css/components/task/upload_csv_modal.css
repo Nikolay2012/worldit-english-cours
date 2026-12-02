@@ -658,6 +658,24 @@
     text-underline-offset: 4px;
 }
 
+#uploadCsvModal .upload-csv-confirm-delete-word,
+#uploadCsvModal .upload-csv-delete-word-actions {
+    display: none;
+}
+
+#uploadCsvModal.is-confirm-delete-word .upload-csv-list,
+#uploadCsvModal.is-confirm-delete-word .upload-csv-list-actions {
+    display: none;
+}
+
+#uploadCsvModal.is-confirm-delete-word .upload-csv-confirm-delete-word {
+    display: block;
+}
+
+#uploadCsvModal.is-confirm-delete-word .upload-csv-delete-word-actions {
+    display: flex;
+}
+
 .upload-csv-sentence-form,
 .upload-csv-sentence-gaps {
     flex-direction: column;

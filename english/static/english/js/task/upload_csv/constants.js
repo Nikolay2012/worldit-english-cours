@@ -4,6 +4,7 @@ const EDIT_WORD_TITLE = "Редагувати слово";
 const DEFAULT_TITLE = uploadCsvModal.dataset.defaultTitle;
 const CREATE_SENTENCE_TITLE = "Додати нове речення";
 const EDIT_SENTENCE_TITLE = "Редагувати речення";
+const DELETE_WORD_TITLE = "Видалити слово?";
 
 
 const LIST_TITLE = "Список слів";

@@ -24,3 +24,5 @@ const uploadCsvVariantsInput = document.getElementById("uploadCsvVariantsInput")
 const uploadCsvVariantsDropzone = document.getElementById("uploadCsvVariantsDropzone");
 const uploadCsvVariantsFileName = document.getElementById("uploadCsvVariantsFileName");
 const deleteWordButton = document.getElementById("deleteWordButton");
+const cancelDeleteWordButton = document.getElementById("cancelDeleteWordButton");
+const confirmDeleteWordButton = document.getElementById("confirmDeleteWordButton");
