@@ -105,11 +105,9 @@
 from django.conf import settings
 from django.db import transaction
 from django.db.models import Max
-from django.db.models.aggregates import Count
 
 from english.models.english_task import EnglishTask
 from english.models.sentence import Sentence
-from english.models.student_answer import StudentAnswer
 from english.models.student_progress import StudentProgress
 from english.services.exceptions import NotFoundError, ValidationError
 from english.services.progress import EnglishProgressService
@@ -474,14 +472,11 @@ class SentenceStepService(SentenceImporter):
                     raise ValidationError("Некоректні дані змін")
                 
                 self._save_batch_change(
-                    task_id=task_id,
+                    task=task,
                     change=change
                 )
             
-            if not task.steps.exists():
-                raise ValidationError(
-                    "Не можна видалити всі речення. Скористайтеся «Видалити список»"
-                )
+            self._validate_has_steps(task=task)
             
             # При удалении предложений запускаем перезапись прогресса
             if any(change.get("mode") == "delete" for change in changes):
@@ -489,7 +484,7 @@ class SentenceStepService(SentenceImporter):
     
     def _save_batch_change(
         self,
-        task_id: int,
+        task: EnglishTask,
         change: dict
     ):
         
@@ -501,8 +496,8 @@ class SentenceStepService(SentenceImporter):
             )
         
         if mode == "delete":
-            self.delete(
-                task_id=task_id,
+            self._delete_step(
+                task=task,
                 step_id=change.get("step_id")
             )
             return
@@ -533,9 +528,8 @@ class SentenceStepService(SentenceImporter):
                 f"«{data.get('answer', '')}»: {error.message}"
             ) from error
     
-    def delete(self, task_id: int, step_id: int):
+    def _delete_step(self, task: EnglishTask, step_id: int):
         
-        task = self._get_sentence_task(task_id=task_id)
         step = task.steps.filter(pk=step_id).first()
         
         if step is None:
@@ -548,3 +542,21 @@ class SentenceStepService(SentenceImporter):
         ).update(current_step=None)
         
         step.delete()
+    
+    def delete(self, task_id: int, step_id: int) -> dict:
+        
+        task = self._get_sentence_task(task_id=task_id)
+        
+        with transaction.atomic():
+            self._delete_step(task=task, step_id=step_id)
+            self._validate_has_steps(task=task)
+            EnglishProgressService.recalculate_task_progress(task=task)
+        
+        return self._get_sentences_list(task=task)
+    
+    def _validate_has_steps(self, task: EnglishTask):
+        
+        if not task.steps.exists():
+            raise ValidationError(
+                "Не можна видалити всі речення. Скористайтеся «Видалити список»"
+            )

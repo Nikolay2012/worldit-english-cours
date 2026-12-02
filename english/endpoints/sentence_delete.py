@@ -8,6 +8,7 @@ from django.views import View
 from django.utils.decorators import method_decorator
 from WorldIT.decorators import required_type
 from english.services.exceptions import NotFoundError, ValidationError
+from english.services.sentence_steps import SentenceStepService
 
 
 @method_decorator(
@@ -25,11 +26,10 @@ class SentenceDeleteEndpoint(View):
         ) -> JsonResponse:
         
         try:
-            # sentences_list = SentenceStepService().delete(
-            #     task_id=task_id,
-            #     step_id=step_id
-            # )
-            sentences_list = []
+            sentences_list = SentenceStepService().delete(
+                task_id=task_id,
+                step_id=step_id
+            )
         except NotFoundError as error:
             return JsonResponse(
                 {"ok": False, "error": error.message},
