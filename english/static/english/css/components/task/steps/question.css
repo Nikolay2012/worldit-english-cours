@@ -148,6 +148,22 @@
     }
 
     .question-step-options {
-        gap: 16px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .question-step-option {
+        width: 100%;
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .question-step-option-text {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        overflow: hidden;
+        overflow-wrap: anywhere;
+        text-align: center;
     }
 }

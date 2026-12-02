@@ -6,6 +6,24 @@ main {
     padding-bottom: 16px;
 }
 
+#page-path {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+#page-path::-webkit-scrollbar {
+    display: none;
+}
+
+#page-path > * {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
 .page-title h2 {
     font-weight: 600;
 }

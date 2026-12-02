@@ -20,7 +20,11 @@ export const questionRenderer = {
         for (const option of step.options) {
             const button = optionTemplate.content.firstElementChild.cloneNode(true);
 
-            button.textContent = option.text;
+            const text = document.createElement("span");
+
+            text.className = "question-step-option-text";
+            text.textContent = option.text;
+            button.append(text);
             button.dataset.optionId = option.id;
 
             optionsContainer.append(button);
