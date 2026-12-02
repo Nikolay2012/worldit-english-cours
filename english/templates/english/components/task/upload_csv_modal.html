@@ -5,6 +5,7 @@
     data-default-description="{{ default_description }}"
     data-import-url="{% url 'english:api:api_import_task_data' task.id %}"
     data-delete-url="{% url 'english:api:api_delete_task_steps' task.id %}"
+    data-delete-sentence-url="{% url 'english:api:api_delete_sentence' task.id 0 %}"
     data-placeholder-url="{% static 'english/img/questions_placeholder/questions_placeholder.png' %}"
 
     {% if task.type == "words" %}
@@ -128,9 +129,13 @@
             </template>
 
             <template id="sentenceRowTemplate">
-                <li class="words-list-item">
+                <li class="words-list-item sentence-list-item">
                     <button type="button" class="sentence-row">
                         <span class="sentence-text"></span>
+                    </button>
+
+                    <button type="button" class="sentence-row-delete" aria-label="Видалити речення">
+                        <img src="{% static 'english/img/action_icons/trash-2.svg' %}" alt="trash-2">
                     </button>
                 </li>
             </template>

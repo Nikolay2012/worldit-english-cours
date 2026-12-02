@@ -7,6 +7,7 @@ from english.endpoints.lesson_tasks import LessonTasksEndpoint
 from english.endpoints.next_step import NextStepEndpoint
 from english.endpoints.sentence import SentenceEndpoint
 from english.endpoints.sentence_batch import SentencesBatchEndpoint
+from english.endpoints.sentence_delete import SentenceDeleteEndpoint
 from english.endpoints.sentences_progress import SentencesProgressEndpoint
 from english.endpoints.step_answer import StepAnswerEndpoint
 from english.endpoints.task_import import TaskImportEndpoint
@@ -95,5 +96,10 @@ urlpatterns = [
         "tasks/<int:task_id>/words/<int:step_id>/delete/",
         WordDeleteEndpoint.as_view(),
         name="api_delete_word"
+    ),
+    path(
+        "tasks/<int:task_id>/sentences/<int:step_id>/delete/",
+        SentenceDeleteEndpoint.as_view(),
+        name="api_delete_sentence"
     ),
 ]
