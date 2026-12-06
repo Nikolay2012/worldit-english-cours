@@ -58,7 +58,7 @@ class AllModulesView(ListView):
         
         return Module.objects.filter(
             course=self.course
-        ).order_by("id")
+        ).order_by("order_number", "id")
     
     def get_context_data(self, **kwargs):
         

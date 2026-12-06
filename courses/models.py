@@ -25,6 +25,7 @@ class Course(models.Model):
 class Module(models.Model):
     name = models.CharField(max_length = 255)
     course = models.ForeignKey(to = Course, related_name = "modules", on_delete = models.CASCADE)
+    order_number = models.IntegerField(default = 0)
 
     def __str__(self):
         return f"<Module: {self.name}, course - {self.course.name}>"

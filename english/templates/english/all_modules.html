@@ -32,8 +32,7 @@ World IT
                                 src="{% static 'english/img/info_icons/lock-open-1.svg' %}"
                                 alt="lock">
                                 <p class="module-title" title="Модуль №{{ module.id }} {{ module.name }}">
-                                    <!-- хотя вместо module.id должен быть order_number, которого нету в модели Module -->
-                                    <span class="module-number">Модуль №{{ module.id }}.</span> 
+                                    <span class="module-number">Модуль №{{ module.order_number|add:1 }}.</span> 
                                     <span class="module-name">{{ module.name }}</span>
                                 </p>
                             </div>

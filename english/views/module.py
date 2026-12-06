@@ -176,7 +176,7 @@ class ModuleView(ListView):
             ("Курси", "all_courses"),
             (self.module.course.name, reverse("english:all_english_modules", args=[self.module.course_id])),
             (
-                f"Модуль №{self.module.pk}", 
+                f"Модуль №{self.module.order_number +1}", 
                 reverse("english:english_module", args=[self.module.pk])
             ) # вместо module_pk должен быть order_number. Но его, на данный момент, нету в модели Module
         ]

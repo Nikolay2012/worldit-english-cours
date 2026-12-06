@@ -16,9 +16,7 @@ World IT
     {% csrf_token %}
     {% if module %}
         <h2 class="page-title">
-            <!-- Замість module.id має бути module.order_number  -->
-            <!-- але поле order_number відсутнє на момент написання цієї частини  -->
-            Модуль №{{ module.id }}
+            Модуль №{{ module.order_number|add:1 }}
         </h2>
         <p class="page-subtitle">{{ module.name }}</p>
     {% else %}
@@ -29,7 +27,7 @@ World IT
             {% for lesson_and_tasks in lessons_and_tasks %}
                 <div class="card lesson-card collapsed" data-id="{{ lesson_and_tasks.id }}">
                     <div class="lesson-setting-container">
-                        <h2 class="card-header">№{{ lesson_and_tasks.order_number }}. {{ lesson_and_tasks.name }}</h2>
+                        <h2 class="card-header">№{{ lesson_and_tasks.order_number|add:1 }}. {{ lesson_and_tasks.name }}</h2>
                         <div class="actions-container">
                             {% if can_edit %}
                                 <button type="button" class="button change-lesson-button" lesson-id="{{ lesson_and_tasks.id }}">
