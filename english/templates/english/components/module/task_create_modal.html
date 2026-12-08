@@ -23,9 +23,12 @@
                     {% for task_type in task_create_form.fields.type.queryset %}
                         <label class="task-create-type">
                             <input type="radio" name="{{ task_create_form.type.html_name }}" value="{{ task_type.code }}" class="task-create-type-input" {% if forloop.first %}checked{% endif %}>
-                            {% if task_type.icon %}
-                                <img src="{{ task_type.icon.url }}" class="task-create-type-icon" alt="{{ task_type.code }}">
-                            {% endif %}
+                            <span class="task-create-type-folder">
+                                <img src="{% static 'english/img/tasks/folders/standardFolder.svg' %}" class="task-create-type-folder-image" alt="">
+                                {% if task_type.icon %}
+                                    <img src="{{ task_type.icon.url }}" class="task-create-type-icon" alt="{{ task_type.code }}">
+                                {% endif %}
+                            </span>
                             <span class="task-create-type-title">{{ task_type.title }}</span>
                             <span class="task-create-type-subtitle">{{ task_type.subtitle }}</span>
                         </label>
@@ -38,7 +41,7 @@
             <div class="upload-csv-field">
                 <div class="task-create-label-row">
                     <label class="upload-csv-field-label" for="{{ task_create_form.name.id_for_label }}">Назва завдання</label>
-                    <span class="task-create-required" role="img" tabindex="0" aria-label="Назва завдання, яка буде відображена в блоці уроку">*</span>
+                    <span class="task-create-required" role="img" aria-label="Назва завдання, яка буде відображена в блоці уроку" title="Назва завдання, яка буде відображена в блоці уроку">*</span>
                 </div>
                 {{ task_create_form.name }}
             </div>
@@ -46,7 +49,7 @@
             <div class="upload-csv-field">
                 <div class="task-create-label-row">
                     <label class="upload-csv-field-label" for="{{ task_create_form.block.id_for_label }}">Блок уроку</label>
-                    <span class="task-create-required" role="img" tabindex="0" aria-label="Блок уроку, до якого буде додане завдання: &quot;Основний урок&quot; або &quot;Домашня практика&quot;">*</span>
+                    <span class="task-create-required" role="img" aria-label="Блок уроку, до якого буде додане завдання: &quot;Основний урок&quot; або &quot;Домашня практика&quot;" title="Блок уроку, до якого буде додане завдання: &quot;Основний урок&quot; або &quot;Домашня практика&quot;">*</span>
                 </div>
                 <div class="task-create-select-wrapper">
                     {{ task_create_form.block }}

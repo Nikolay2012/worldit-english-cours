@@ -5,7 +5,6 @@
     max-height: calc(100dvh - 32px);
     position: relative;
     padding: 24px;
-    gap: 24px;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
@@ -42,7 +41,7 @@
 .task-create-form {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 18px;
 }
 
 #taskCreateModal .info-block {
@@ -77,7 +76,7 @@
 .task-create-type {
     position: relative;
     flex: 0 0 calc((100% - 48px) / 5);
-    min-width: 110px;
+    min-width: 140px;
     padding: 12px 8px;
     display: flex;
     flex-direction: column;
@@ -111,11 +110,28 @@
     pointer-events: none;
 }
 
-.task-create-type-icon {
-    width: 48px;
-    height: 48px;
-    margin-bottom: 4px;
+.task-create-type-folder {
+    position: relative;
+    flex-shrink: 0;
+    width: 72px;
+    height: 72px;
+    margin-bottom: 8px;
+}
+
+.task-create-type-folder-image {
+    width: 100%;
+    height: 100%;
     object-fit: contain;
+}
+
+.task-create-type-icon {
+    position: absolute;
+    top: 58%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    transform: translate(-50%, -50%);
 }
 
 .task-create-type-title {
@@ -140,35 +156,6 @@
     position: relative;
     font-size: 1rem;
     color: #6C5DD3;
-    cursor: help;
-    outline: none;
-}
-
-.task-create-required::after {
-    content: attr(aria-label);
-    position: absolute;
-    bottom: calc(100% + 6px);
-    left: 50%;
-    z-index: 1;
-    width: max-content;
-    max-width: min(240px, 60vw);
-    padding: 6px 10px;
-    border-radius: 6px;
-    background-color: #0D133F;
-    font-size: 0.75rem;
-    line-height: 1.4;
-    color: #FFF;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transform: translateX(-50%);
-    transition: opacity 0.2s;
-}
-
-.task-create-required:hover::after,
-.task-create-required:focus::after {
-    opacity: 1;
-    visibility: visible;
 }
 
 .task-create-select-wrapper {
@@ -200,6 +187,11 @@
     margin-top: 8px;
 }
 
+#taskCreateModal .upload-csv-field-label {
+    font-size: 0.875rem;
+    color: var(--text-main);
+}
+
 .dark-body #taskCreateModal .closeModal {
     filter: invert(100%) sepia(21%) saturate(222%) hue-rotate(211deg) brightness(105%) contrast(101%);
 }
@@ -217,13 +209,12 @@
     background-color: rgba(108, 93, 211, 0.15);
 }
 
-.dark-body .task-create-required::after {
-    background-color: #FAF8FF;
-    color: #0D133F;
-}
-
 .dark-body .task-create-select option {
     background-color: var(--bg-primary);
+}
+
+.dark-body #taskCreateModal img {
+    filter: none
 }
 
 @media (max-width: 750px) {
@@ -240,5 +231,15 @@
 
     .task-create-type {
         flex-basis: 110px;
+    }
+
+    .task-create-type-folder {
+        width: 56px;
+        height: 56px;
+    }
+
+    .task-create-type-icon {
+        width: 16px;
+        height: 16px;
     }
 }
