@@ -106,6 +106,6 @@ urlpatterns = [
     path(
         "tasks/create/",
         EnglishTaskCreateEndpoint.as_view(),
-        name="create_task"
+        name="api_create_task"
     ),
 ]

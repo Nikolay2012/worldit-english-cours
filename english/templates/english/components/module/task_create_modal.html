@@ -12,7 +12,7 @@
             Оберіть формат завдання й додайте основну інформацію.
         </p>
 
-        <form class="task-create-form" id="taskCreateForm" method="post" action="{% url 'english:api:create_task' %}" novalidate>
+        <form class="task-create-form" id="taskCreateForm" method="post" action="{% url 'english:api:api_create_task' %}" novalidate>
             {% csrf_token %}
             {{ task_create_form.lesson }}
 

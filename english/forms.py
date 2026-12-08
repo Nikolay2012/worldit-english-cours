@@ -49,7 +49,7 @@ class EnglishTaskCreateForm(forms.ModelForm):
         
         self.fields["type"].queryset = EnglishTaskType.objects.filter(
             is_active=True
-            ).order_by("order")
+        ).order_by("order")
         
         self.fields["block"].choices = EnglishTask.block_choices
         
@@ -57,7 +57,11 @@ class EnglishTaskCreateForm(forms.ModelForm):
         # потому он и выбран здесь первым (на основе block_choices модели EnglishTask)
         self.fields["block"].initial = "lesson"
         
-        self.fields["lesson"].queryset = Lesson.objects.filter(
-            module=module,
-            module__course__english__isnull=False,
+        lessons = Lesson.objects.filter(
+            module__course__english__isnull=False
         )
+        
+        if module is not None:
+            lessons = lessons.filter(module=module)
+        
+        self.fields["lesson"].queryset = lessons

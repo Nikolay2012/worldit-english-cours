@@ -27,7 +27,7 @@ data-lesson-id="{{ lesson_and_tasks.lesson.id }}"
         {% if not is_staff and task.id not in opened_task_ids %}
             <img class="task-folder-icon" src="{% static 'english/img/tasks/icons/lock.svg' %}" alt="lock">
         {% else %}
-            <img class="task-folder-icon" src="{% static 'english/img/tasks/icons/'|add:task.icon|add:'.svg' %}" alt="{{ task.icon }}">
+            <img class="task-folder-icon" src="{{ task.icon_url }}" alt="{{ task.type.code }}">
         {% endif %}
     </div>
 
