@@ -1,0 +1,66 @@
+{% load static %}
+
+<div class="modal" id="taskCreateModal">
+
+    <div class="row">
+        <h3 id="taskCreateTitle">Додати завдання</h3>
+        <img src="{% static 'english/img/action_icons/close.svg' %}" class="closeModal" id="closeTaskCreateModalButton" alt="close">
+    </div>
+
+    <div class="info-block">
+        <p class="task-create-description">
+            Оберіть формат завдання й додайте основну інформацію.
+        </p>
+
+        <form class="task-create-form" id="taskCreateForm" method="post" action="{% url 'english:api:create_task' %}" novalidate>
+            {% csrf_token %}
+            {{ task_create_form.lesson }}
+
+            <fieldset class="task-create-types">
+                <legend class="upload-csv-field-label">Тип завдання</legend>
+
+                <div class="task-create-types-list">
+                    {% for task_type in task_create_form.fields.type.queryset %}
+                        <label class="task-create-type">
+                            <input type="radio" name="{{ task_create_form.type.html_name }}" value="{{ task_type.code }}" class="task-create-type-input" {% if forloop.first %}checked{% endif %}>
+                            {% if task_type.icon %}
+                                <img src="{{ task_type.icon.url }}" class="task-create-type-icon" alt="{{ task_type.code }}">
+                            {% endif %}
+                            <span class="task-create-type-title">{{ task_type.title }}</span>
+                            <span class="task-create-type-subtitle">{{ task_type.subtitle }}</span>
+                        </label>
+                    {% empty %}
+                        <p class="upload-csv-hint">Немає доступних типів завдань</p>
+                    {% endfor %}
+                </div>
+            </fieldset>
+
+            <div class="upload-csv-field">
+                <div class="task-create-label-row">
+                    <label class="upload-csv-field-label" for="{{ task_create_form.name.id_for_label }}">Назва завдання</label>
+                    <span class="task-create-required" role="img" tabindex="0" aria-label="Назва завдання, яка буде відображена в блоці уроку">*</span>
+                </div>
+                {{ task_create_form.name }}
+            </div>
+
+            <div class="upload-csv-field">
+                <div class="task-create-label-row">
+                    <label class="upload-csv-field-label" for="{{ task_create_form.block.id_for_label }}">Блок уроку</label>
+                    <span class="task-create-required" role="img" tabindex="0" aria-label="Блок уроку, до якого буде додане завдання: &quot;Основний урок&quot; або &quot;Домашня практика&quot;">*</span>
+                </div>
+                <div class="task-create-select-wrapper">
+                    {{ task_create_form.block }}
+                </div>
+            </div>
+
+            <div class="upload-csv-actions task-create-actions">
+                <button type="button" class="button upload-csv-cancel" id="cancelTaskCreateButton">
+                    Скасувати
+                </button>
+                <button type="submit" class="button upload-csv-confirm" id="submitTaskCreateButton" disabled>
+                    Продовжити
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

@@ -12,11 +12,11 @@ World IT
     <link rel="stylesheet" href="{% static 'english/css/components/task/import_csv.css' %}">
     <link rel="stylesheet" href="{% static 'english/css/components/task/upload_csv_modal.css' %}">
     <link rel="stylesheet" href="{% static 'english/css/components/task/run.css' %}">
-    {% if task.type == "words" %}
+    {% if task.type.code == "words" %}
         <link rel="stylesheet" href="{% static 'english/css/components/task/words_panel.css' %}">
         <link rel="stylesheet" href="{% static 'english/css/components/task/steps/question.css' %}">
     {% endif %}
-    {% if task.type == "sentences" %}
+    {% if task.type.code == "sentences" %}
         <link rel="stylesheet" href="{% static 'english/css/components/task/steps/sentence.css' %}">
         <link rel="stylesheet" href="{% static 'english/css/components/task/theory_panel.css' %}">
         <link rel="stylesheet" href="{% static 'english/css/components/task/words_panel.css' %}">
@@ -116,12 +116,12 @@ World IT
     <script src="{% static 'english/js/task/upload_csv/functions.js' %}"></script>
     <script src="{% static 'english/js/task/upload_csv/handlers.js' %}"></script>
     
-    {% if task.type == "words" %}
+    {% if task.type.code == "words" %}
         <script src="{% static 'english/js/task/words_panel.js' %}"></script>
         <script src="{% static 'english/js/task/upload_csv/words_list.js' %}"></script>
     {% endif %}
 
-    {% if task.type == "sentences" %}
+    {% if task.type.code == "sentences" %}
         {% if can_open_theory and can_open_answers_list %}
             <script src="{% static 'english/js/task/theory_panel.js' %}"></script>
         {% endif %}

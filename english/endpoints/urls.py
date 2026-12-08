@@ -3,6 +3,7 @@
 """
 
 from django.urls import path
+from english.endpoints.create_task import EnglishTaskCreateEndpoint
 from english.endpoints.lesson_tasks import LessonTasksEndpoint
 from english.endpoints.next_step import NextStepEndpoint
 from english.endpoints.sentence import SentenceEndpoint
@@ -101,5 +102,10 @@ urlpatterns = [
         "tasks/<int:task_id>/sentences/<int:step_id>/delete/",
         SentenceDeleteEndpoint.as_view(),
         name="api_delete_sentence"
+    ),
+    path(
+        "tasks/create/",
+        EnglishTaskCreateEndpoint.as_view(),
+        name="create_task"
     ),
 ]

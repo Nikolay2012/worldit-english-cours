@@ -66,6 +66,7 @@ from django.views.generic import ListView
 
 from WorldIT.decorators import required_type
 from courses.models import Lesson, Module
+from english.forms import EnglishTaskCreateForm
 from english.models.english_task import EnglishTask
 from english.models.english_task_step import EnglishTaskStep
 from english.models.open_english_task import OpenEnglishTask
@@ -123,6 +124,7 @@ class ModuleView(ListView):
             is_staff=self._is_staff(),
             header_links=self._get_header_links(),
             opened_task_ids=self._get_opened_task_ids(),
+            task_create_form=EnglishTaskCreateForm(module=self.module),
             **self._get_permissions()
         )
         

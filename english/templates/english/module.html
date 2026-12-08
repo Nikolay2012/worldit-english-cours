@@ -10,6 +10,10 @@ World IT
     <link rel="stylesheet" href="{% static 'english/css/module.css' %}">
     <link rel="stylesheet" href="{% static 'english/css/components/module/task_card.css' %}">
     <link rel="stylesheet" href="{% static 'english/css/components/module/delete_task_modal.css' %}">
+    {% if can_add %}
+        <link rel="stylesheet" href="{% static 'english/css/components/task/upload_csv_modal.css' %}">
+        <link rel="stylesheet" href="{% static 'english/css/components/module/task_create_modal.css' %}">
+    {% endif %}
 {% endblock %}
 
 {% block main %}
@@ -39,7 +43,7 @@ World IT
                             {% endif %}
 
                             {% if can_add %}
-                                <button type="button" class="button create-english-task-button">
+                                <button type="button" class="button create-english-task-button" data-open-task-create data-lesson-id="{{ lesson.id }}">
                                     <img src="{% static 'english/img/action_icons/plus.svg' %}" alt="plus">
                                     Додати завдання
                                 </button>
@@ -79,6 +83,10 @@ World IT
             {% endfor %}
             <div id="modalCover">
                 {% include 'english/components/module/delete_task_modal.html' %}
+                
+                {% if can_add %}
+                    {% include 'english/components/module/task_create_modal.html' %}
+                {% endif %}
             </div>
         {% else %}
             <p>Уроки відсутні</p>
@@ -94,4 +102,5 @@ World IT
     <script src="{% static 'english/js/module/lesson_tasks_delete.js' %}"></script>
     <script src="{% static 'english/js/module/lesson_edit.js' %}"></script>
     <script src="{% static 'english/js/module/lesson_save.js' %}"></script>
+    <script src="{% static 'english/js/module/task_create_modal.js' %}"></script>
 {% endblock %}
