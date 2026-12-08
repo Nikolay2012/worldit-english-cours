@@ -10,13 +10,6 @@ class EnglishTask(models.Model):
         ("homework", "Домашня практика")
     )
     
-    type_choices = (
-        ("words", "Слова"),
-        ("sentences", "Речення"),
-        ("video", "Відео"),
-        ("reading", "Читання"),
-    )
-    
     icon_choices = (
         ("history", "Історія"),
         ("text", "Текст"),
@@ -28,7 +21,11 @@ class EnglishTask(models.Model):
     
     name = models.CharField(max_length=255)
     block = models.CharField(max_length=20, choices=block_choices)
-    type = models.CharField(max_length=20, choices=type_choices)
+    type = models.ForeignKey(
+        'english.EnglishTaskType',
+        related_name='tasks',
+        on_delete=models.CASCADE
+    )
     icon = models.CharField(max_length=20, choices=icon_choices)
     
     order = models.IntegerField()
