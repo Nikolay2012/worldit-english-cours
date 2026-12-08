@@ -26,7 +26,6 @@ class EnglishTask(models.Model):
         related_name='tasks',
         on_delete=models.CASCADE
     )
-    icon = models.CharField(max_length=20, choices=icon_choices)
     
     order = models.IntegerField()
     is_available = models.BooleanField(default=True)
@@ -41,7 +40,11 @@ class EnglishTask(models.Model):
     
     @property
     def icon_url(self):
-        return static(f"english/img/icons/tasks/icons/{self.icon}.svg")
+        
+        if self.type.icon:
+            return self.type.icon.url
+        
+        return static("english/img/icons/tasks/icons/test.svg")
     
     def __str__(self):
         return f"<EnglishTask: {self.order}. {self.name}>"
