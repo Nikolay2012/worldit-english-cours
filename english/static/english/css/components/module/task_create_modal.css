@@ -42,6 +42,10 @@
     gap: 18px;
 }
 
+.upload-csv-field-input::placeholder {
+    color: #9994A7;
+}
+
 #taskCreateModal .info-block {
     display: flex;
     flex-direction: column;

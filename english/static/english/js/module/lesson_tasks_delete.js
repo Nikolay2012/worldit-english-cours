@@ -8,36 +8,42 @@ const confirmDeleteTaskButton = document.getElementById("confirmDeleteTaskButton
 
 let taskCardToDelete = null;
 
-taskDeleteButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-        const taskCard = button.closest(".task-card");
-
-        taskCardToDelete = taskCard;
-        
-        // Указываем название
-        const taskName = taskCard.querySelector(".task-pill-name");
-        const deleteTaskNameSpan = document.getElementById("deleteTaskName");
-        deleteTaskNameSpan.textContent = taskName.textContent
-
-        openModal(deleteTaskModal);
+if (taskDeleteButtons) {
+    taskDeleteButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+            const taskCard = button.closest(".task-card");
+    
+            taskCardToDelete = taskCard;
+            
+            // Указываем название
+            const taskName = taskCard.querySelector(".task-pill-name");
+            const deleteTaskNameSpan = document.getElementById("deleteTaskName");
+            deleteTaskNameSpan.textContent = taskName.textContent
+    
+            openModal(deleteTaskModal);
+        });
     });
-});
+}
 
 // Кнопка "Скасувати"
-cancelDeleteTaskButton.addEventListener("click", () => {
-    taskCardToDelete = null;
-    closeModal();
-});
+if (cancelDeleteTaskButton) {
+    cancelDeleteTaskButton.addEventListener("click", () => {
+        taskCardToDelete = null;
+        closeModal();
+    });
+}
 
 // Кнопка "Видалити"
-confirmDeleteTaskButton.addEventListener("click", () => {
+if (confirmDeleteTaskButton) {
+    confirmDeleteTaskButton.addEventListener("click", () => {
+        
+        if (!taskCardToDelete) {
+            return;
+        }
     
-    if (!taskCardToDelete) {
-        return;
-    }
-
-    taskCardToDelete.classList.add("is-deleted");
-    taskCardToDelete = null;
-
-    closeModal();
-});
+        taskCardToDelete.classList.add("is-deleted");
+        taskCardToDelete = null;
+    
+        closeModal();
+    });
+}

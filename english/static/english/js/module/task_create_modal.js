@@ -49,18 +49,27 @@ document.addEventListener("click", (event) => {
     openTaskCreateModal(Number(button.dataset.lessonId));
 });
 
-taskCreateForm.addEventListener("input", updateTaskCreateSubmitState);
-taskCreateForm.addEventListener("change", updateTaskCreateSubmitState);
+if (taskCreateForm) {
+    taskCreateForm.addEventListener("input", updateTaskCreateSubmitState);
+    taskCreateForm.addEventListener("change", updateTaskCreateSubmitState);
+}
 
-cancelTaskCreateButton.addEventListener("click", closeTaskCreateModal);
-closeTaskCreateModalButton.addEventListener("click", closeTaskCreateModal);
+if (cancelTaskCreateButton) {
+    cancelTaskCreateButton.addEventListener("click", closeTaskCreateModal);
+}
+if (cancelTaskCreateButton) {
+    closeTaskCreateModalButton.addEventListener(
+        "click", 
+        closeTaskCreateModal
+    );
+}
 
-taskCreateForm.addEventListener("submit", (event) => {
-
-    if (submitTaskCreateButton.disabled) {
-        event.preventDefault();
-        return;
-    }
-
-    console.log(collectTaskCreateData());
-});
+if (taskCreateForm) {
+    taskCreateForm.addEventListener("submit", (event) => {
+    
+        if (submitTaskCreateButton.disabled) {
+            event.preventDefault();
+            return;
+        }
+    });
+}

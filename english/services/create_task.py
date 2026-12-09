@@ -31,8 +31,7 @@ class CreateTaskService:
                 type=task_type,
                 name=name,
                 block=block,
-                order=self._get_next_order(lesson, block),
-                is_available=False,
+                order=self._get_next_order(lesson, block)
             )
     
     def _get_next_order(
