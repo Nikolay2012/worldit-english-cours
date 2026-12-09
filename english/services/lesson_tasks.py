@@ -35,7 +35,7 @@ from django.db import transaction
 
 from courses.models import Lesson
 from english.models.english_task import EnglishTask
-from english.models.question_image import QuestionImage
+from english.models.word_question_image import WordQuestionImage
 from english.services.exceptions import ValidationError, NotFoundError
 
 
@@ -173,7 +173,7 @@ class LessonTasksService:
     def _delete_tasks(self, deleted_ids: list[int]):
         
         image_names = list(
-            QuestionImage.objects.filter(
+            WordQuestionImage.objects.filter(
                 question__step__task__lesson=self.lesson,
                 question__step__task_id__in=deleted_ids
             ).exclude(

@@ -1,7 +1,7 @@
 from django.db import models
 
 
-class AnswerOption(models.Model):
+class WordAnswerOption(models.Model):
     
     language_choices = (
         ("en", "Англійська"),
@@ -9,7 +9,7 @@ class AnswerOption(models.Model):
     )
     
     question = models.ForeignKey(
-        "english.Question",
+        "english.WordQuestion",
         related_name="options",
         on_delete=models.CASCADE
     )
@@ -23,7 +23,7 @@ class AnswerOption(models.Model):
     order = models.IntegerField()
     
     def __str__(self):
-        return f"<AnswerOption: {self.question} - відповідь «{self.text}»>"
+        return f"<WordAnswerOption: {self.question} - відповідь «{self.text}»>"
     
     class Meta:
         constraints = [

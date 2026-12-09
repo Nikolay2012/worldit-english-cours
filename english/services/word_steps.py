@@ -10,7 +10,7 @@
 Наследует WordImporter, откуда берёт создание шага со всеми записями,
 сбор списка слов для клиента и константы (ANSWER_OPTIONS_COUNT, PLACEHOLDER_IMAGE)
 
-У каждого слова два набора вариантов ответа (AnswerOption.language):
+У каждого слова два набора вариантов ответа (WordAnswerOption.language):
 -uk - переводы, показываются, когда вопрос задан текстом (словом)
 -en - английские слова, показываются, когда вопрос задан картинкой
 В каждом наборе один правильный вариант и 5 неправильных,
@@ -22,8 +22,8 @@
 (без учёта регистра)
 -Проверяет, что в задании хватает других слов и переводов
 для неправильных вариантов ответа (по 5 на каждый набор)
--Создаёт новый шаг в конце задания, вместе с Question, QuestionImage
-и обоими наборами AnswerOption (uk и en)
+-Создаёт новый шаг в конце задания, вместе с WordQuestion, WordQuestionImage
+и обоими наборами WordAnswerOption (uk и en)
 -Если картинка не передана, она записывается как плейсхолдер
 
 Редактирование слова - метод .update():
@@ -71,14 +71,14 @@ from django.core.files.uploadedfile import UploadedFile
 from django.db import transaction
 from django.db.models import Max
 
-from english.models.answer_option import AnswerOption
+from english.models.word_answer_option import WordAnswerOption
 from english.models.english_task import EnglishTask
 from english.models.english_task_step import EnglishTaskStep
-from english.models.question import Question
+from english.models.word_question import WordQuestion
 from english.models.word_category import WordCategory
 from english.services.exceptions import NotFoundError, ValidationError
 from english.services.task_importers.word import WordImporter
-from english.models.question_image import QuestionImage
+from english.models.word_question_image import WordQuestionImage
 from english.models.student_progress import StudentProgress
 from english.services.progress import EnglishProgressService
 
@@ -94,7 +94,7 @@ class WordStepService(WordImporter):
         # Ибо endswith не принимает список []
         self.IMAGE_EXTENSIONS = (".png", ".jpg", ".jpeg")
         
-        # Всего две картинки (QuestionImage) для одного вопроса
+        # Всего две картинки (WordQuestionImage) для одного вопроса
         self.IMAGES_COUNT = 2
     
     def create(self, task_id: int, data, files) -> list[dict]:
@@ -143,7 +143,7 @@ class WordStepService(WordImporter):
             # Внутри транзакции запускаем создание EnglishTaskStep
             # Метод ._create_word_step() унаследован из WordImporter
             # А в самом же методе ._create_word_step(), 
-            # выполняется создание группы записей моделей Question, QuestionImage, AnswerOption
+            # выполняется создание группы записей моделей WordQuestion, WordQuestionImage, WordAnswerOption
             # По этому внутри транзакции
             self._create_word_step(
                 task=task,
@@ -193,8 +193,8 @@ class WordStepService(WordImporter):
             exclude_step=step
         )
         
-        question: Question = step.question
-        correct_answer_option: AnswerOption | None = question.options.filter(
+        question: WordQuestion = step.word_question
+        correct_answer_option: WordAnswerOption | None = question.options.filter(
             is_correct=True,
             language="uk"
         ).first()
@@ -245,8 +245,8 @@ class WordStepService(WordImporter):
             # Не записываем совпадающий перевод
             if translation != old_translation:
                 # Важный кусок обнволения, потому немного контекста:
-                # На каждый Question создаётся 6 AnswerOption-ов
-                # В этих AnswerOption's может быть перевод, который был обновлен
+                # На каждый WordQuestion создаётся 6 WordAnswerOption-ов
+                # В этих WordAnswerOption's может быть перевод, который был обновлен
                 # В задании, где обновленный перевод является правильным ответом, 
                 # он будет с is_correct=True
                 # Прямо тут, этот правильный перевод и обновляется
@@ -254,11 +254,11 @@ class WordStepService(WordImporter):
                 correct_answer_option.save()
                 
                 # Но этот перевод есть и в других шагах заданий (EnglishTaskStep), 
-                # где он является одним из 6-ти AnswerOption-ов
+                # где он является одним из 6-ти WordAnswerOption-ов
                 # И там этот перевод нужно тоже обновить
                 # Но в других заданиях, этот перевод уже будет одним из НЕправильных ответов
                 # Именно по этому, в фильтре указан is_correct=False
-                AnswerOption.objects.filter(
+                WordAnswerOption.objects.filter(
                     question__step__task=task,
                     is_correct=False,
                     language="uk",
@@ -271,7 +271,7 @@ class WordStepService(WordImporter):
                     language="en"
                 ).update(text=word)
                 
-                AnswerOption.objects.filter(
+                WordAnswerOption.objects.filter(
                     question__step__task=task,
                     language="en",
                     is_correct=False,
@@ -301,12 +301,16 @@ class WordStepService(WordImporter):
         
         return task
     
-    def _get_step(self, task: EnglishTask, step_id: int) -> EnglishTaskStep:
+    def _get_step(
+            self, 
+            task: EnglishTask, 
+            step_id: int
+        ) -> EnglishTaskStep:
         
         step = EnglishTaskStep.objects.filter(
             pk=step_id,
             task=task
-        ).select_related("question").first()
+        ).select_related("word_question").first()
         
         if step is None:
             raise NotFoundError("Слово не знайдено в цьому завданні")
@@ -395,7 +399,7 @@ class WordStepService(WordImporter):
             exclude_step: EnglishTaskStep | None = None
         ):
         
-        options = AnswerOption.objects.filter(
+        options = WordAnswerOption.objects.filter(
             question__step__task=task,
             is_correct=True,
             text__iexact=translation,
@@ -415,7 +419,7 @@ class WordStepService(WordImporter):
             exclude_step: EnglishTaskStep | None = None
         ):
         
-        questions = Question.objects.filter(
+        questions = WordQuestion.objects.filter(
             step__task=task,
             text__iexact=word
         )
@@ -431,13 +435,13 @@ class WordStepService(WordImporter):
     def _get_task_words(self, task: EnglishTask):
         
         return set(
-            Question.objects.filter(step__task=task).values_list("text", flat=True)
+            WordQuestion.objects.filter(step__task=task).values_list("text", flat=True)
         )
     
     def _get_task_translations(self, task: EnglishTask) -> set[str]:
         
         return set(
-            AnswerOption.objects.filter(
+            WordAnswerOption.objects.filter(
                 question__step__task=task,
                 language="uk",
                 is_correct=True
@@ -551,7 +555,7 @@ class WordStepService(WordImporter):
         step = self._get_step(task=task, step_id=step_id)
         
         image_names = list(
-            QuestionImage.objects.filter(
+            WordQuestionImage.objects.filter(
                 question__step=step,
                 is_placeholder=False
             ).exclude(

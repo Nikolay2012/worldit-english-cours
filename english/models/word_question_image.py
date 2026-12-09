@@ -1,10 +1,10 @@
 from django.db import models
 
 
-class QuestionImage(models.Model):
+class WordQuestionImage(models.Model):
     
     image = models.ImageField(
-        upload_to="english/questions/",
+        upload_to="english/words/questions/",
         null=True,
         blank=True
     )
@@ -16,13 +16,13 @@ class QuestionImage(models.Model):
     is_placeholder = models.BooleanField(default=False)
     
     question = models.ForeignKey(
-        "english.Question",
+        "english.WordQuestion",
         on_delete=models.CASCADE,
         related_name="images"
     )
     
     def __str__(self):
-        return f"<QuestionImage: {self.question} - {self.order}>"
+        return f"<WordQuestionImage: {self.question} - {self.order}>"
     
     class Meta:
         constraints = [

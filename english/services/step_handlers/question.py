@@ -17,7 +17,7 @@
     -текстом (слово) - вес 2
     -или одной из картинок вопроса, которые не плейсхолдеры - вес 1 у каждой
     если у вопроса нет настоящих картинок - вопрос всегда текстом
--Язык вариантов ответа зависит от вида вопроса (AnswerOption.language):
+-Язык вариантов ответа зависит от вида вопроса (WordAnswerOption.language):
     -текст - uk (переводы)
     -картинка - en (английские слова)
 -Набор вариантов считается целым, если в нём минимум 2 варианта
@@ -36,7 +36,7 @@
 -если такого варианта нет - перевод пустая строка
 
 Из ошибок, может подниматься ValidationError:
--у шага нет вопроса (Question)
+-у шага нет вопроса (WordQuestion)
 -набор вариантов uk не целый (и en тоже, если вопрос картинкой)
 -option_id не передан или не число
 -вариант ответа не принадлежит вопросу этого шага
@@ -45,9 +45,9 @@
 import random
 from itertools import combinations
 
-from english.models.answer_option import AnswerOption
+from english.models.word_answer_option import WordAnswerOption
 from english.models.english_task_step import EnglishTaskStep
-from english.models.question import Question
+from english.models.word_question import WordQuestion
 from english.models.student_answer import StudentAnswer
 from english.services.exceptions import ValidationError
 from english.services.step_handlers.base import StepHandler
@@ -69,8 +69,8 @@ class QuestionHandler(StepHandler):
         ) -> dict:
         
         try:
-            question: Question = step.question
-        except Question.DoesNotExist as error:
+            question: WordQuestion = step.word_question
+        except WordQuestion.DoesNotExist as error:
             raise ValidationError(
                 "Питання цього кроку відсутнє"
             ) from error
@@ -138,7 +138,7 @@ class QuestionHandler(StepHandler):
     
     def get_list_item(self, step: EnglishTaskStep) -> dict:
         
-        question: Question = step.question
+        question: WordQuestion = step.word_question
         translation = ""
         
         for option in question.options.all():
@@ -163,7 +163,11 @@ class QuestionHandler(StepHandler):
             ]
         }
     
-    def _get_option(self, step: EnglishTaskStep, data: dict) -> AnswerOption:
+    def _get_option(
+            self, 
+            step: EnglishTaskStep, 
+            data: dict
+        ) -> WordAnswerOption:
         
         try:
             option_id = int(data.get("option_id"))
@@ -172,7 +176,7 @@ class QuestionHandler(StepHandler):
                 "Некоректний варіант відповіді"
             ) from error
             
-        option: AnswerOption = step.question.options.filter(
+        option: WordAnswerOption = step.word_question.options.filter(
             pk=option_id
         ).first()
         
@@ -185,9 +189,9 @@ class QuestionHandler(StepHandler):
     
     def _get_options(
         self, 
-        question: Question, 
+        question: WordQuestion, 
         language: str
-    ) -> list[AnswerOption] |None:
+    ) -> list[WordAnswerOption] |None:
         
         options = [
             option for option in question.options.all()
@@ -208,16 +212,16 @@ class QuestionHandler(StepHandler):
     # Чтобы избежать повторов одних и тех же картинок подряд, и сделать прохождение разнообразнее
     # План записывается в формате: 
     # [
-    #     ("image", <QuestionImage: order=1>),
+    #     ("image", <WordQuestionImage: order=1>),
     #     ("en", None),
     #     ("en", None),
     #     ("uk", None),
-    #     ("image", <QuestionImage: order=0>),
+    #     ("image", <WordQuestionImage: order=0>),
     #     ("uk", None),
     # ]
     def _get_prompt_plan(
             self, 
-            question: Question,
+            question: WordQuestion,
             seed: str | None
         ) -> dict:
         
@@ -276,7 +280,7 @@ class QuestionHandler(StepHandler):
         
         return plan
     
-    def _get_prompt_images(self, question: Question) -> list:
+    def _get_prompt_images(self, question: WordQuestion) -> list:
         
         # Выбираем картинки, 
         # отсортированные в указанном по полю order порядке
@@ -294,9 +298,9 @@ class QuestionHandler(StepHandler):
     
     def _get_variant_data(
         self,
-        question: Question,
+        question: WordQuestion,
         variant: tuple
-    ) -> tuple[dict, list[AnswerOption]] | None:
+    ) -> tuple[dict, list[WordAnswerOption]] | None:
         
         kind, image = variant
         

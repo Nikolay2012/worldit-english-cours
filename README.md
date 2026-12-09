@@ -93,7 +93,7 @@ python manage.py makemigrations english
 
 Внутри новой миграции должны быть только новые таблицы и поля (EnglishCourse, TheoryImage, SentenceWordVariant, Sentence.variant и т. п.)
 
-Если в ней есть CreateModel для EnglishTask или Question (те модели, которые уже были добавлены ранее), то история миграций не подключилась и стоит вернуться к пункту 8
+Если в ней есть CreateModel для EnglishTask или WordQuestion (те модели, которые уже были добавлены ранее), то история миграций не подключилась и стоит вернуться к пункту 8
 
 Если миграция действительно там есть, то переходим к следующему пункту
 

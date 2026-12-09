@@ -3,11 +3,11 @@ from english.models import *
 
 # Register your models here.
 admin.site.register([
-    AnswerOption,
+    WordAnswerOption,
     EnglishTaskStep,
     EnglishTask,
     OpenEnglishTask,
-    Question,
+    WordQuestion,
     ReadingText,
     SentenceToken,
     Sentence,
@@ -16,7 +16,7 @@ admin.site.register([
     Theory,
     Video,
     WordCategory,
-    QuestionImage,
+    WordQuestionImage,
     SentenceWordVariant,
     TheoryImage,
     EnglishCourse,

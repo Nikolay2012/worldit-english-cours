@@ -14,7 +14,7 @@ TaskStepsService(task_id).delete_all()
 -Собирает имена файлов картинок задания до удаления записей
 -Удаляет все шаги задания,
 вместе с ними (через CASCADE) удаляются:
-    -у "Слова" - Question, QuestionImage и AnswerOption
+    -у "Слова" - WordQuestion, WordQuestionImage и WordAnswerOption
     -у "Речення" - Sentence и SentenceToken
     -у обоих типов - ответы студентов (StudentAnswer) по этим шагам
 -Удаляет данные, привязанные к самому заданию, а не к шагам - метод ._delete_type_data():
@@ -44,7 +44,7 @@ from django.core.files.storage import default_storage
 from django.db import transaction
 
 from english.models.english_task import EnglishTask
-from english.models.question_image import QuestionImage
+from english.models.word_question_image import WordQuestionImage
 from english.services.exceptions import NotFoundError
 
 
@@ -55,9 +55,9 @@ class TaskStepsService:
     def delete_all(self):
         
         # Имена файлов собираем ДО удаления,
-        # после delete() записей QuestionImage уже не будет
+        # после delete() записей WordQuestionImage уже не будет
         image_names = list(
-            QuestionImage.objects.filter(
+            WordQuestionImage.objects.filter(
                 question__step__task=self.task
             ).exclude(
                 image__isnull=True

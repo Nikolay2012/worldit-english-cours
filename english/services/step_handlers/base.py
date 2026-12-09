@@ -48,7 +48,7 @@ class StepHandler:
         raise NotImplementedError
     
     # Метод записи данных ответа студента, 
-    # а именно - с какими AnswerOption's связан StudentAnswer
+    # а именно - с какими WordAnswerOption's связан StudentAnswer
     def save_answer_details(
             self, 
             answer: StudentAnswer, 

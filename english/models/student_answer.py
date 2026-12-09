@@ -17,7 +17,7 @@ class StudentAnswer(models.Model):
     
     is_correct = models.BooleanField(default=False)
     selected_options = models.ManyToManyField(
-        "english.AnswerOption",
+        "english.WordAnswerOption",
         related_name="answers",
         blank=True
     )

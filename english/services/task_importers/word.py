@@ -22,7 +22,7 @@
 -в файле минимум 6 (ANSWER_OPTIONS_COUNT) разных слов и разных переводов,
 чтобы хватило на 5 неправильных вариантов в каждом наборе
 
-У каждого вопроса создаются два набора вариантов ответа (AnswerOption.language):
+У каждого вопроса создаются два набора вариантов ответа (WordAnswerOption.language):
 -uk - правильный перевод и 5 случайных переводов других слов файла
 -en - правильное слово и 5 случайных других слов файла
 uk показывается, когда вопрос задан текстом, en - когда картинкой
@@ -51,11 +51,11 @@ from django.db.models import Prefetch
 from django.templatetags.static import static
 from django.db import transaction
 
-from english.models.answer_option import AnswerOption
+from english.models.word_answer_option import WordAnswerOption
 from english.models.english_task import EnglishTask
 from english.models.english_task_step import EnglishTaskStep
-from english.models.question import Question
-from english.models.question_image import QuestionImage
+from english.models.word_question import WordQuestion
+from english.models.word_question_image import WordQuestionImage
 from english.models.word_category import WordCategory
 from english.services.exceptions import ValidationError
 from english.services.task_importers.base import BaseEnglishTaskImporter
@@ -163,10 +163,10 @@ class WordImporter(BaseEnglishTaskImporter):
         
         steps = task.steps.select_related(
             "category", 
-            "question"
+            "word_question"
         ).prefetch_related(
-            Prefetch("question__options", queryset=AnswerOption.objects.order_by("order")),
-            Prefetch("question__images", queryset=QuestionImage.objects.order_by("order"))
+            Prefetch("word_question__options", queryset=WordAnswerOption.objects.order_by("order")),
+            Prefetch("word_question__images", queryset=WordQuestionImage.objects.order_by("order"))
         ).order_by("order")
         
         # категории групп, на в дизайне: «Диеслова», «Займенники», «Именники» и др.
@@ -194,7 +194,7 @@ class WordImporter(BaseEnglishTaskImporter):
     
     def _serialize_word(self, step: EnglishTaskStep) -> dict:
         
-        question = step.question
+        question = step.word_question
         options = list(question.options.all())
         correct = next(
             (option for option in options if option.is_correct and option.language == "uk"), 
@@ -206,15 +206,14 @@ class WordImporter(BaseEnglishTaskImporter):
             "category": step.category.name,
             "question": {
                 "id": question.id,
-                "text": question.text,
-                "allows_multiple": question.allows_multiple,
+                "text": question.text
             },
             "translation": correct.text if correct else "",
             "options": [self._serialize_option(option) for option in options],
             "images": [self._serialize_image(image) for image in question.images.all()],
         }
     
-    def _serialize_option(self, option: AnswerOption) -> dict:
+    def _serialize_option(self, option: WordAnswerOption) -> dict:
         return {
             "id": option.id,
             "text": option.text,
@@ -223,7 +222,7 @@ class WordImporter(BaseEnglishTaskImporter):
             "order": option.order,
         }
 
-    def _serialize_image(self, image: QuestionImage) -> dict:
+    def _serialize_image(self, image: WordQuestionImage) -> dict:
         return {
             "id": image.id,
             "order": image.order,
@@ -244,9 +243,9 @@ class WordImporter(BaseEnglishTaskImporter):
         ):
         """
         Метод создания шага задания, и всех связанных записей:
-        -Вопроса (модель Question) - здесь, в этом методе
-        -Варианта ответа (AnswerOption) - метод ._create_answer_options()
-        -Изображения (QuestionImage) - метод ._create_question_images()
+        -Вопроса (модель WordQuestion) - здесь, в этом методе
+        -Варианта ответа (WordAnswerOption) - метод ._create_answer_options()
+        -Изображения (WordQuestionImage) - метод ._create_question_images()
         """
         
         step = EnglishTaskStep.objects.create(
@@ -256,10 +255,9 @@ class WordImporter(BaseEnglishTaskImporter):
             category=category
         )
         
-        question = Question.objects.create(
+        question = WordQuestion.objects.create(
             step=step,
-            text=row["word"],
-            allows_multiple=False # пока что, будет только False
+            text=row["word"]
         )
         
         self._create_answer_options(
@@ -283,7 +281,7 @@ class WordImporter(BaseEnglishTaskImporter):
     
     def _create_answer_options(
             self,
-            question: Question,
+            question: WordQuestion,
             correct: str,
             language: str,
             all_options: set[str]
@@ -313,8 +311,8 @@ class WordImporter(BaseEnglishTaskImporter):
         # путём вмешательства в работу JS клиента со стороны пользователя
         random.shuffle(options)
         
-        AnswerOption.objects.bulk_create([
-            AnswerOption(
+        WordAnswerOption.objects.bulk_create([
+            WordAnswerOption(
                 question=question,
                 is_correct=is_correct,
                 text=text,
@@ -325,7 +323,7 @@ class WordImporter(BaseEnglishTaskImporter):
     
     def _create_question_images(
             self,
-            question: Question,
+            question: WordQuestion,
             row: dict[str, str],
             image_files: tuple
         ):
@@ -333,7 +331,7 @@ class WordImporter(BaseEnglishTaskImporter):
         for img_index, file in enumerate(image_files):
             # Отдельно запишем файла
             # с еще одной проверкой
-            question_image = QuestionImage(
+            question_image = WordQuestionImage(
                 source_url=row[f"image_{img_index +1}"],
                 order=img_index,
                 is_placeholder=True if file is None else False,

@@ -354,11 +354,11 @@ class TaskRunner(
     def _get_steps(self):
         
         return self.task.steps.select_related(
-            "question",
+            "word_question",
             "category" # для words progress (там прогресс по словам разделен на категории)
         ).prefetch_related(
-            "question__options",
-            "question__images"
+            "word_question__options",
+            "word_question__images"
         ).order_by("order")
     
     def _get_step_data(self, step: EnglishTaskStep) -> dict:
