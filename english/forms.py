@@ -38,13 +38,13 @@ from english.models import EnglishTask, EnglishTaskType
 class EnglishTaskCreateForm(forms.ModelForm):
     """
     Форма модалки «Додати завдання»
-
+    
     - type: активные типы заданий, передаются по code
     - name: название задания
     - block: блок урока, по умолчанию «Основний урок»
     - lesson: урок, в котором нажата кнопка «Нове завдання», только из текущего модуля
     """
-
+    
     type = forms.ModelChoiceField(
         # типы будут заполнены уже через контекст страницы
         queryset=EnglishTaskType.objects.none(),
