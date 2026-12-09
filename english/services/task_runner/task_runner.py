@@ -14,50 +14,66 @@
 Общие методы для миксинов - в TaskRunnerBase (заглушки)
 
 Создание - TaskRunner(task_id, user):
--task - активное задание курса английского (settings.ENGLISH_COURSE_ID)
+-task - активное задание (is_active = True) курса английского
+(у курса есть запись EnglishCourse) - метод ._get_task()
 -student - профиль студента пользователя (у персонала None)
--STAFF_TYPES = ["admin"] - типы персонала, у которых прогресс не записывается
+-STAFF_TYPES = ["admin"] - типы персонала, у которых прогресс не записывается - метод ._is_staff()
 
 Следующий шаг - метод .get_next_step(after_step_id):
 -Персонал - метод ._get_staff_next_step():
     -без after_step_id - первый шаг по order
     -с after_step_id - следующий по order после него
-    -процент - доля шагов до текущего - метод ._get_staff_progress()
+    -процент - доля шагов до текущего - метод ._get_staff_progress(),
+    если следующего шага нет - 100% и задание пройдено
 -Студент - метод ._get_student_next_step():
-    -метод выбора по типу задания (словарь next_step_methods)
+    -метод выбора по коду типа задания (словарь next_step_methods)
     -"words" - ._get_student_words_next_step()
     -"sentences" - ._get_student_sentences_next_step()
--Данные шага собирает обработчик по виду шага (StepHandlerRegistry)
+    -для другого типа - ValidationError
+-Данные шага собирает обработчик по виду шага (StepHandlerRegistry) - метод ._get_step_data():
+    -персоналу - без seed, обработчик выдаёт шаг в базовом виде
+    -студенту - seed = "<id студента>:<id шага>" и количество его правильных ответов на шаг
+    (по ним QuestionHandler выбирает вид вопроса из плана)
 -Возвращает {"step": {...} или None, "progress": {"percent", "is_completed"}}
 step = None - задание пройдено
 
 Ответ на шаг - метод .answer(step_id, data):
--Персонал - метод ._staff_answer(): только проверка, без записи в БД
+-Шаг ищется только среди шагов этого задания - метод ._get_task_step()
+-Персонал - метод ._staff_answer():
+    -только проверка обработчиком шага, без записи в БД
+    -процент - доля шагов до текущего включительно
 -Студент - метод ._student_answer():
     -проверка ответа обработчиком шага (.check())
     -в транзакции с блокировкой записи прогресса (select_for_update):
-        -шаг должен совпадать с StudentProgress.current_step
-        (защита от повторного ответа)
+        -запись прогресса должна существовать, а шаг - совпадать с StudentProgress.current_step
+        (защита от повторного ответа и ответа на устаревший шаг)
         -StudentAnswer и подробности ответа (.save_answer_details())
         -пересчёт прогресса - метод ._update_progress_record()
 -Возвращает {"is_correct", "progress": {"percent", "is_completed"}}
 
 Пересчёт прогресса студента - метод ._update_progress_record():
 -answered_count - все ответы студента в задании
--correct_count - правильные ответы по шагам, по каждому шагу не больше required
--required - правильных ответов на шаг по типу задания
-(EnglishProgressService: "words" - 6, "sentences" - 1)
+-correct_count - правильные ответы по шагам, по каждому шагу не больше required -
+метод ._get_correct_by_step()
+-required - правильных ответов на шаг по коду типа задания
+(EnglishProgressService: "words" - 6, "sentences" - 1, остальные - 1)
 -current_step сбрасывается в None
--задание завершено, если correct_count >= шаги × required
+-задание завершено (status = "completed", completed_at), если correct_count >= шаги × required
 
 Процент студента - метод ._get_student_progress():
--считает EnglishProgressService.get_task_percent() с учётом типа задания
+-считает EnglishProgressService.get_task_percent() с учётом кода типа задания
 -is_completed - есть шаги и статус "completed"
+
+Запись прогресса студента (StudentProgress) создаётся при первом запросе шага
+со статусом "in_progress" - метод ._get_progress_record()
+
+Шаги задания загружаются по order вместе с данными «Слів»
+(вопрос, категория, варианты ответа, картинки) - метод ._get_steps()
 
 Из ошибок, могут подниматься:
 -NotFoundError - задание не найдено или неактивно, шаг не найден в задании
 -ValidationError - тип задания без прохождения, неактуальный шаг
-(повторный ответ или нет записи прогресса), некорректный ответ
+(повторный ответ или нет записи прогресса), некорректный ответ (из обработчика шага)
 """
 
 from django.db import transaction

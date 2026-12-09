@@ -7,9 +7,9 @@ GET /courses/english/modules/<module_id>/lessons/<lesson_id>/tasks/<task_id>/
 
 Доступ - admin, student
 
-Задание ищется только внутри указанного урока, модуля и курса английского,
-и только среди активных заданий (is_active = True)
-Если задание не найдено (удалено или в архиве):
+Задание ищется только внутри указанного урока, модуля и курса английского
+(у курса есть запись EnglishCourse), и только среди активных заданий (is_active = True)
+Если задание не найдено (удалено или в архиве) - метод ._redirect_to_module_or_404():
 -модуль существует - переадресация на страницу модуля
 -модуля тоже нет - 404
 
@@ -19,24 +19,34 @@ GET /courses/english/modules/<module_id>/lessons/<lesson_id>/tasks/<task_id>/
 у задания есть шаги, оно доступно и открыто этому студенту
 иначе - переадресация на страницу модуля с сообщением «Це завдання ще не відкрите.»
 
-Что показывается на странице (content_component):
+Что показывается на странице (content_component) - метод ._get_content_component():
 -у задания есть шаги - run (прохождение, для персонала и студента)
 -персонал, шагов нет - import_csv
 -студент, шагов нет - empty
 (сейчас студента до этого не допускает can_access, оставлено про запас)
 
-Что передаётся в шаблон english/task.html:
+Контекст собирается в два шага - метод .get_context_data():
+1) общие данные для всех типов заданий
+2) данные по коду типа задания (type.code) - метод ._get_type_context(),
+они записываются поверх общих и могут их перекрыть
+
+Общие данные:
 -task - задание
 -content_component - путь к шаблону компонента
 -can_import - показывать ли кнопку «Завантажити» (персонал и шагов нет)
 -header_links - хлебные крошки
 -can_open_theory - показывать ли кнопку «Допомога» (тип "sentences")
 -can_open_answers_history - подключать ли боковую панель предложений (тип "sentences")
--данные по типу задания - метод ._get_type_context():
-    -"words" - WordsTaskContentMixin._get_words_context()
-    (can_open_words_list, can_edit_words и тексты загрузки)
-    -"sentences" - SentencesTaskContentMixin._get_sentences_context()
-    (can_open_answers_list, can_edit_sentences и тексты загрузки)
+
+Данные по типу задания:
+-"words" - WordsTaskContentMixin._get_words_context()
+(can_open_words_list, can_edit_words и тексты загрузки)
+-"sentences" - SentencesTaskContentMixin._get_sentences_context()
+(can_open_answers_list, can_edit_sentences, theory_blocks и тексты загрузки)
+-любой другой тип - ExceptTaskContentMixin._get_except_context():
+тип ещё не настроен, can_import = False и сообщение об этом вместо загрузки csv
+
+Новый тип задания: свой миксин контекста и строка в словаре ._get_type_context()
 """
 
 from django.contrib import messages
@@ -76,6 +86,7 @@ class EnglishTaskView(
     context_object_name = "task"
     
     def get_queryset(self):
+        
         return EnglishTask.objects.filter(
             lesson__module__course__english__isnull=False,
             lesson__module_id=self.kwargs["module_id"],

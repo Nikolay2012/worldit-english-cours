@@ -1,4 +1,26 @@
+"""
+Миксин контекста страницы задания, тип которого ещё не настроен
 
+Подключается к EnglishTaskView и вызывается через ._get_type_context(),
+когда для кода типа задания (type.code) нет своего миксина контекста
+Например: админ создал в админке новый тип (EnglishTaskType),
+а логика импорта и прохождения для него ещё не написана
+
+Задача миксина - не ронять страницу задания,
+а показать админу понятное сообщение вместо загрузки csv
+
+Возвращает данные для шаблонов - метод ._get_except_context(has_steps):
+-can_import = False - кнопка «Завантажити» не показывается
+(перекрывает общее значение can_import из EnglishTaskView)
+-import_title, import_text - заголовок и абзацы сообщения о ненастроенном типе
+has_steps принимается по общему интерфейсу методов контекста, но не используется
+
+Студент на такую страницу не попадает: у задания нет шагов,
+и EnglishTaskService.can_access() его не пропустит
+
+Когда для типа появится своя логика, в EnglishTaskView._get_type_context()
+добавляется его миксин, и этот контекст для типа больше не используется
+"""
 
 from english.views.task.mixins.base import TaskContentBase
 
@@ -6,7 +28,7 @@ from english.views.task.mixins.base import TaskContentBase
 class ExceptTaskContentMixin(TaskContentBase):
     
     def _get_except_context(self, has_steps: bool):
-
+        
         return {
             "can_import": False,
             "import_title": "Цей тип завдань не налаштований",

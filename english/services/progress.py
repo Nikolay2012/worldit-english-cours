@@ -6,25 +6,36 @@
 -AllModulesView - проценты модулей (.get_modules_percents())
 -страница курсов (courses) - процент курса (.get_course_percent()),
 подключение описано в README.md
+-сервисы изменения шагов (SentenceStepService, WordStepService) - пересчёт прогресса
+всех студентов по заданию после изменения его шагов (.recalculate_task_progress())
 
 Прогресс считается только для студента:
 записи прогресса (StudentProgress) есть только у него
 Для персонала сервис не создаётся
 
 Использование:
-EnglishProgressService(student).get_task_percent(steps_count, correct_count) - процент задания
-EnglishProgressService(student).get_tasks_percents() - {id задания: процент}
-EnglishProgressService(student).get_modules_percents() - {id модуля: процент}
-EnglishProgressService(student).get_course_percent() - процент курса
+EnglishProgressService(student, course_id).get_task_percent(steps_count, correct_count, task_type) - процент задания
+EnglishProgressService(student, course_id).get_tasks_percents() - {id задания: процент}
+EnglishProgressService(student, course_id).get_modules_percents() - {id модуля: процент}
+EnglishProgressService(student, course_id).get_course_percent() - процент курса
+EnglishProgressService.recalculate_task_progress(task) - пересчёт прогресса по заданию (без экземпляра)
+
+course_id - id курса (Course), у которого есть запись EnglishCourse
+Без course_id методы, которые загружают задания, ничего не найдут и вернут 0 / пустой словарь
+.get_task_percent() и .recalculate_task_progress() от course_id не зависят
+
+Сколько правильных ответов нужно на один шаг (REQUIRED_CORRECT_ANSWERS, по коду типа задания):
+-"words" - 6
+-"sentences" - 1
+-остальные типы - 1
 
 Три уровня, каждый считается из предыдущего:
--задание - правильные ответы / (шагов × 6 (REQUIRED_CORRECT_ANSWERS)) × 100,
-не больше 100
+-задание - правильные ответы / (шагов × правильных ответов на шаг) × 100, не больше 100
 -модуль - среднее процентов его заданий
 -курс - среднее процентов модулей
 
 Учитываются только задания:
--курса английского (settings.ENGLISH_COURSE_ID)
+-указанного курса (course_id)
 -активные (is_active = True)
 -с хотя бы одним шагом
 Задание без записи StudentProgress - 0%
@@ -34,8 +45,8 @@ EnglishProgressService(student).get_course_percent() - процент курса
 -процент задания - round
 -процент модуля и курса - вниз (//)
 
-Данные загружаются один раз на экземпляр сервиса (2 запроса к БД):
--задания курса с количеством шагов и id модуля - ._get_tasks()
+Данные загружаются один раз на экземпляр сервиса:
+-задания курса с количеством шагов, id модуля и типом - ._get_tasks()
 -правильные ответы студента по заданиям - ._get_correct_by_task()
 Дальше все методы работают с ними в памяти,
 поэтому для нескольких уровней на одной странице достаточно одного экземпляра
@@ -43,7 +54,14 @@ EnglishProgressService(student).get_course_percent() - процент курса
 .get_task_percent() в БД не обращается,
 его можно вызывать без загрузки заданий (как в TaskRunner)
 
-Все методы возвращают int от 0 до 100
+.recalculate_task_progress(task):
+-пересчитывает correct_count и answered_count в StudentProgress всех студентов по заданию
+-на каждый шаг засчитывается не больше нужного числа правильных ответов
+-отмечает задание выполненным (status = "completed", completed_at), если правильных ответов хватает
+-выполненное задание обратно в незавершённое не переводит
+-блокирует записи прогресса через select_for_update, поэтому вызывается внутри транзакции
+
+Методы процентов возвращают int от 0 до 100
 """
 
 from django.utils import timezone

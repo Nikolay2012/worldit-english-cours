@@ -6,7 +6,11 @@
 и реализует методы по-своему
 
 Методы интерфейса:
--.get_step_data(step) - собрать данные шага для отправки клиенту
+-.get_step_data(step, seed, correct_count) - собрать данные шага для отправки клиенту
+    -seed - строка для детерминированной случайности, TaskRunner передаёт "<id студента>:<id шага>",
+    для персонала - None
+    -correct_count - сколько правильных ответов студент уже дал на этот шаг
+    Обработчик может не использовать seed и correct_count, если ему они не нужны
 -.check(step, data) - проверить ответ пользователя, вернуть True или False
 -.save_answer_details(answer, step, data) - записать подробности ответа студента
 в StudentAnswer (вызывается после .check(), данные уже проверены)
@@ -23,6 +27,9 @@
 Реализации:
 -QuestionHandler - шаг с вопросом и вариантами ответа (kind = "question")
 -SentenceHandler - шаг с предложением «Скласти» или «Доповнити» (kind = "sentence")
+
+Новый вид шага: наследник этого класса со всеми четырьмя методами
+и строка в StepHandlerRegistry
 """
 
 from english.models.english_task_step import EnglishTaskStep
