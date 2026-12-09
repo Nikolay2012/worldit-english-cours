@@ -292,7 +292,7 @@ class WordStepService(WordImporter):
         
         task = EnglishTask.objects.filter(
             pk=task_id,
-            type="words",
+            type__code="words",
             lesson__module__course__english__isnull=False
         ).first()
         

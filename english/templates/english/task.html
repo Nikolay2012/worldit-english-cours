@@ -28,7 +28,7 @@ World IT
     <div class="task-page-header page-title">
         <h2>
             {% if task %}
-                {{ task.get_type_display }}
+                {{ task.type.title }}
             {% else %}
                 Завдання
             {% endif %}

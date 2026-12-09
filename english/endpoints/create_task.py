@@ -22,11 +22,8 @@ class EnglishTaskCreateEndpoint(View):
     http_method_names = ["post"]
     
     def post(self, request):
-        print(request.POST)
         
         form = EnglishTaskCreateForm(request.POST)
-        
-        print(form.is_bound)
         
         if not form.is_valid():
             messages.error(

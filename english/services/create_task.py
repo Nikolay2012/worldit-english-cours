@@ -20,8 +20,6 @@ class CreateTaskService:
             block: str
         ):
         
-        print(lesson, task_type, name, block)
-        
         with transaction.atomic():
             
             lesson = Lesson.objects.select_for_update().get(

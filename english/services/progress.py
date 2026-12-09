@@ -86,7 +86,7 @@ class EnglishProgressService:
     @classmethod
     def recalculate_task_progress(cls, task) -> None:
         
-        required = cls.get_required_correct_answers(task.type)
+        required = cls.get_required_correct_answers(task.type.code)
         steps_count = task.steps.count()
         
         correct_by_student = {}
@@ -198,7 +198,7 @@ class EnglishProgressService:
             task.id: self.get_task_percent(
                 correct_count=correct_by_task.get(task.id, 0),
                 steps_count=task.steps_count,
-                task_type=task.type
+                task_type=task.type.code
             ) for task in self._get_tasks()
         }
     

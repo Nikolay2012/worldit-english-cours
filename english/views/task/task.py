@@ -50,6 +50,7 @@ from WorldIT.decorators import required_type
 from courses.models import Lesson, Module
 from english.models import EnglishTask
 from english.services.task import EnglishTaskService
+from english.views.task.mixins.task_except import ExceptTaskContentMixin
 from english.views.task.mixins.words import WordsTaskContentMixin
 from english.views.task.mixins.sentences import SentencesTaskContentMixin
 
@@ -66,7 +67,8 @@ STAFF_TYPES = ["admin"]
 class EnglishTaskView(
         DetailView,
         WordsTaskContentMixin,
-        SentencesTaskContentMixin
+        SentencesTaskContentMixin,
+        ExceptTaskContentMixin
     ):
     
     http_method_names = ["get"]
@@ -89,7 +91,9 @@ class EnglishTaskView(
             return self._redirect_to_module_or_404()
         
         if not self._is_staff() and not self._student_can_acess():
+            
             messages.info(request, "Це завдання ще не відкрите.")
+            
             return redirect(self._get_module_url())
         
         context = self.get_context_data(object=self.object)
@@ -128,14 +132,17 @@ class EnglishTaskView(
         context = super().get_context_data(**kwargs)
         
         has_steps = EnglishTaskService(self.object).has_steps()
+        type_code = self.object.type.code
         
         context.update(
             can_import=self._is_staff() and not has_steps,
             content_component=self._get_content_component(has_steps=has_steps),
             header_links=self._get_header_links(),
-            can_open_theory = True if self.object.type == "sentences" else False,
-            can_open_answers_history = True if self.object.type == "sentences" else False,
-            **self._get_type_context(has_steps=has_steps)
+            can_open_theory = True if type_code == "sentences" else False,
+            can_open_answers_history = True if type_code == "sentences" else False,
+        )
+        context.update(
+            self._get_type_context(has_steps=has_steps)
         )
         
         return context
@@ -168,7 +175,10 @@ class EnglishTaskView(
             "sentences": self._get_sentences_context
         }
         
-        builder = context_builders.get(self.object.type)
+        builder = context_builders.get(self.object.type.code)
+        
+        if builder is None:
+            builder = self._get_except_context
         
         return builder(has_steps=has_steps) if builder else {}
     

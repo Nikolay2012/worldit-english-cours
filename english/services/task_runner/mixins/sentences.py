@@ -64,7 +64,7 @@ class SentencesTaskRunnerMixin(TaskRunnerBase):
     
     def get_sentences_progress(self) -> dict:
         
-        if self.task.type != "sentences":
+        if self.task.type.code != "sentences":
             raise ValidationError(
                 "Історія відповідей доступна лише для речень"
             )

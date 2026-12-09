@@ -273,7 +273,7 @@ class TaskRunner(
             "sentences": self._get_student_sentences_next_step,
         }
         
-        method = next_step_methods.get(self.task.type)
+        method = next_step_methods.get(self.task.type.code)
         
         if method is None:
             raise ValidationError("Для цього типу завдання проходження не підтримується")
@@ -281,8 +281,9 @@ class TaskRunner(
         return method()
     
     def _get_required_correct_answers(self) -> int:
+        
         return EnglishProgressService.get_required_correct_answers(
-            self.task.type
+            self.task.type.code
         )
     
     def _get_last_answered_step_id(self) -> int | None:
@@ -332,7 +333,7 @@ class TaskRunner(
         ).get_task_percent(
             steps_count=steps_count,
             correct_count=progress.correct_count,
-            task_type=self.task.type
+            task_type=self.task.type.code
         )
         
         return {

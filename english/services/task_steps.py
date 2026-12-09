@@ -100,7 +100,7 @@ class TaskStepsService:
             "sentences": self._delete_sentence_word_variants
         }
         
-        method = delete_methods.get(self.task.type)
+        method = delete_methods.get(self.task.type.code)
         
         if method is not None:
             return method()

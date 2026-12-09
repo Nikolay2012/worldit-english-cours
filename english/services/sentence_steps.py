@@ -217,7 +217,7 @@ class SentenceStepService(SentenceImporter):
         
         task = EnglishTask.objects.filter(
             id=task_id,
-            type="sentences",
+            type__code="sentences",
             lesson__module__course__english__isnull=False
         ).first()
         

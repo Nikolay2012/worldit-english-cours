@@ -42,7 +42,7 @@ class TaskImportersRegistry:
         task_type = EnglishTask.objects.filter(
             pk=task_id,
             lesson__module__course__english__isnull=False
-        ).values_list("type", flat=True).first()
+        ).values_list("type__code", flat=True).first()
         
         if task_type is None:
             raise NotFoundError("Завдання не знайдено")

@@ -168,7 +168,7 @@ class ModuleView(ListView):
                     task.progress_percent = progress_service.get_task_percent(
                         steps_count=steps_count,
                         correct_count=progress.correct_count,
-                        task_type=task.type
+                        task_type=task.type.code
                     )
                     task.is_completed = progress.status == "completed"
     
