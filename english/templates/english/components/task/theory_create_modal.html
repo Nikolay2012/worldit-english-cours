@@ -1,0 +1,65 @@
+{% load static %}
+
+<div class="modal" id="theoryCreateModal">
+
+    <div class="row">
+        <h3 id="theoryCreateTitle">Додати теорію</h3>
+        <img src="{% static 'english/img/action_icons/close.svg' %}" class="closeModal" id="closeTheoryCreateModalButton" alt="close">
+    </div>
+
+    <div class="info-block">
+        <form class="theory-create-form" id="theoryCreateForm" method="post" action="" enctype="multipart/form-data" novalidate>
+            {% csrf_token %}
+            {{ theory_form.task }}
+
+            <div class="upload-csv-field">
+                <label class="upload-csv-field-label" for="{{ theory_form.title.id_for_label }}">{{ theory_form.title.label }}</label>
+                {{ theory_form.title }}
+            </div>
+
+            <div class="upload-csv-field">
+                <div class="theory-create-label-row">
+                    <label class="upload-csv-field-label" id="theoryCreateTextLabel" for="theoryCreateEditor">{{ theory_form.text.label }}</label>
+                </div>
+                <div
+                    class="upload-csv-field-input theory-create-editor"
+                    id="theoryCreateEditor"
+                    contenteditable="true"
+                    role="textbox"
+                    aria-multiline="true"
+                    aria-labelledby="theoryCreateTextLabel"
+                    data-placeholder="{{ theory_form.text.field.widget.attrs.placeholder }}"
+                ></div>
+                {{ theory_form.text }}
+            </div>
+
+            <div class="upload-csv-field">
+                <span class="upload-csv-field-label">{{ theory_form.images.label }}</span>
+
+                <div class="row img-row drop-area" data-path="{% static 'cabinet/img/file_icons/' %}">
+                    <span class="image-instruction">
+                        <p>Перетягніть файл сюди або оберіть файл</p>
+                        <p>Підтримуються: .png, .jpg, .jpeg</p>
+                    </span>
+                    <div class="preview-img file-img-container" data-path="{% static 'cabinet/img/file_icons/' %}"></div>
+                    {{ theory_form.images }}
+                    <input type="file" class="additional-file-input" multiple accept=".png, .jpg, .jpeg" hidden>
+                    <img src="{% static 'english/img/action_icons/plus.svg' %}" alt="plus" class="add-file">
+                </div>
+            </div>
+
+            <p class="upload-csv-hint">{{ theory_form.text.help_text }}</p>
+
+            <div class="upload-csv-actions">
+                <div class="upload-csv-actions-right-container">
+                    <button type="button" class="button upload-csv-cancel" id="cancelTheoryCreateButton">
+                        Скасувати
+                    </button>
+                    <button type="submit" class="button upload-csv-confirm" id="submitTheoryCreateButton">
+                        Зберегти
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,235 @@
+#theoryCreateModal {
+    width: 555px;
+    height: auto;
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    position: relative;
+    padding: 24px;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+#theoryCreateModal .row {
+    flex-shrink: 0;
+}
+
+#theoryCreateModal .closeModal {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+#theoryCreateModal #theoryCreateTitle {
+    margin: 0;
+    padding-right: 48px;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+#theoryCreateModal .info-block {
+    display: flex;
+    flex-direction: column;
+    margin-top: 24px;
+}
+
+.theory-create-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.theory-create-label-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+#theoryCreateModal .upload-csv-field-label {
+    font-size: 0.875rem;
+    color: var(--text-main);
+}
+
+.theory-create-tooltip {
+    font-size: 1rem;
+    color: #6C5DD3;
+}
+
+#theoryCreateModal .upload-csv-field-input::placeholder {
+    color: #9994A7;
+}
+
+#theoryCreateModal .theory-create-editor {
+    height: auto;
+    min-height: 180px;
+    max-height: 320px;
+    padding: 10px 12px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+    cursor: text;
+    outline: none;
+}
+
+#theoryCreateModal .theory-create-editor:empty::before {
+    content: attr(data-placeholder);
+    color: #9994A7;
+    pointer-events: none;
+}
+
+#theoryCreateModal .theory-create-editor b,
+#theoryCreateModal .theory-create-editor strong {
+    font-weight: inherit;
+    color: #F98232;
+}
+
+#theoryCreateModal .drop-area {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 110px;
+    padding: 16px;
+    border: 1px dashed #E4E4E7;
+    border-radius: 8px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+#theoryCreateModal .image-instruction {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    pointer-events: none;
+}
+
+#theoryCreateModal .image-instruction p {
+    margin: 0;
+    font-size: 0.875rem;
+    color: #9994A7;
+}
+
+#theoryCreateModal .file-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+#theoryCreateModal .drop-area:has(.file-container) .file-input {
+    display: none;
+}
+
+#theoryCreateModal .file-img-container {
+    display: none;
+}
+
+#theoryCreateModal .file-img-container:has(div) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+}
+
+#theoryCreateModal .file-img-container div {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: end;
+    gap: 8px;
+    width: 65px;
+    height: 75px;
+    padding: 5px;
+    border: 1px dashed var(--bg-primary);
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+#theoryCreateModal .file-img-container div img {
+    max-width: 90%;
+    max-height: 60%;
+}
+
+#theoryCreateModal .file-img-container div p {
+    margin: 0;
+    font-size: 0.6rem;
+}
+
+#theoryCreateModal .file-img-container .remove-file {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 25px;
+    height: 25px;
+    max-width: none;
+    max-height: none;
+    border-radius: 100%;
+    background-color: var(--white);
+    cursor: pointer;
+    transition: scale 0.2s;
+}
+
+#theoryCreateModal .file-img-container .remove-file:hover {
+    scale: 1.1;
+}
+
+#theoryCreateModal .drop-area:has(.file-container) {
+    padding: 12px 40px;
+}
+
+#theoryCreateModal .add-file {
+    display: none;
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    width: 26px;
+    height: 26px;
+    cursor: pointer;
+}
+
+#theoryCreateModal .drop-area:has(.file-container) .add-file {
+    display: flex;
+}
+
+#theoryCreateModal .upload-csv-actions {
+    margin-top: 8px;
+}
+
+.dark-body #theoryCreateModal .closeModal {
+    filter: invert(100%) sepia(21%) saturate(222%) hue-rotate(211deg) brightness(105%) contrast(101%);
+}
+
+.dark-body #theoryCreateModal .drop-area {
+    border-color: #FAF8FF;
+}
+
+.dark-body #theoryCreateModal .file-img-container div {
+    border-color: #FAF8FF;
+}
+
+.dark-body #theoryCreateModal .add-file {
+    filter: invert(100%) sepia(21%) saturate(222%) hue-rotate(211deg) brightness(105%) contrast(101%);
+}
+
+@media (max-width: 750px) {
+    #theoryCreateModal {
+        width: calc(100% - 40px);
+    }
+}
+
+@media (max-width: 500px) {
+    #theoryCreateModal {
+        width: 343px;
+        max-width: calc(100% - 32px);
+    }
+}

@@ -22,6 +22,9 @@ World IT
         <link rel="stylesheet" href="{% static 'english/css/components/task/words_panel.css' %}">
         <link rel="stylesheet" href="{% static 'english/css/components/task/sentences_panel.css' %}">
     {% endif %}
+    {% if can_edit_theory %}
+        <link rel="stylesheet" href="{% static 'english/css/components/task/theory_create_modal.css' %}">
+    {% endif %}
 {% endblock %}
 
 {% block main %}
@@ -77,6 +80,10 @@ World IT
         </div>
         <div id="modalCover">
             {% include 'english/components/task/upload_csv_modal.html' with task=task %}
+
+            {% if can_edit_theory %}
+                {% include 'english/components/task/theory_create_modal.html' %}
+            {% endif %}
         </div>
 
         <div class="modal" id="messageModal" role="status">
@@ -129,5 +136,9 @@ World IT
         <script src="{% static 'english/js/task/sentences_panel.js' %}"></script>
         <script src="{% static 'english/js/task/upload_csv/sentences_list.js' %}"></script>
         <script src="{% static 'english/js/task/upload_csv/sentences_configure.js' %}"></script>
+    {% endif %}
+
+    {% if can_edit_theory %}
+        <script src="{% static 'english/js/task/theory_create_modal.js' %}"></script>
     {% endif %}
 {% endblock %}
