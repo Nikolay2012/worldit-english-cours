@@ -8,7 +8,14 @@
     </div>
 
     <div class="info-block">
-        <form class="theory-create-form" id="theoryCreateForm" method="post" action="" enctype="multipart/form-data" novalidate>
+        <form 
+            class="theory-create-form" 
+            id="theoryCreateForm" 
+            method="post" 
+            action="{% url 'english:api:api_create_theory' %}" 
+            enctype="multipart/form-data" 
+            novalidate
+        >
             {% csrf_token %}
             {{ theory_form.task }}
 

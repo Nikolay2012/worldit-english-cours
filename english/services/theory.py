@@ -44,8 +44,12 @@ alt - заголовок блока
 
 import re
 
+from django.db import transaction
+from django.db.models.aggregates import Max
+
 from english.models.english_task import EnglishTask
 from english.models.theory import Theory
+from english.models.theory_image import TheoryImage
 
 
 class TheoryService:
@@ -55,6 +59,45 @@ class TheoryService:
     
     def __init__(self, task: EnglishTask):
         self.task = task
+    
+    def create(
+            self,
+            title: str,
+            text: str,
+            images: list
+        ) -> Theory:
+        
+        with transaction.atomic():
+            task = EnglishTask.objects.select_for_update().get(
+                pk=self.task.pk
+            )
+            
+            theory = Theory.objects.create(
+                task=self.task,
+                title=title,
+                text=text,
+                order=self._get_next_order(task=self.task)
+            )
+            
+            TheoryImage.objects.bulk_create([
+                TheoryImage(
+                    theory=theory,
+                    image=image,
+                    order=order
+                ) for order, image in enumerate(images)
+            ])
+        
+        return theory
+    
+    def _get_next_order(self, task: EnglishTask) -> int:
+        
+        last_order = Theory.objects.filter(
+            task=task
+        ).aggregate(
+            last_order=Max("order")
+        )["last_order"]
+        
+        return 0 if last_order is None else last_order + 1
     
     def get_blocks(self) -> list[dict]:
         

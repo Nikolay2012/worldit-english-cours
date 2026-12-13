@@ -47,7 +47,7 @@ class TheoryCreateForm(forms.ModelForm):
     images = MultipleImageField(
         label="Зображення",
         required=False,
-        validators=[FileExtensionValidator([".png", ".jpg", ".jpeg"])],
+        validators=[FileExtensionValidator(["png", "jpg", "jpeg"])],
         widget=MultipleImageInput(attrs={
             "class": "file-input",
             "id": "theoryCreateImagesInput",
@@ -82,7 +82,7 @@ class TheoryCreateForm(forms.ModelForm):
             }),
         }
         
-    def __init__(self, task=None, *args, **kwargs):
+    def __init__(self, *args, task=None, **kwargs):
         super().__init__(*args, **kwargs)
         
         self.fields["task"].queryset = EnglishTask.objects.filter(

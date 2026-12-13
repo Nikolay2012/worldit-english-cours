@@ -29,7 +29,7 @@ class SentencesTaskContentMixin(TaskContentBase):
         
         return {
             "can_edit_theory": self._is_staff(),
-            "theory_form": TheoryCreateForm() if self._is_staff() else None,
+            "theory_form": TheoryCreateForm(task=self.object) if self._is_staff() else None,
             "can_open_answers_list": has_steps,
             "can_edit_sentences": self._is_staff(),
             "theory_blocks": TheoryService(task=self.object).get_blocks(),

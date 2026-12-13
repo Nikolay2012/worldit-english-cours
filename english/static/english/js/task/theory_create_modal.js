@@ -11,6 +11,7 @@ const theoryCreateAddImageButton = theoryCreateModal.querySelector(".add-file");
 const cancelTheoryCreateButton = document.getElementById("cancelTheoryCreateButton");
 const closeTheoryCreateModalButton = document.getElementById("closeTheoryCreateModalButton");
 const theoryModalCover = document.getElementById("modalCover");
+const submitTheoryCreateButton = document.getElementById("submitTheoryCreateButton");
 
 
 const THEORY_IMAGE_EXTENSIONS = ["png", "jpg", "jpeg"]; 
@@ -326,3 +327,44 @@ theoryCreateForm.addEventListener("submit", (event) => {
         console.log(key, value);
     }
 });
+
+function setTheoryCreateImagesInputFiles() {
+    const dataTransfer = new DataTransfer();
+
+    theoryImages.forEach((image) => {
+        dataTransfer.items.add(image.file);
+    });
+
+    theoryCreateImagesInput.files = dataTransfer.files;
+}
+
+function openTheoryPanelAfterReload() {
+    if (sessionStorage.getItem("openTheoryPanel") !== "1") {
+        return;
+    }
+
+    sessionStorage.removeItem("openTheoryPanel");
+    document.getElementById("openTheoryPanelButton").click();
+}
+
+theoryCreateForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const title = theoryCreateTitleInput.value.trim();
+    const text = getTheoryEditorText(theoryCreateEditor).trim();
+
+    if (!validateTheoryCreateData(title, text)) {
+        return;
+    }
+
+    theoryCreateTextInput.value = text;
+    setTheoryCreateImagesInputFiles();
+
+    submitTheoryCreateButton.disabled = true;
+    sessionStorage.setItem("openTheoryPanel", "1");
+
+    theoryCreateForm.submit();
+});
+
+
+openTheoryPanelAfterReload();
