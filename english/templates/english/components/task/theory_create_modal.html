@@ -36,12 +36,12 @@
             <div class="upload-csv-field">
                 <span class="upload-csv-field-label">{{ theory_form.images.label }}</span>
 
-                <div class="row img-row drop-area" data-path="{% static 'cabinet/img/file_icons/' %}">
+                <div class="row img-row drop-area" data-remove-icon="{% static 'english/img/action_icons/trash.svg' %}">
                     <span class="image-instruction">
                         <p>Перетягніть файл сюди або оберіть файл</p>
                         <p>Підтримуються: .png, .jpg, .jpeg</p>
                     </span>
-                    <div class="preview-img file-img-container" data-path="{% static 'cabinet/img/file_icons/' %}"></div>
+                    <div class="preview-img file-img-container"></div>
                     {{ theory_form.images }}
                     <input type="file" class="additional-file-input" multiple accept=".png, .jpg, .jpeg" hidden>
                     <img src="{% static 'english/img/action_icons/plus.svg' %}" alt="plus" class="add-file">
