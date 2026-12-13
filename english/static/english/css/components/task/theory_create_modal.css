@@ -83,8 +83,14 @@
 
 #theoryCreateModal .theory-create-editor b,
 #theoryCreateModal .theory-create-editor strong {
-    font-weight: inherit;
+    font-weight: 700;
     color: #F98232;
+}
+
+.theory-create-hints {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
 #theoryCreateModal .drop-area {

@@ -48,7 +48,12 @@
                 </div>
             </div>
 
-            <p class="upload-csv-hint">{{ theory_form.text.help_text }}</p>
+            <div class="theory-create-hints">
+                <p class="upload-csv-hint">{{ theory_form.text.help_text }}</p>
+                <p class="upload-csv-hint">
+                    Не використовуйте в тексті фігурні дужки { } - ними позначається виокремлений текст, тому дужки можуть випадково виокремити частину тексту
+                </p>
+            </div>
 
             <div class="upload-csv-actions">
                 <div class="upload-csv-actions-right-container">
