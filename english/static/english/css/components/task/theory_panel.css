@@ -47,6 +47,20 @@
     border: 3px solid #D1D8DB;
 }
 
+.theory-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin: auto 0;
+    text-align: center;
+}
+
+.theory-add-block-button {
+    flex-shrink: 0;
+    align-self: flex-start;
+}
+
 .dark-body .theory-panel .theory-image {
     filter: none;
 }

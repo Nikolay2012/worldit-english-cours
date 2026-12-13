@@ -27,7 +27,23 @@
                 {% endfor %}
             </div>
         {% empty %}
-            <p class="theory-text">Теорію для цього завдання ще не додано.</p>
+            <div class="theory-empty">
+                <p class="theory-text">Теорію для цього завдання ще не додано.</p>
+                
+                {% if can_edit_theory %}
+                    <button type="button" class="button add-words-button" id="openTheoryCreateModalButton">
+                        <img src="{% static 'english/img/action_icons/plus.svg' %}" alt="plus">
+                        Додати блок
+                    </button>
+                {% endif %}
+            </div>
         {% endfor %}
+
+        {% if theory_blocks and can_edit_theory %}
+            <button type="button" class="button add-words-button theory-add-block-button" id="openTheoryCreateModalButton">
+                <img src="{% static 'english/img/action_icons/plus.svg' %}" alt="plus">
+                Додати блок
+            </button>
+        {% endif %}
     </div>
 </div>
