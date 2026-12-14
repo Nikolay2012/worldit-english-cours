@@ -143,7 +143,7 @@ class WordStepService(WordImporter):
     def create(self, task_id: int, data, files) -> list[dict]:
         
         task = self._get_task(task_id=task_id)
-        category = self._get_category(name=data.get("category", ""))
+        category = self._get_category(task=task, name=data.get("category", ""))
         word, translation = self._parse_word(data=data)
         
         images = self._parse_images(files=files)
@@ -360,9 +360,10 @@ class WordStepService(WordImporter):
         
         return step
     
-    def _get_category(self, name: str) -> WordCategory:
+    def _get_category(self, task:EnglishTask, name: str) -> WordCategory:
         
         category = WordCategory.objects.filter(
+            task=task,
             name=name.strip().lower()
         ).first()
         

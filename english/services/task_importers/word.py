@@ -162,7 +162,7 @@ class WordImporter(BaseEnglishTaskImporter):
         # По понятным причинам это решение лучше чем оставлять частично записанное задание
         with transaction.atomic():
             # Категории
-            categories = self._get_or_create_categories(rows=rows)
+            categories = self._get_or_create_categories(task=task, rows=rows)
             
             # Создание шагов, вопросов, изображений вопросов и вариантов ответа
             for order, row in enumerate(rows):
@@ -417,21 +417,22 @@ class WordImporter(BaseEnglishTaskImporter):
     
     def _get_or_create_categories(
         self, 
+        task: EnglishTask,
         rows: list[dict[str, str]]
     ) -> dict[str, WordCategory]:
         
-        # set, нужны уникальные имена категорий без повторов
-        categories_names = set()
-        
-        for row in rows:
-            categories_names.add(row["category"])
+        categories_names = list(
+            dict.fromkeys(row["category"] for row in rows)
+        )
         
         categories = {}
         
-        for name in categories_names:
+        for order, name in enumerate(categories_names):
             category, _ = WordCategory.objects.get_or_create(
-                name=name
+                task=task,
+                name=name,
+                defaults={"order": order}
             )
             categories[name] = category
-        
+            
         return categories
