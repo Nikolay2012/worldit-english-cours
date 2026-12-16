@@ -1,59 +1,34 @@
 .theory-panel {
-    gap: 24px;
+    --theory-panel-scale: 1.1;
+    width: calc(var(--words-panel-width) * var(--theory-panel-scale));
+    max-width: 100%;
 }
 
-.theory-panel-body {
+.theory-panel-actions {
     display: flex;
-    flex-direction: column;
-    gap: 24px;
-}
-
-.theory-panel-body > *,
-.theory-block > * {
-    flex-shrink: 0;
-}
-
-.theory-block {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.theory-title {
-    margin: 0;
-    font-size: 1.5rem;
-    font-weight: 600;
-    text-align: left;
-    color: var(--text-main);
-}
-
-.theory-text {
-    margin: 0;
-    font-size: 1rem;
-    line-height: 1.5;
-    color: var(--text-main);
-}
-
-.theory-text .is-accent {
-    color: #F98232;
-    font-weight: 600;
-}
-
-.theory-image {
-    display: block;
-    width: 100%;
-    height: auto;
-    box-sizing: border-box;
-    border: 3px solid #D1D8DB;
-}
-
-.theory-empty {
-    display: flex;
-    flex-direction: column;
     align-items: center;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.theory-panel .theory-panel-save,
+.theory-panel .theory-edit-body {
+    display: none;
+}
+
+.theory-panel.is-editing .theory-panel-edit,
+.theory-panel.is-editing .theory-panel-body {
+    display: none;
+}
+
+.theory-panel.is-editing .theory-panel-save {
+    display: flex;
+}
+
+.theory-panel.is-editing .theory-edit-body {
+    display: flex;
+    flex-direction: column;
     gap: 16px;
-    margin: auto 0;
-    text-align: center;
 }
 
 .theory-add-block-button {
@@ -61,16 +36,306 @@
     align-self: flex-start;
 }
 
-.dark-body .theory-panel .theory-image {
-    filter: none;
+.theory-edit-block {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 12px;
+    background-color: #EDEDF2;
+}
+
+.theory-edit-block.is-deleted,
+.theory-edit-block input[name$="-DELETE"] {
+    display: none;
+}
+
+.theory-edit-block-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.theory-edit-block .theory-edit-title {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.875rem;
+    background-color: var(--white);
+}
+
+.theory-edit-block .theory-edit-title::placeholder {
+    color: #9994A7;
+}
+
+.theory-edit-block-delete {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid #E4E4E7;
+    border-radius: 6px;
+    background-color: var(--white);
+    cursor: pointer;
+}
+
+.theory-edit-block-delete:hover {
+    background-color: rgba(35, 35, 55, 0.05);
+}
+
+.theory-edit-block-delete img {
+    width: 16px;
+    height: 16px;
+}
+
+.theory-edit-block .theory-edit-editor {
+    height: auto;
+    min-height: 120px;
+    max-height: 320px;
+    padding: 10px 12px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    background-color: var(--white);
+    cursor: text;
+    outline: none;
+}
+
+.theory-edit-block .theory-edit-editor:empty::before {
+    content: attr(data-placeholder);
+    color: #9994A7;
+    pointer-events: none;
+}
+
+.theory-edit-block .theory-edit-editor b,
+.theory-edit-block .theory-edit-editor strong {
+    font-weight: 700;
+    color: #F98232;
+}
+
+.theory-edit-block .drop-area {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 110px;
+    padding: 16px;
+    border: 1px dashed #E4E4E7;
+    border-radius: 8px;
+    background-color: var(--white);
+    box-sizing: border-box;
+    text-align: center;
+    cursor: pointer;
+}
+
+.theory-edit-block .drop-area.is-dragover {
+    border-color: #0D133F;
+    background-color: #F7F7FA;
+}
+
+.theory-edit-block .image-instruction {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    pointer-events: none;
+}
+
+.theory-edit-block .image-instruction p {
+    margin: 0;
+    font-size: 0.875rem;
+    color: #9994A7;
+}
+
+.theory-edit-block .file-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.theory-edit-block .file-img-container {
+    display: none;
+}
+
+.theory-edit-block .file-img-container:has(div) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.theory-edit-block .file-img-container div {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: end;
+    gap: 8px;
+    width: 65px;
+    height: 75px;
+    padding: 5px;
+    border: 1px dashed var(--bg-primary);
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.theory-edit-block .file-img-container div img {
+    max-width: 90%;
+    max-height: 60%;
+}
+
+.theory-edit-block .file-img-container div p {
+    margin: 0;
+    font-size: 0.6rem;
+}
+
+.theory-edit-block .file-img-container .remove-file {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 25px;
+    height: 25px;
+    max-width: none;
+    max-height: none;
+    box-sizing: border-box;
+    border-radius: 100%;
+    background-color: var(--white);
+    cursor: pointer;
+    transition: scale 0.2s;
+}
+
+.theory-edit-block .file-img-container .remove-file:hover {
+    scale: 1.1;
+}
+
+.theory-edit-block .drop-area:has(.file-container) {
+    padding: 12px 40px;
+}
+
+.theory-edit-block .drop-area:has(.file-container) .file-input,
+.theory-edit-block .drop-area:has(.file-container) .image-instruction {
+    display: none;
+}
+
+.theory-edit-block .add-file {
+    display: none;
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    width: 26px;
+    height: 26px;
+    cursor: pointer;
+}
+
+.theory-edit-block .drop-area:has(.file-container) .add-file {
+    display: flex;
+}
+
+.theory-confirm {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background-color: rgba(13, 19, 63, 0.4);
+}
+
+.theory-confirm.is-open {
+    display: flex;
+}
+
+.theory-confirm-dialog {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    max-width: 400px;
+    padding: 24px;
+    border-radius: 16px;
+    background-color: var(--white);
+    box-sizing: border-box;
+}
+
+.theory-confirm-title {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.theory-confirm .upload-csv-actions {
+    margin-top: 8px;
+}
+
+.dark-body .theory-edit-block {
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+.dark-body .theory-edit-block .theory-edit-title,
+.dark-body .theory-edit-block .theory-edit-editor,
+.dark-body .theory-edit-block .drop-area,
+.dark-body .theory-edit-block-delete {
+    background-color: var(--bg-primary);
+}
+
+.dark-body .theory-edit-block .drop-area,
+.dark-body .theory-edit-block .file-img-container div,
+.dark-body .theory-edit-block-delete {
+    border-color: #FAF8FF;
+}
+
+.dark-body .theory-edit-block .drop-area.is-dragover {
+    border-color: white;
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+.dark-body .theory-edit-block-delete:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+.dark-body .theory-edit-block-delete img,
+.dark-body .theory-edit-block .add-file,
+.dark-body .theory-edit-block .file-img-container .remove-file {
+    filter: invert(100%) sepia(21%) saturate(222%) hue-rotate(211deg) brightness(105%) contrast(101%);
+}
+
+.dark-body .theory-confirm-dialog {
+    background-color: var(--bg-primary);
+}
+
+.theory-panel .words-panel-close {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #E4E4E7;
+    border-radius: 6px;
+}
+
+.theory-panel .words-panel-close:hover {
+    background-color: rgba(35, 35, 55, 0.05);
+}
+
+.dark-body .theory-panel .words-panel-close {
+    border-color: #FAF8FF;
+}
+
+.dark-body .theory-panel .words-panel-close:hover {
+    background-color: rgba(255, 255, 255, 0.06);
 }
 
 @media (max-width: 500px) {
-    .theory-title {
-        font-size: 1rem;
-    }
-
-    .theory-text {
-        font-size: 0.875rem;
+    .theory-panel {
+        width: 100%;
     }
 }

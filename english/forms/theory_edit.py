@@ -48,7 +48,9 @@ class TheoryBlockForm(forms.ModelForm):
             return []
         
         try:
-            return [int(image_id) for image_id in value.split(",")]
+            return [
+                int(image_id) for image_id in value.split(",")
+            ]
         except ValueError:
             raise forms.ValidationError("Некоректний список видалених зображень")
 

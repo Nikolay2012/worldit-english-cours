@@ -18,12 +18,13 @@ World IT
     {% endif %}
     {% if task.type.code == "sentences" %}
         <link rel="stylesheet" href="{% static 'english/css/components/task/steps/sentence.css' %}">
-        <link rel="stylesheet" href="{% static 'english/css/components/task/theory_panel.css' %}">
         <link rel="stylesheet" href="{% static 'english/css/components/task/words_panel.css' %}">
         <link rel="stylesheet" href="{% static 'english/css/components/task/sentences_panel.css' %}">
+        <link rel="stylesheet" href="{% static 'english/css/components/task/theory_panel.css' %}">
     {% endif %}
     {% if can_edit_theory %}
         <link rel="stylesheet" href="{% static 'english/css/components/task/theory_create_modal.css' %}">
+        <link rel="stylesheet" href="{% static 'english/css/components/task/theory_confirm_modals.css' %}">
     {% endif %}
 {% endblock %}
 
@@ -83,6 +84,7 @@ World IT
 
             {% if can_edit_theory %}
                 {% include 'english/components/task/theory_create_modal.html' %}
+                {% include 'english/components/task/theory_confirm_modals.html' %}
             {% endif %}
         </div>
 
@@ -131,14 +133,15 @@ World IT
     {% if task.type.code == "sentences" %}
         {% if can_open_theory and can_open_answers_list %}
             <script src="{% static 'english/js/task/theory_panel.js' %}"></script>
+            {% if can_edit_theory %}
+                <script src="{% static 'english/js/task/theory_editor.js' %}"></script>
+                <script src="{% static 'english/js/task/theory_edit.js' %}"></script>
+                <script src="{% static 'english/js/task/theory_create_modal.js' %}"></script>
+            {% endif %}
         {% endif %}
 
         <script src="{% static 'english/js/task/sentences_panel.js' %}"></script>
         <script src="{% static 'english/js/task/upload_csv/sentences_list.js' %}"></script>
         <script src="{% static 'english/js/task/upload_csv/sentences_configure.js' %}"></script>
-    {% endif %}
-
-    {% if can_edit_theory %}
-        <script src="{% static 'english/js/task/theory_create_modal.js' %}"></script>
     {% endif %}
 {% endblock %}

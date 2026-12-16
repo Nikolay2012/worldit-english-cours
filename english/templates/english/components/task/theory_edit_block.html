@@ -1,0 +1,46 @@
+{% load static %}
+
+<div class="theory-edit-block">
+    {{ form.id }}
+    {{ form.DELETE }}
+    {{ form.deleted_images }}
+    {{ form.text }}
+
+    <div class="theory-edit-block-header">
+        {{ form.title }}
+        <button type="button" class="button theory-edit-block-delete">
+            <img src="{% static 'english/img/action_icons/trash-2.svg' %}" alt="trash">
+        </button>
+    </div>
+
+    <div
+        class="upload-csv-field-input theory-edit-editor"
+        contenteditable="true"
+        role="textbox"
+        aria-multiline="true"
+        data-placeholder="Текст блоку теорії"
+    ></div>
+
+    <div class="drop-area theory-edit-drop-area" data-remove-icon="{% static 'english/img/action_icons/trash.svg' %}">
+        <span class="image-instruction">
+            <p>Перетягніть файл сюди або оберіть файл</p>
+            <p>Підтримуються: .png, .jpg, .jpeg</p>
+        </span>
+
+        <div class="file-img-container">
+            {% if form.instance.pk %}
+                {% for image in form.instance.images.all %}
+                    <div class="file-container" data-image-id="{{ image.id }}">
+                        <img class="remove-file" src="{% static 'english/img/action_icons/trash.svg' %}" alt="trash">
+                        <img src="{{ image.image.url }}" alt="{{ image.file_name }}">
+                        <p>{{ image.file_name|slice:":10" }}</p>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        </div>
+
+        {{ form.images }}
+        <input type="file" class="additional-file-input" multiple accept=".png, .jpg, .jpeg" hidden>
+        <img src="{% static 'english/img/action_icons/plus.svg' %}" alt="plus" class="add-file">
+    </div>
+</div>

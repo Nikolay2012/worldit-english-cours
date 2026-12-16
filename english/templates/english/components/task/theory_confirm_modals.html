@@ -1,0 +1,49 @@
+{% load static %}
+
+<div class="modal theory-confirm-modal" id="theoryDeleteBlockModal">
+    <div class="row">
+        <h3 class="theory-confirm-modal-title">Видалити блок теорії?</h3>
+        <img src="{% static 'english/img/action_icons/close.svg' %}" class="closeModal" id="closeTheoryDeleteBlockModalButton" alt="close">
+    </div>
+
+    <div class="info-block">
+        <p class="upload-csv-confirm-text">
+            Блок буде видалено після збереження змін.
+        </p>
+
+        <div class="upload-csv-actions">
+            <div class="upload-csv-actions-right-container">
+                <button type="button" class="button upload-csv-cancel" id="cancelTheoryDeleteBlockButton">
+                    Скасувати
+                </button>
+                <button type="button" class="button upload-csv-confirm" id="confirmTheoryDeleteBlockButton">
+                    Видалити
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal theory-confirm-modal" id="theoryExitEditModal">
+    <div class="row">
+        <h3 class="theory-confirm-modal-title">Вийти з режиму редагування?</h3>
+        <img src="{% static 'english/img/action_icons/close.svg' %}" class="closeModal" id="closeTheoryExitEditModalButton" alt="close">
+    </div>
+
+    <div class="info-block">
+        <p class="upload-csv-confirm-text">
+            Усі незбережені зміни теорії буде втрачено.
+        </p>
+
+        <div class="upload-csv-actions">
+            <div class="upload-csv-actions-right-container">
+                <button type="button" class="button upload-csv-cancel" id="cancelTheoryExitEditButton">
+                    Скасувати
+                </button>
+                <button type="button" class="button upload-csv-confirm" id="confirmTheoryExitEditButton">
+                    Вийти
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
