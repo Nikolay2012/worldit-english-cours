@@ -19,6 +19,7 @@
 """
 
 from english.forms.theory_create import TheoryCreateForm
+from english.forms.theory_edit import get_theory_formset
 from english.services.theory import TheoryService
 from english.views.task.mixins.base import TaskContentBase
 
@@ -29,7 +30,8 @@ class SentencesTaskContentMixin(TaskContentBase):
         
         return {
             "can_edit_theory": self._is_staff(),
-            "theory_form": TheoryCreateForm(task=self.object) if self._is_staff() else None,
+            "theory_form": TheoryCreateForm() if self._is_staff() else None,
+            "theory_formset": get_theory_formset(task=self.object) if self._is_staff() else None,
             "can_open_answers_list": has_steps,
             "can_edit_sentences": self._is_staff(),
             "theory_blocks": TheoryService(task=self.object).get_blocks(),

@@ -36,14 +36,6 @@ from english.models import EnglishTask, EnglishTaskType
 
 
 class EnglishTaskCreateForm(forms.ModelForm):
-    """
-    Форма модалки «Додати завдання»
-    
-    - type: активные типы заданий, передаются по code
-    - name: название задания
-    - block: блок урока, по умолчанию «Основний урок»
-    - lesson: урок, в котором нажата кнопка «Нове завдання», только из текущего модуля
-    """
     
     type = forms.ModelChoiceField(
         # типы будут заполнены уже через контекст страницы
@@ -51,7 +43,7 @@ class EnglishTaskCreateForm(forms.ModelForm):
         to_field_name="code",
         empty_label=None,
     )
-
+    
     class Meta:
         model = EnglishTask
         fields = ["type", "name", "block", "lesson"]
@@ -74,7 +66,7 @@ class EnglishTaskCreateForm(forms.ModelForm):
                 "id": "taskCreateLessonInput",
             }),
         }
-
+        
     def __init__(self, *args, module=None, **kwargs):
         super().__init__(*args, **kwargs)
         

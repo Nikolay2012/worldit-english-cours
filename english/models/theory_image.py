@@ -1,3 +1,5 @@
+import os
+
 from django.db import models
 
 
@@ -17,6 +19,12 @@ class TheoryImage(models.Model):
     order = models.IntegerField(
         default=0
     )
+    
+    @property
+    def file_name(self) -> str:
+        return os.path.basename(
+            self.image.name
+        )
     
     def __str__(self):
         return f"<Theory image: {self.theory.title}>"
