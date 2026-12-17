@@ -1,51 +1,8 @@
-"""
-Сервис теории задания (панель «Допомога» на странице задания)
 
-Теория заполняется только через админку:
--Theory - блок теории задания: заголовок (title), текст (text), порядок (order)
--TheoryImage - картинки блока теории
-
-Использование:
-TheoryService(task).get_blocks() - список блоков теории для шаблона панели
-
-Что возвращает .get_blocks():
-[
-    {"items": [элементы первого блока Theory]},
-    {"items": [элементы второго блока Theory]},
-    ...
-]
-Блоки идут по полю order
-Блок, в котором нет ни заголовка, ни текста, ни картинок, не попадает в список
-
-Элементы одного блока - метод ._get_theory_blocks(), в таком порядке:
--{"type": "title", "text": "..."} - заголовок, если он не пустой
--{"type": "text", "parts": [...]} - по одному элементу на каждый абзац текста
--{"type": "image", "src": "...", "alt": "..."} - по одному элементу на каждую картинку,
-alt - заголовок блока
-
-Абзацы - метод ._split_paragraphs():
--абзацы разделяются пустой строкой (PARAGRAPH_PATTERN)
--переносы строк Windows (\\r\\n) приводятся к \\n
--внутри абзаца переносы строк и лишние пробелы заменяются одним пробелом,
-поэтому абзац на странице - это одна строка
--пустые абзацы пропускаются
-
-Выделение текста - метод ._get_parts():
--выделенный фрагмент пишется в фигурных скобках: "She {likes} cats"
--абзац разбивается на части по порядку:
-[{"text": "She ", "accent": False}, {"text": "likes", "accent": True}, {"text": " cats", "accent": False}]
--пробелы внутри скобок по краям убираются: "{ likes }" -> "likes"
--пустые скобки "{ }" пропускаются
--вложенные скобки не поддерживаются: в выделении не может быть { и }
--на клиенте части с accent = True показываются цветом акцента (.is-accent)
-
-Сервис только читает данные, ничего не изменяет
-"""
 
 import re
 
-from django.db import transaction
-from django.db.models.aggregates import Max
+from django.db.models import Prefetch
 
 from english.models.english_task import EnglishTask
 from english.models.theory import Theory
@@ -59,59 +16,6 @@ class TheoryService:
     
     def __init__(self, task: EnglishTask):
         self.task = task
-    
-    def create(
-            self,
-            title: str,
-            text: str,
-            images: list
-        ) -> Theory:
-        
-        with transaction.atomic():
-            task = EnglishTask.objects.select_for_update().get(
-                pk=self.task.pk
-            )
-            
-            theory = Theory.objects.create(
-                task=self.task,
-                title=title,
-                text=text,
-                order=self._get_next_order(task=self.task)
-            )
-            
-            TheoryImage.objects.bulk_create([
-                TheoryImage(
-                    theory=theory,
-                    image=image,
-                    order=order
-                ) for order, image in enumerate(images)
-            ])
-        
-        return theory
-    
-    def _get_next_order(self, task: EnglishTask) -> int:
-        
-        last_order = Theory.objects.filter(
-            task=task
-        ).aggregate(
-            last_order=Max("order")
-        )["last_order"]
-        
-        return 0 if last_order is None else last_order + 1
-    
-    def get_blocks(self) -> list[dict]:
-        
-        blocks = []
-        
-        for theory in Theory.objects.filter(
-            task=self.task
-        ).order_by("order"):
-            items = self._get_theory_blocks(theory=theory)
-            
-            if items:
-                blocks.append({"items": items})
-        
-        return blocks
     
     def _get_theory_blocks(self, theory: Theory) -> list[dict]:
         
@@ -136,6 +40,24 @@ class TheoryService:
                 "src": image.image.url,
                 "alt": title
             })
+        
+        return blocks
+    
+    def get_blocks(self) -> list[dict]:
+        
+        blocks = []
+        
+        theories = Theory.objects.filter(
+            task=self.task
+        ).prefetch_related(
+            Prefetch("images", queryset=TheoryImage.objects.order_by('order'))
+        ).order_by("order")
+        
+        for theory in theories:
+            items = self._get_theory_blocks(theory=theory)
+            
+            if items:
+                blocks.append({"items": items})
         
         return blocks
     

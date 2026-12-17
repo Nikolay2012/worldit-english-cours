@@ -13,7 +13,7 @@ from english.endpoints.sentences_progress import SentencesProgressEndpoint
 from english.endpoints.step_answer import StepAnswerEndpoint
 from english.endpoints.task_import import TaskImportEndpoint
 from english.endpoints.task_steps import TaskStepsEndpoint
-from english.endpoints.theory_create import EnglishTheoryCreateEndpoint
+from english.endpoints.theory_save import TheorySaveEndpoint
 from english.endpoints.word import WordEndpoint
 from english.endpoints.words_batch import WordsBatchEndpoint
 from english.endpoints.words_progress import WordsProgressEndpoint
@@ -111,8 +111,8 @@ urlpatterns = [
         name="api_create_task"
     ),
     path(
-        "theory/create/", 
-        EnglishTheoryCreateEndpoint.as_view(), 
-        name="api_create_theory"
+        "theory/<int:task_id>/theory/", 
+        TheorySaveEndpoint.as_view(), 
+        name="api_save_theory"
     )
 ]

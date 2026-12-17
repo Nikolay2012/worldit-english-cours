@@ -11,13 +11,8 @@
         <form 
             class="theory-create-form" 
             id="theoryCreateForm" 
-            method="post" 
-            action="{% url 'english:api:api_create_theory' %}" 
-            enctype="multipart/form-data" 
             novalidate
         >
-            {% csrf_token %}
-            {{ theory_form.task }}
 
             <div class="upload-csv-field">
                 <label class="upload-csv-field-label" for="{{ theory_form.title.id_for_label }}">{{ theory_form.title.label }}</label>
@@ -26,7 +21,7 @@
 
             <div class="upload-csv-field">
                 <div class="theory-create-label-row">
-                    <label class="upload-csv-field-label" id="theoryCreateTextLabel" for="theoryCreateEditor">{{ theory_form.text.label }}</label>
+                    <label class="upload-csv-field-label" id="theoryCreateTextLabel">{{ theory_form.text.label }}</label>
                 </div>
                 <div
                     class="upload-csv-field-input theory-create-editor"

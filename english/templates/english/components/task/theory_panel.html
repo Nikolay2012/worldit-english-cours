@@ -50,7 +50,7 @@
     </div>
 
     {% if can_edit_theory %}
-        <form class="words-panel-body theory-edit-body" id="theoryEditForm" method="post" action="" enctype="multipart/form-data" novalidate>
+        <form class="words-panel-body theory-edit-body" id="theoryEditForm" method="post" action="{% url 'english:api:api_save_theory' task_id=task.id %}" enctype="multipart/form-data" novalidate>
             {% csrf_token %}
             {{ theory_formset.management_form }}
 
@@ -63,20 +63,6 @@
             {% include 'english/components/task/theory_edit_block.html' with form=theory_formset.empty_form %}
         </template>
 
-        <div class="theory-confirm" id="theoryConfirm">
-            <div class="theory-confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="theoryConfirmTitle">
-                <h3 class="theory-confirm-title" id="theoryConfirmTitle"></h3>
-                <p class="upload-csv-confirm-text" id="theoryConfirmText"></p>
-
-                <div class="upload-csv-actions">
-                    <div class="upload-csv-actions-right-container">
-                        <button type="button" class="button upload-csv-cancel" id="cancelTheoryConfirmButton">
-                            Скасувати
-                        </button>
-                        <button type="button" class="button upload-csv-confirm" id="acceptTheoryConfirmButton"></button>
-                    </div>
-                </div>
-            </div>
-        </div>
+        
     {% endif %}
 </div>

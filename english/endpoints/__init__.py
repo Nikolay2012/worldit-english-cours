@@ -13,4 +13,4 @@ from .sentence_batch import SentencesBatchEndpoint
 from .word_delete import WordDeleteEndpoint
 from .sentence_delete import SentenceDeleteEndpoint
 from .create_task import EnglishTaskCreateEndpoint
-from .theory_create import EnglishTheoryCreateEndpoint
+from .theory_save import TheorySaveEndpoint

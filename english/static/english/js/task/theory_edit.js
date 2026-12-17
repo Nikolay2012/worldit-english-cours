@@ -173,11 +173,9 @@ saveTheoryButton.addEventListener("click", () => {
         return;
     }
 
-    const formData = new FormData(theoryEditForm);
-
-    for (const [key, value] of formData.entries()) {
-        console.log(key, value);
-    }
+    saveTheoryButton.disabled = true;
+    sessionStorage.setItem("openTheoryPanel", "1");
+    theoryEditForm.submit();
 });
 
 theoryEditForm.addEventListener("submit", (event) => {
