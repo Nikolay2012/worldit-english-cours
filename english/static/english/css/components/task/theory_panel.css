@@ -286,6 +286,10 @@
     font-size: 0.6rem;
 }
 
+.dark-body .theory-edit-block .file-img-container div p {
+    color: #F1E8E6;
+}
+
 .theory-edit-block .file-img-container .remove-file {
     position: absolute;
     top: -8px;
@@ -324,10 +328,6 @@
     cursor: pointer;
 }
 
-/* .upload-csv-actions-right-container {
-    display: none;
-} */
-
 .theory-edit-block .drop-area:has(.file-container) .add-file {
     display: flex;
 }
@@ -341,29 +341,40 @@
 }
 
 .dark-body .theory-edit-block {
-    background-color: rgba(255, 255, 255, 0.06);
+    background-color: #0D133F;
 }
 
 .dark-body .theory-edit-block .theory-edit-title,
 .dark-body .theory-edit-block .theory-edit-editor,
 .dark-body .theory-edit-block .drop-area,
 .dark-body .theory-edit-block-delete {
-    background-color: var(--bg-primary);
+    background-color: #555876;
 }
 
-.dark-body .theory-edit-block .drop-area,
+.dark-body .theory-edit-block .theory-edit-title,
+.dark-body .theory-edit-block .theory-edit-editor,
+.dark-body .theory-edit-block .drop-area {
+    border-color: transparent;
+}
+
 .dark-body .theory-edit-block .file-img-container div,
 .dark-body .theory-edit-block-delete {
     border-color: #FAF8FF;
 }
 
 .dark-body .theory-edit-block .drop-area.is-dragover {
-    border-color: white;
-    background-color: rgba(255, 255, 255, 0.06);
+    border-color: #FAF8FF;
+    background-color: #5F627E;
 }
 
 .dark-body .theory-edit-block-delete:hover {
-    background-color: rgba(255, 255, 255, 0.06);
+    background-color: #5F627E;
+}
+
+.dark-body .theory-edit-block-delete img,
+.dark-body .theory-edit-block .add-file,
+.dark-body .theory-edit-block .file-img-container .remove-file {
+    filter: invert(100%) sepia(21%) saturate(222%) hue-rotate(211deg) brightness(105%) contrast(101%);
 }
 
 .dark-body .theory-edit-block-delete img,
