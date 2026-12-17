@@ -41,7 +41,7 @@
             <div class="upload-csv-field">
                 <div class="task-create-label-row">
                     <label class="upload-csv-field-label" for="{{ task_create_form.name.id_for_label }}">Назва завдання</label>
-                    <span class="task-create-required" role="img" aria-label="Назва завдання, яка буде відображена в блоці уроку" title="Назва завдання, яка буде відображена в блоці уроку">*</span>
+                    <span class="task-create-required" role="img">*</span>
                 </div>
                 {{ task_create_form.name }}
             </div>
@@ -49,7 +49,6 @@
             <div class="upload-csv-field">
                 <div class="task-create-label-row">
                     <label class="upload-csv-field-label" for="{{ task_create_form.block.id_for_label }}">Блок уроку</label>
-                    <span class="task-create-required" role="img" aria-label="Блок уроку, до якого буде додане завдання: &quot;Основний урок&quot; або &quot;Домашня практика&quot;" title="Блок уроку, до якого буде додане завдання: &quot;Основний урок&quot; або &quot;Домашня практика&quot;">*</span>
                 </div>
                 <div class="task-create-select-wrapper">
                     {{ task_create_form.block }}

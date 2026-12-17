@@ -194,6 +194,15 @@
     color: var(--text-main);
 }
 
+.dark-body .task-create-required {
+    color: #FFFFFF;
+}
+
+.dark-body .task-create-type:has(.task-create-type-input:checked) {
+    border-color: #8d7ef1;
+    background-color: rgb(36 31 71 / 15%);
+}
+
 .dark-body #taskCreateModal .closeModal {
     filter: invert(100%) sepia(21%) saturate(222%) hue-rotate(211deg) brightness(105%) contrast(101%);
 }
@@ -204,11 +213,6 @@
 
 .dark-body .task-create-type:hover {
     background-color: rgba(255, 255, 255, 0.06);
-}
-
-.dark-body .task-create-type:has(.task-create-type-input:checked) {
-    border-color: #6C5DD3;
-    background-color: rgba(108, 93, 211, 0.15);
 }
 
 .dark-body .task-create-select option {
