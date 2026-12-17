@@ -3,15 +3,15 @@ const theoryEditForm = document.getElementById("theoryEditForm");
 const theoryEditBlockTemplate = document.getElementById("theoryEditBlockTemplate");
 const editTheoryButton = document.getElementById("editTheoryButton");
 const saveTheoryButton = document.getElementById("saveTheoryButton");
-const theoryDeleteBlockModal = document.getElementById("theoryDeleteBlockModal"); // ИЗМЕНЕНО
-const confirmTheoryDeleteBlockButton = document.getElementById("confirmTheoryDeleteBlockButton"); // ИЗМЕНЕНО
-const cancelTheoryDeleteBlockButton = document.getElementById("cancelTheoryDeleteBlockButton"); // ИЗМЕНЕНО
-const closeTheoryDeleteBlockModalButton = document.getElementById("closeTheoryDeleteBlockModalButton"); // ИЗМЕНЕНО
-const theoryExitEditModal = document.getElementById("theoryExitEditModal"); // ДОБАВЛЕНО
-const confirmTheoryExitEditButton = document.getElementById("confirmTheoryExitEditButton"); // ДОБАВЛЕНО
-const cancelTheoryExitEditButton = document.getElementById("cancelTheoryExitEditButton"); // ДОБАВЛЕНО
-const closeTheoryExitEditModalButton = document.getElementById("closeTheoryExitEditModalButton"); // ДОБАВЛЕНО
-const theoryEditModalCover = document.getElementById("modalCover"); // ДОБАВЛЕНО
+const theoryDeleteBlockModal = document.getElementById("theoryDeleteBlockModal");
+const confirmTheoryDeleteBlockButton = document.getElementById("confirmTheoryDeleteBlockButton");
+const cancelTheoryDeleteBlockButton = document.getElementById("cancelTheoryDeleteBlockButton");
+const closeTheoryDeleteBlockModalButton = document.getElementById("closeTheoryDeleteBlockModalButton");
+const theoryExitEditModal = document.getElementById("theoryExitEditModal");
+const confirmTheoryExitEditButton = document.getElementById("confirmTheoryExitEditButton");
+const cancelTheoryExitEditButton = document.getElementById("cancelTheoryExitEditButton");
+const closeTheoryExitEditModalButton = document.getElementById("closeTheoryExitEditModalButton");
+const theoryEditModalCover = document.getElementById("modalCover");
 
 const THEORY_PANEL_TITLE = "Допомога";
 const THEORY_EDIT_TITLE = "Редагування теорії";
@@ -20,8 +20,9 @@ const theoryEditFormSnapshot = theoryEditForm.innerHTML;
 const theoryEditBlocks = new Map();
 
 let isTheoryEditing = false;
-let isTheoryConfirmOpened = false; // ИЗМЕНЕНО
-let theoryBlockToDelete = null; // ИЗМЕНЕНО
+let isTheoryConfirmOpened = false;
+let theoryBlockToDelete = null;
+let draggedTheoryBlock = null;
 
 function getTheoryTotalFormsInput() {
     return theoryEditForm.querySelector('input[name="theory-TOTAL_FORMS"]');
@@ -49,19 +50,23 @@ function clearTheoryEditBlocks() {
     theoryEditBlocks.clear();
 }
 
-function addTheoryEditBlock({ title, text, images }) {
+function addTheoryEditBlock({title, text, images}) {
+
     const totalFormsInput = getTheoryTotalFormsInput();
     const index = Number(totalFormsInput.value);
     const wrapper = document.createElement("div");
 
-    wrapper.innerHTML = theoryEditBlockTemplate.innerHTML.replaceAll("__prefix__", index);
+    wrapper.innerHTML = theoryEditBlockTemplate.innerHTML.replaceAll(
+        "__prefix__", 
+        index
+    );
 
     const block = wrapper.firstElementChild;
 
     block.querySelector(".theory-edit-title").value = title;
     block.querySelector(".theory-edit-text-input").value = text;
 
-    theoryEditForm.querySelector("#openTheoryCreateModalButton").before(block);
+    theoryEditForm.append(block);
     totalFormsInput.value = index + 1;
 
     initTheoryEditBlock(block);
@@ -82,23 +87,23 @@ function deleteTheoryEditBlock(block) {
     block.classList.add("is-deleted");
 }
 
-function openTheoryConfirmModal(modal) { // ИЗМЕНЕНО
+function openTheoryConfirmModal(modal) {
     isTheoryConfirmOpened = true;
     openModal(modal);
 }
 
-function closeTheoryConfirmModal() { // ИЗМЕНЕНО
+function closeTheoryConfirmModal() {
     closeModal();
     isTheoryConfirmOpened = false;
     theoryBlockToDelete = null;
 }
 
-function requestTheoryBlockDelete(block) { // ДОБАВЛЕНО
+function requestTheoryBlockDelete(block) {
     theoryBlockToDelete = block;
     openTheoryConfirmModal(theoryDeleteBlockModal);
 }
 
-function requestTheoryEditExit() { // ИЗМЕНЕНО
+function requestTheoryEditExit() {
     openTheoryConfirmModal(theoryExitEditModal);
 }
 
@@ -109,7 +114,7 @@ function enterTheoryEditMode() {
     theoryPanelTitle.textContent = THEORY_EDIT_TITLE;
 }
 
-function exitTheoryEditMode() { // ИЗМЕНЕНО
+function exitTheoryEditMode() {
     clearTheoryEditBlocks();
     theoryEditForm.innerHTML = theoryEditFormSnapshot;
     isTheoryEditing = false;
@@ -141,9 +146,15 @@ function prepareTheoryEditBlock(block, number) {
 }
 
 function prepareTheoryEditForm() {
-    const activeBlocks = theoryEditForm.querySelectorAll(".theory-edit-block:not(.is-deleted)");
+    const activeBlocks = Array.from(theoryEditForm.querySelectorAll(
+        ".theory-edit-block:not(.is-deleted)"
+    ));
 
-    return Array.from(activeBlocks).every((block, index) => prepareTheoryEditBlock(block, index + 1));
+    setTheoryEditBlocksOrder(activeBlocks);
+
+    return activeBlocks.every(
+        (block, index) => prepareTheoryEditBlock(block, index + 1)
+    );
 }
 
 function openTheoryPanelAfterReload() {
@@ -181,7 +192,7 @@ theoryEditForm.addEventListener("click", (event) => {
     }
 
     if (event.target.closest(".theory-edit-block-delete")) {
-        requestTheoryBlockDelete(block); // ИЗМЕНЕНО
+        requestTheoryBlockDelete(block);
         return;
     }
 
@@ -237,8 +248,20 @@ theoryEditForm.addEventListener("paste", (event) => {
     }
 });
 
+theoryEditForm.addEventListener("dragstart", (event) => {
+    
+    if (event.target instanceof Element && event.target.matches(".theory-edit-block-handle")) {
+        startTheoryBlockDrag(event);
+    }
+});
+
 ["dragenter", "dragover"].forEach((eventName) => {
     theoryEditForm.addEventListener(eventName, (event) => {
+        if (draggedTheoryBlock) {
+            moveTheoryBlockDrag(event);
+            return;
+        }
+
         const dropArea = event.target.closest(".theory-edit-drop-area");
 
         if (!dropArea) {
@@ -259,7 +282,8 @@ theoryEditForm.addEventListener("dragleave", (event) => {
 });
 
 theoryEditForm.addEventListener("drop", (event) => {
-    if (event.target.closest(".theory-edit-editor")) {
+    
+    if (draggedTheoryBlock || event.target.closest(".theory-edit-editor")) {
         event.preventDefault();
         return;
     }
@@ -280,7 +304,9 @@ theoryEditForm.addEventListener("drop", (event) => {
     );
 });
 
-confirmTheoryDeleteBlockButton.addEventListener("click", () => { // ИЗМЕНЕНО
+theoryEditForm.addEventListener("dragend", finishTheoryBlockDrag);
+
+confirmTheoryDeleteBlockButton.addEventListener("click", () => {
     const block = theoryBlockToDelete;
 
     closeTheoryConfirmModal();
@@ -290,13 +316,13 @@ confirmTheoryDeleteBlockButton.addEventListener("click", () => { // ИЗМЕНЕ
     }
 });
 
-confirmTheoryExitEditButton.addEventListener("click", () => { // ДОБАВЛЕНО
+confirmTheoryExitEditButton.addEventListener("click", () => {
     closeTheoryConfirmModal();
     exitTheoryEditMode();
     closeTheoryPanelButton.click();
 });
 
-[ // ДОБАВЛЕНО
+[
     cancelTheoryDeleteBlockButton,
     closeTheoryDeleteBlockModalButton,
     cancelTheoryExitEditButton,
@@ -305,7 +331,7 @@ confirmTheoryExitEditButton.addEventListener("click", () => { // ДОБАВЛЕ�
     button.addEventListener("click", closeTheoryConfirmModal);
 });
 
-theoryEditModalCover.addEventListener("mousedown", (event) => { // ДОБАВЛЕНО
+theoryEditModalCover.addEventListener("mousedown", (event) => {
     if (event.target === theoryEditModalCover && isTheoryConfirmOpened) {
         closeTheoryConfirmModal();
     }
@@ -327,7 +353,7 @@ document.addEventListener("click", (event) => {
     requestTheoryEditExit();
 }, true);
 
-document.addEventListener("keydown", (event) => { // ИЗМЕНЕНО
+document.addEventListener("keydown", (event) => {
     if (!isTheoryEditLocked() || event.key !== "Escape") {
         return;
     }
@@ -344,3 +370,61 @@ document.addEventListener("keydown", (event) => { // ИЗМЕНЕНО
 }, true);
 
 openTheoryPanelAfterReload();
+
+function setTheoryEditBlocksOrder(blocks) {
+    blocks.forEach((block, index) => {
+        block.querySelector(".theory-edit-order").value = index;
+    });
+}
+
+function startTheoryBlockDrag(event) {
+    const block = event.target.closest(".theory-edit-block");
+    const rect = block.getBoundingClientRect();
+
+    draggedTheoryBlock = block;
+
+    event.dataTransfer.effectAllowed = "move";
+    event.dataTransfer.setData("text/plain", "");
+    event.dataTransfer.setDragImage(block, event.clientX - rect.left, event.clientY - rect.top);
+
+    setTimeout(() => {
+        if (draggedTheoryBlock === block) {
+            block.classList.add("is-dragging");
+        }
+    });
+}
+
+function moveTheoryBlockDrag(event) {
+    event.preventDefault();
+    event.dataTransfer.dropEffect = "move";
+
+    const block = event.target.closest(".theory-edit-block");
+
+    if (!block || block === draggedTheoryBlock) {
+        return;
+    }
+
+    const rect = block.getBoundingClientRect();
+    const isAfter = event.clientY > rect.top + rect.height / 2;
+    const sibling = isAfter ? block.nextElementSibling : block.previousElementSibling;
+
+    if (sibling === draggedTheoryBlock) {
+        return;
+    }
+
+    if (isAfter) {
+        block.after(draggedTheoryBlock);
+    } else {
+        block.before(draggedTheoryBlock);
+    }
+}
+
+function finishTheoryBlockDrag() {
+
+    if (!draggedTheoryBlock) {
+        return;
+    }
+
+    draggedTheoryBlock.classList.remove("is-dragging");
+    draggedTheoryBlock = null;
+}

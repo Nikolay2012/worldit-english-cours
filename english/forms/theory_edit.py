@@ -27,7 +27,7 @@ class TheoryBlockForm(forms.ModelForm):
     
     class Meta:
         model = Theory
-        fields = ["title", "text"]
+        fields = ["title", "text", "order"]
         widgets = {
             "title": forms.TextInput(attrs={
                 "class": "upload-csv-field-input theory-edit-title",
@@ -38,6 +38,9 @@ class TheoryBlockForm(forms.ModelForm):
                 "class": "theory-edit-text-input",
                 "hidden": True,
             }),
+            "order": forms.HiddenInput(
+                attrs={"class": "theory-edit-order"}
+            ),
         }
         
     def clean_deleted_images(self) -> list[int]:

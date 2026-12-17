@@ -8,6 +8,10 @@
 
         <div class="theory-panel-actions">
             {% if can_edit_theory %}
+                <button type="button" class="button add-words-button theory-add-block-button" id="openTheoryCreateModalButton">
+                    <img src="{% static 'english/img/action_icons/plus.svg' %}" alt="plus">
+                </button>
+                
                 <button type="button" class="words-panel-close theory-panel-edit" id="editTheoryButton">
                     <img src="{% static 'english/img/action_icons/edit-3.svg' %}" alt="edit">
                 </button>
@@ -53,11 +57,6 @@
             {% for form in theory_formset %}
                 {% include 'english/components/task/theory_edit_block.html' with form=form %}
             {% endfor %}
-
-            <button type="button" class="button add-words-button theory-add-block-button" id="openTheoryCreateModalButton">
-                <img src="{% static 'english/img/action_icons/plus.svg' %}" alt="plus">
-                Додати блок
-            </button>
         </form>
 
         <template id="theoryEditBlockTemplate">

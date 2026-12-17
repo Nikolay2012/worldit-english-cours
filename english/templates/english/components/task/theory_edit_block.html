@@ -5,8 +5,12 @@
     {{ form.DELETE }}
     {{ form.deleted_images }}
     {{ form.text }}
+    {{ form.order }}
 
     <div class="theory-edit-block-header">
+        <span class="theory-edit-block-handle" draggable="true">
+            <img src="{% static 'english/img/action_icons/drag-handle-dots-2.svg' %}" alt="drag" draggable="false">
+        </span>
         {{ form.title }}
         <button type="button" class="button theory-edit-block-delete">
             <img src="{% static 'english/img/action_icons/trash-2.svg' %}" alt="trash">

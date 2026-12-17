@@ -1,7 +1,45 @@
+.theory-panel .theory-add-block-button {
+    display: none;
+}
+
+.theory-panel.is-editing .theory-add-block-button {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    margin: 0;
+    white-space: nowrap;
+    width: 36px;
+    height: 36px
+}
+
+.theory-edit-block-handle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    flex-shrink: 0;
+    width: 16px;
+    cursor: grab;
+}
+
+.theory-edit-block-handle:active {
+    cursor: grabbing;
+}
+
+.theory-edit-block-handle img {
+    width: 16px;
+    height: 16px;
+}
+
+.theory-edit-block.is-dragging {
+    opacity: 0.5;
+}
+
 .theory-panel {
     --theory-panel-scale: 1.1;
     width: calc(var(--words-panel-width) * var(--theory-panel-scale));
     max-width: 100%;
+    gap: 10px;
 }
 
 .theory-panel-actions {
@@ -279,6 +317,10 @@
     margin-top: 8px;
 }
 
+.dark-body .theory-edit-block-handle img {
+    filter: invert(100%) sepia(21%) saturate(222%) hue-rotate(211deg) brightness(105%) contrast(101%);
+}
+
 .dark-body .theory-edit-block {
     background-color: rgba(255, 255, 255, 0.06);
 }
@@ -337,5 +379,6 @@
 @media (max-width: 500px) {
     .theory-panel {
         width: 100%;
+        gap: 10px;
     }
 }
