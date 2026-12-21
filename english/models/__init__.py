@@ -16,3 +16,4 @@ from .sentence_word_variant import SentenceWordVariant
 from .theory_image import TheoryImage
 from .english_course import EnglishCourse
 from .english_task_type import EnglishTaskType
+from .task_theory import TaskTheory

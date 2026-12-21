@@ -27,7 +27,7 @@ class TheoryBlockForm(forms.ModelForm):
     
     class Meta:
         model = Theory
-        fields = ["title", "text", "order"]
+        fields = ["title", "text"] # "order"
         widgets = {
             "title": forms.TextInput(attrs={
                 "class": "upload-csv-field-input theory-edit-title",
@@ -82,6 +82,6 @@ def get_theory_formset(
             task=task
         ).prefetch_related(
             Prefetch("images", queryset=TheoryImage.objects.order_by("order"))
-        ).order_by("order"),
+        ), # .order_by("order")
         prefix="theory",
     )
