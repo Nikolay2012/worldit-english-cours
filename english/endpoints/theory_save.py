@@ -89,6 +89,7 @@ class TheorySaveEndpoint(View):
                 "order": data["order"],
                 "images": [image for image in data.get("images") or [] if image],
                 "deleted_image_ids": data.get("deleted_images") or [],
+                "task_ids": {task.pk for task in data.get("tasks") or []}
             })
         
         return blocks, deleted_ids

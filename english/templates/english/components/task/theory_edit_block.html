@@ -17,6 +17,12 @@
         </button>
     </div>
 
+    <p class="theory-edit-tasks-summary">
+        {% for option in form.tasks %}{% if option.data.selected %}<span>{{ option.choice_label }}</span>{% endif %}{% endfor %}
+    </p>
+
+    {{ form.tasks }}
+
     <div
         class="upload-csv-field-input theory-edit-editor"
         contenteditable="true"

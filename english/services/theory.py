@@ -2,7 +2,7 @@
 
 import re
 
-from django.db.models import Prefetch
+from django.db.models import F, Case, Prefetch, QuerySet, When
 
 from english.models.english_task import EnglishTask
 from english.models.theory import Theory
@@ -13,6 +13,7 @@ class TheoryService:
     
     ACCENT_PATTERN = re.compile(r"\{([^{}]+)\}")
     PARAGRAPH_PATTERN = re.compile(r"\n\s*\n")
+    THEORY_TASK_TYPES = ["sentences"]
     
     def __init__(self, task: EnglishTask):
         self.task = task
@@ -48,10 +49,12 @@ class TheoryService:
         blocks = []
         
         theories = Theory.objects.filter(
-            task=self.task
+            theory_links__task=self.task
+        ).annotate(
+            task_order=F("theory_links__order")
         ).prefetch_related(
             Prefetch("images", queryset=TheoryImage.objects.order_by('order'))
-        ).order_by("order")
+        ).order_by("task_order")
         
         for theory in theories:
             items = self._get_theory_blocks(theory=theory)
@@ -60,6 +63,27 @@ class TheoryService:
                 blocks.append({"items": items})
         
         return blocks
+    
+    # будет использован в форме theory edit для отбора заданий текущего урока
+    # и во вьюшке (при формировании её контекста)
+    def get_lesson_tasks(self) -> QuerySet:
+        
+        if self.task.lesson_id is None:
+            return EnglishTask.objects.filter(
+                pk=self.task.pk
+            )
+        
+        
+        return EnglishTask.objects.filter(
+            lesson_id=self.task.lesson_id,
+            is_active=True,
+            # проверяыем, можно ли выдать теоири по этому типу задания
+            # к словам например теория не выдаётся
+            type__code__in=self.THEORY_TASK_TYPES
+        ).order_by(
+            Case(When(block='lesson', then=0), default=1),
+            "order"
+        )
     
     def _split_paragraphs(self, text: str) -> list[str]:
         
