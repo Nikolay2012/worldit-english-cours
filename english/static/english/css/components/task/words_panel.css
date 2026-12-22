@@ -104,7 +104,7 @@ body.is-words-panel-open #modalCover {
     padding: 6px 0;
     border-top: 1px solid #EDEDF2;
     font-size: 1rem;
-    max-height: 37px;
+    height: 37px;
     color: var(--text-main);
 }
 
@@ -180,17 +180,24 @@ body.is-words-panel-open #modalCover {
 
 .dark-body .words-panel {
     border-color: #252A5266;
-    background-color: var(--white);
+    background-color: #0D133F;
+}
+
+.dark-body .words-panel-title,
+.dark-body .words-panel-category-title {
+    color: #E9E8ED;
 }
 
 .dark-body .words-panel-close img,
+.dark-body .words-panel-add-button img,
 .dark-body .words-panel-footer .button img {
-    filter: invert(100%) sepia(21%) saturate(222%) hue-rotate(211deg) brightness(105%) contrast(101%);
+    filter: brightness(0) invert(92%);
 }
 
 .dark-body .words-panel-row,
 .dark-body .words-panel-row:last-child {
-    border-color: #252A5266;
+    border-color: #E9E8ED;
+    color: #E9E8ED;
 }
 
 .dark-body .words-panel-row.is-editable:hover {
@@ -198,11 +205,33 @@ body.is-words-panel-open #modalCover {
 }
 
 .dark-body .words-panel-dot {
-    background-color: #545879;
+    background-color: rgba(249, 130, 50, 0.5);
 }
 
 .dark-body .words-panel-dot.is-filled {
     background-color: #F98232;
+}
+
+.dark-body .words-panel .words-panel-add-button,
+.dark-body .words-panel #deleteWordsPanelListButton {
+    border-color: #E9E8ED;
+    background-color: transparent;
+    color: #E9E8ED;
+}
+
+.dark-body .words-panel .words-panel-add-button:hover,
+.dark-body .words-panel #deleteWordsPanelListButton:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+.dark-body .words-panel #saveWordsPanelButton {
+    border-color: transparent;
+    background-color: #E9E8ED;
+    color: #0D133F;
+}
+
+.dark-body .words-panel #saveWordsPanelButton:hover {
+    background-color: #FFF;
 }
 
 @media (max-width: 500px) {

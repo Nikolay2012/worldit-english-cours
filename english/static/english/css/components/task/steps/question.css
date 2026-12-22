@@ -14,7 +14,6 @@
     align-items: center;
     border-radius: 6px;
     background-color: #EEE4E1;
-    transition: background-color 0.2s ease;
 }
 
 .question-step-word {
@@ -60,7 +59,6 @@
     font-weight: 500;
     color: var(--text-main);
     cursor: pointer;
-    transition: background-color 0.2s ease;
 }
 
 .question-step-option:hover:not(:disabled) {
@@ -98,13 +96,60 @@
     background-color: #F5B5B5;
 }
 
+.dark-body main {
+    background-color: #252A52;
+}
+
+.dark-body #headerPart #back,
+.dark-body #headerPart #notification,
+.dark-body #headerPart #changeTheme {
+    border-color: transparent;
+    background-color: #0D133F;
+}
+
+.dark-body #headerPart #page-path a {
+    color: #B3B3C4;
+}
+
+.dark-body #headerPart #page-path a.dissable {
+    color: #64738B;
+}
+
+.dark-body .task-page-header h2 {
+    color: #E9E8ED;
+}
+
+.dark-body .task-page-header .button {
+    border-color: transparent;
+    background-color: #0D133F;
+    color: #E9E8ED;
+}
+
+.dark-body .task-page-header .button:hover {
+    background-color: #192051;
+}
+
+.dark-body .task-page-header .button img {
+    filter: brightness(0) invert(92%);
+}
+
+.dark-body .card-container > .card {
+    border-color: transparent;
+    background-color: #0D133F;
+}
+
 .dark-body .question-step-prompt {
-    background-color: #0D133F4D;
+    background-color: #252A52;
+}
+
+.dark-body .question-step-word {
+    color: #E9E8ED;
 }
 
 .dark-body .question-step-option {
-    background-color: transparent;
-    border-color: #FAF8FF;
+    background-color: #0D133F;
+    border-color: #E9E8ED;
+    color: #E9E8ED;
 }
 
 .dark-body .question-step-option:hover:not(:disabled) {
@@ -131,6 +176,22 @@
     background-color: #542C48;
 }
 
+.dark-body .task-run-progress {
+    border-color: #E9E8ED;
+}
+
+.dark-body .task-run-progress-title,
+.dark-body .task-run-progress-labels {
+    color: #FAF8FF;
+}
+
+.dark-body .task-run-progress-track {
+    background-color: rgba(249, 130, 50, 0.5);
+}
+
+.dark-body .task-run-progress-bar {
+    background-color: #F98232;
+}
 
 @media (max-width: 750px) {
     .question-step-word {
@@ -162,6 +223,7 @@
         display: -webkit-box;
         -webkit-box-orient: vertical;
         -webkit-line-clamp: 3;
+        line-clamp: 3;
         overflow: hidden;
         overflow-wrap: anywhere;
         text-align: center;

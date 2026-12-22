@@ -244,12 +244,6 @@
     background-color: #0D133F;
 }
 
-.dark-body #headerPart #back:hover,
-.dark-body #headerPart #notification:hover,
-.dark-body #headerPart #changeTheme:hover {
-    background-color: #1a2148;
-}
-
 .dark-body #headerPart #page-path a {
     color: #B3B3C4;
 }
@@ -269,7 +263,7 @@
 }
 
 .dark-body .task-page-header .button:hover {
-    background-color: #1a2148;
+    background-color: #192051;
 }
 
 .dark-body .task-page-header .button img {
@@ -379,6 +373,10 @@
 
 .dark-body .sentence-token-remove img {
     filter: brightness(0) invert(92%);
+}
+
+.dark-body .task-run-progress {
+    border-color: #E9E8ED;
 }
 
 .dark-body .task-run-progress-title,

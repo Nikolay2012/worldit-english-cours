@@ -5,6 +5,7 @@
 .sentences-panel-row {
     grid-template-columns: auto 1fr auto;
     max-height: none;
+    height: auto;
 }
 
 .sentences-panel-number {
