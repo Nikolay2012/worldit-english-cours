@@ -141,5 +141,8 @@ theoryCreateForm.addEventListener("submit", (event) => {
     clearTheoryCreatePreviews();
 
     closeTheoryCreateModal();
-    block.scrollIntoView({ behavior: "smooth", block: "end" });
+    block.scrollIntoView({
+        behavior: "smooth", 
+        block: "end"
+    });
 });

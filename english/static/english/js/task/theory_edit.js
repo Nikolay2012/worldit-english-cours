@@ -39,6 +39,7 @@ function initTheoryEditBlock(block) {
     );
 
     theoryEditBlocks.set(block, createTheoryImagesState());
+    updateTheoryTasksField(block.querySelector(".theory-edit-tasks-field"));
 }
 
 function initTheoryEditBlocks() {
@@ -211,6 +212,12 @@ theoryEditForm.addEventListener("click", (event) => {
 });
 
 theoryEditForm.addEventListener("change", (event) => {
+    
+    if (event.target.matches(".theory-edit-tasks-menu")) {
+        toggleTheoryTask(event.target);
+        return;
+    }
+
     if (!event.target.matches(".file-input, .additional-file-input")) {
         return;
     }
@@ -425,4 +432,39 @@ function finishTheoryBlockDrag() {
 
     draggedTheoryBlock.classList.remove("is-dragging");
     draggedTheoryBlock = null;
+}
+
+function updateTheoryTasksField(field) {
+
+    const menu = field.querySelector(".theory-edit-tasks-menu");
+    const options = Array.from(field.querySelector(".theory-edit-tasks").options);
+
+    const placeholder = new Option("Оберіть завдання:", "", false, false);
+    placeholder.disabled = true;
+
+    const menuOptions = options.map((option) => {
+        const menuOption = new Option(`${option.selected ? "✓ " : ""}${option.text}`, option.value);
+        menuOption.disabled = option.value === field.dataset.currentTaskId;
+
+        return menuOption;
+    });
+
+    const names = options.filter((option) => option.selected).map((option) => {
+        const name = document.createElement("span");
+        name.textContent = option.text;
+
+        return name;
+    });
+
+    menu.replaceChildren(placeholder, ...menuOptions);
+    menu.selectedIndex = -1;
+    field.querySelector(".theory-edit-tasks-summary").replaceChildren(...names);
+}
+
+function toggleTheoryTask(menu) {
+    const field = menu.closest(".theory-edit-tasks-field");
+    const option = field.querySelector(`.theory-edit-tasks option[value="${menu.value}"]`);
+
+    option.selected = !option.selected;
+    updateTheoryTasksField(field);
 }

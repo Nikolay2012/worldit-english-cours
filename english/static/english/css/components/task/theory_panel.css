@@ -155,6 +155,68 @@
     color: #9994A7;
 }
 
+.theory-edit-tasks-field {
+    position: relative;
+}
+
+.theory-edit-block .theory-edit-tasks-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: auto;
+    min-height: 40px;
+    background-color: var(--white);
+}
+
+.theory-edit-tasks-toggle::-webkit-details-marker {
+    display: none;
+}
+
+.theory-edit-tasks-toggle img {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    transform: rotate(180deg);
+}
+
+.theory-edit-tasks-field[open] .theory-edit-tasks-toggle img {
+    transform: none;
+}
+
+.theory-edit-tasks-summary {
+    min-width: 0;
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    color: var(--text-main);
+}
+
+.theory-edit-tasks-summary span:not(:last-child)::after {
+    content: ", ";
+}
+
+.theory-edit-block .theory-edit-tasks-menu {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+.theory-edit-block .theory-edit-tasks {
+    display: none;
+}
+
+.theory-edit-block .theory-edit-tasks option {
+    padding: 8px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
 .theory-edit-block-delete {
     display: flex;
     flex-shrink: 0;
@@ -400,6 +462,33 @@
 
 .dark-body .theory-panel .words-panel-close:hover {
     background-color: rgba(255, 255, 255, 0.06);
+}
+
+.dark-body .theory-edit-block-handle img,
+.dark-body .theory-edit-tasks-toggle img {
+    filter: invert(100%) sepia(21%) saturate(222%) hue-rotate(211deg) brightness(105%) contrast(101%);
+}
+
+.dark-body .theory-edit-block .theory-edit-title,
+.dark-body .theory-edit-block .theory-edit-tasks-toggle,
+.dark-body .theory-edit-block .theory-edit-tasks,
+.dark-body .theory-edit-block .theory-edit-editor,
+.dark-body .theory-edit-block .drop-area,
+.dark-body .theory-edit-block-delete {
+    background-color: #555876;
+}
+
+.dark-body .theory-edit-block .theory-edit-title,
+.dark-body .theory-edit-block .theory-edit-tasks-toggle,
+.dark-body .theory-edit-block .theory-edit-editor,
+.dark-body .theory-edit-block .drop-area {
+    border-color: transparent;
+}
+
+.dark-body .theory-edit-block .file-img-container div,
+.dark-body .theory-edit-block .theory-edit-tasks,
+.dark-body .theory-edit-block-delete {
+    border-color: #FAF8FF;
 }
 
 @media (max-width: 500px) {

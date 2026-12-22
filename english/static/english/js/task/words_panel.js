@@ -57,7 +57,7 @@ if (wordsPanel && openWordsPanelButton) {
                 newWordCounter += 1;
                 editingWordKey = `new-${newWordCounter}`;
 
-                openUploadCsvFromWordsPanel("create", { category: addButton.dataset.category });
+                openUploadCsvFromWordsPanel("create", {category: addButton.dataset.category});
                 return;
             }
 

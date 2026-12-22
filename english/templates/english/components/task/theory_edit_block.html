@@ -17,11 +17,14 @@
         </button>
     </div>
 
-    <p class="theory-edit-tasks-summary">
-        {% for option in form.tasks %}{% if option.data.selected %}<span>{{ option.choice_label }}</span>{% endif %}{% endfor %}
-    </p>
-
-    {{ form.tasks }}
+    <div class="theory-edit-tasks-field" data-current-task-id="{{ task.id }}">
+        <div class="upload-csv-field-input theory-edit-tasks-toggle">
+            <p class="theory-edit-tasks-summary">{% for option in form.tasks %}{% if option.data.selected %}<span>{{ option.choice_label }}</span>{% endif %}{% endfor %}</p>
+            <img src="{% static 'english/img/action_icons/chevron-up.svg' %}" alt="chevron">
+        </div>
+        <select class="theory-edit-tasks-menu" ></select>
+        {{ form.tasks }}
+    </div>
 
     <div
         class="upload-csv-field-input theory-edit-editor"
