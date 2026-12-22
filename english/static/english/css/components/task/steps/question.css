@@ -107,6 +107,12 @@
     background-color: #0D133F;
 }
 
+.dark-body #headerPart #back:hover,
+.dark-body #headerPart #notification:hover,
+.dark-body #headerPart #changeTheme:hover {
+    background-color: #1a2148;
+}
+
 .dark-body #headerPart #page-path a {
     color: #B3B3C4;
 }

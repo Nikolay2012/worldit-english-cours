@@ -95,16 +95,8 @@
     font-size: 0.875rem;
 }
 
-.dark-body .create-english-task-button:hover {
-    background-color: var(--bg-acent);
-}
-
 .create-english-task-button img{
     filter: invert(100%) sepia(21%) saturate(222%) hue-rotate(211deg) brightness(105%) contrast(101%);
-}
-
-.dark-body .create-english-task-button {
-    background-color: transparent;
 }
 
 body .create-english-task-button {
@@ -188,8 +180,68 @@ body .create-english-task-button {
     background-color: #0D133F;
 }
 
-.dark-body .create-english-task-button:disabled:hover {
+.dark-body main {
+    background-color: #252A52;
+}
+
+.dark-body #headerPart #back,
+.dark-body #headerPart #notification,
+.dark-body #headerPart #changeTheme {
+    border-color: transparent;
+    background-color: #0D133F;
+}
+
+.dark-body #headerPart #back:hover,
+.dark-body #headerPart #notification:hover,
+.dark-body #headerPart #changeTheme:hover {
+    background-color: #1a2148;
+}
+
+.dark-body #headerPart #page-path a {
+    color: #B3B3C4;
+}
+
+.dark-body #headerPart #page-path a.dissable {
+    color: #64738B;
+}
+
+.dark-body .page-title,
+.dark-body .card .card-header,
+.dark-body .card .homework-title {
+    color: #E9E8ED;
+}
+
+.dark-body .page-subtitle,
+.dark-body .card .tasks-empty {
+    color: #B3B3C4;
+}
+
+.dark-body .card-container > .card {
+    border-color: transparent;
+    background-color: #0D133F;
+}
+
+.dark-body .lesson-setting-container .button {
+    border: 1px solid #E9E8ED;
     background-color: transparent;
+    color: #E9E8ED;
+}
+
+.dark-body .lesson-setting-container .button:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+.dark-body .lesson-setting-container .button img {
+    filter: brightness(0) invert(92%);
+}
+
+.dark-body .lesson-setting-container .save-lesson-button {
+    background-color: #E9E8ED;
+    color: #0D133F;
+}
+
+.dark-body .lesson-setting-container .save-lesson-button:hover:not(:disabled) {
+    background-color: #FFF;
 }
 
 @media (max-width: 500px) {
