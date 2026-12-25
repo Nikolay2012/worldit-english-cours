@@ -769,52 +769,6 @@
     border-color: #0D133F;
 }
 
-.dark-body .upload-csv-word-delete img {
-    filter: invert(100%) sepia(21%) saturate(222%) hue-rotate(211deg) brightness(105%) contrast(101%);
-}
-
-.dark-body #uploadCsvModal .closeModal {
-    filter: invert(100%) sepia(21%) saturate(222%) hue-rotate(211deg) brightness(105%) contrast(101%);
-}
-
-.dark-body .upload-csv-dropzone {
-    border-color: white;
-}
-
-.dark-body .upload-csv-dropzone.has-file {
-    background-color: #F5F5F8;
-    border-color: transparent;
-}
-
-.dark-body .upload-csv-dropzone.has-file .upload-csv-dropzone-label {
-    color: #71717A;
-}
-
-.dark-body .upload-csv-progress {
-    background-color: #545879;
-}
-
-.dark-body .upload-csv-progress-bar {
-    background-color: #767B9C;
-}
-
-.dark-body .words-list-item,
-.dark-body .words-list-item:last-child {
-    border-color: #252A5266;
-}
-
-.dark-body .word-row:hover {
-    background-color: rgba(255, 255, 255, 0.06);
-}
-
-.dark-body .progress-dot {
-    background-color: #545879;
-}
-
-.dark-body .progress-dot.is-filled {
-    background-color: #F98232;
-}
-
 .dark-body .upload-csv-cancel,
 .dark-body .add-words-button,
 .dark-body .add-sentence-button {
@@ -858,70 +812,176 @@
     border-color: white;
 }
 
-.dark-body .upload-csv-image-box {
-    border-color: white;
+.dark-body #uploadCsvModal {
+    background-color: #0D133F;
+}
+
+.dark-body #uploadCsvModal #uploadCsvTitle,
+.dark-body #uploadCsvModal .upload-csv-field-label,
+.dark-body #uploadCsvModal .words-category-title {
+    color: #E9E8ED;
+}
+
+.dark-body #uploadCsvModal .upload-csv-description,
+.dark-body #uploadCsvModal .upload-csv-hint,
+.dark-body #uploadCsvModal .upload-csv-confirm-text {
+    color: #B3B3C4;
+}
+
+.dark-body #uploadCsvModal .closeModal,
+.dark-body #uploadCsvModal .collapse-button img,
+.dark-body #uploadCsvModal .add-words-button img,
+.dark-body #uploadCsvModal .add-sentence-button img,
+.dark-body #uploadCsvModal .upload-csv-actions .button img,
+.dark-body #uploadCsvModal .upload-csv-image-delete img,
+.dark-body #uploadCsvModal .sentence-row-delete img {
+    filter: brightness(0) invert(92%);
+}
+
+.dark-body #uploadCsvModal .upload-csv-dropzone {
+    border-color: #E9E8ED;
+}
+
+.dark-body #uploadCsvModal .upload-csv-dropzone:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+.dark-body #uploadCsvModal .upload-csv-dropzone-title,
+.dark-body #uploadCsvModal .upload-csv-dropzone-title strong,
+.dark-body #uploadCsvModal .upload-csv-dropzone-label,
+.dark-body #uploadCsvModal .upload-csv-dropzone-hint {
+    color: #E9E8ED;
+}
+
+.dark-body #uploadCsvModal .upload-csv-dropzone.has-file {
+    border-color: transparent;
+    background-color: #252A52;
+}
+
+.dark-body #uploadCsvModal .upload-csv-progress {
+    background-color: #252A52;
+}
+
+.dark-body #uploadCsvModal .upload-csv-progress-bar {
+    background-color: #E9E8ED;
+}
+
+.dark-body #uploadCsvModal .words-list-item {
+    border-color: #E9E8ED;
+    padding-top: 2.5px;
+    padding-bottom: 2.5px;
+}
+
+.dark-body #uploadCsvModal .word-row,
+.dark-body #uploadCsvModal .sentence-row {
+    color: #E9E8ED;
+}
+
+.dark-body #uploadCsvModal .word-row:hover,
+.dark-body #uploadCsvModal .sentence-row:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+.dark-body #uploadCsvModal .progress-dot {
+    background-color: rgba(249, 130, 50, 0.5);
+}
+
+.dark-body #uploadCsvModal .progress-dot.is-filled {
+    background-color: #F98232;
+}
+
+.dark-body #uploadCsvModal .upload-csv-cancel,
+.dark-body #uploadCsvModal .add-words-button,
+.dark-body #uploadCsvModal .add-sentence-button,
+.dark-body #uploadCsvModal .collapse-button,
+.dark-body #uploadCsvModal .sentence-row-delete {
+    border-color: #E9E8ED;
+    background-color: transparent;
+    color: #E9E8ED;
+}
+
+.dark-body #uploadCsvModal .upload-csv-cancel:hover,
+.dark-body #uploadCsvModal .add-words-button:hover,
+.dark-body #uploadCsvModal .add-sentence-button:hover,
+.dark-body #uploadCsvModal .collapse-button:hover,
+.dark-body #uploadCsvModal .sentence-row-delete:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+.dark-body #uploadCsvModal .sentence-row-delete {
+    border: none;
+    background-color: #252A52;
+    color: #E9E8ED;
+}
+.dark-body #uploadCsvModal .sentence-row-delete:hover {
+    background-color: #1a2148;
+}
+
+.dark-body #uploadCsvModal .upload-csv-confirm {
+    border-color: transparent;
+    background-color: #E9E8ED;
+    color: #0D133F;
+}
+
+.dark-body #uploadCsvModal .upload-csv-confirm:hover:not(:disabled) {
+    background-color: #FFF;
+}
+
+.dark-body #uploadCsvModal .upload-csv-field-input {
+    border-color: #E9E8ED;
+    color: #E9E8ED;
+}
+
+.dark-body #uploadCsvModal .upload-csv-field-input::placeholder {
+    color: #B3B3C4;
+}
+
+.dark-body #uploadCsvModal .upload-csv-image-box {
+    border-color: #E9E8ED;
 }
 
 .dark-body #uploadCsvModal .upload-csv-image-preview {
     filter: none;
+    background-color: #ffffff11;
 }
 
-.dark-body .upload-csv-image-delete {
-    background-color: var(--bg-primary);
-    border-color: #FAF8FF;
+.dark-body #uploadCsvModal .upload-csv-image .upload-csv-image-delete {
+    border-color: transparent;
+    background-color: #252A52;
 }
 
-.dark-body .upload-csv-image-delete:hover {
-    background-color: rgba(255, 255, 255, 0.06);
+.dark-body #uploadCsvModal .upload-csv-image .upload-csv-image-delete:hover {
+    background-color: #1a2148;
 }
 
-.dark-body .upload-csv-image-delete img {
-    filter: invert(100%) sepia(21%) saturate(222%) hue-rotate(211deg) brightness(105%) contrast(101%);
+.dark-body #uploadCsvModal .sentence-gaps-preview {
+    background-color: #252A52;
 }
 
-.dark-body .sentence-row:hover {
-    background-color: rgba(255, 255, 255, 0.06);
+.dark-body #uploadCsvModal .sentence-gap-token {
+    color: #E9E8ED;
 }
 
-.dark-body .sentence-gaps-preview {
-    background-color: rgba(255, 255, 255, 0.06);
+.dark-body #uploadCsvModal .sentence-gap-token:hover {
+    border-bottom-color: #757AA4;
 }
 
-.dark-body .sentence-gap-token {
-    color: white;
+.dark-body #uploadCsvModal .sentence-gap-token.is-gap {
+    border-bottom-color: #E9E8ED;
 }
 
-.dark-body .sentence-gap-token:hover {
-    border-bottom-color: #757aa4;
-}
-
-.dark-body .sentence-gap-token:disabled:hover {
+.dark-body #uploadCsvModal .sentence-gap-token:disabled:hover,
+.dark-body #uploadCsvModal .sentence-inserted-mark:hover,
+.dark-body #uploadCsvModal .sentence-zero-gap:hover {
     border-bottom-color: transparent;
 }
 
-.dark-body .sentence-gap-token.is-gap {
-    border-bottom-color: white;
-}
-
-.dark-body .sentence-inserted-mark,
-.dark-body .sentence-zero-gap {
-    color: var(--text-main);
+.dark-body #uploadCsvModal .sentence-gaps-palette .sentence-token-grip {
+    filter: brightness(0) invert(70%) sepia(34%) saturate(363%) hue-rotate(196deg) brightness(71%);
 }
 
 .dark-body #uploadCsvModal .sentence-gaps-palette .sentence-token.is-selected {
     border-color: #F98232;
-}
-
-.dark-body .sentence-row-delete {
-    border-color: #FAF8FF;
-}
-
-.dark-body .sentence-row-delete:hover {
-    background-color: rgba(255, 255, 255, 0.06);
-}
-
-.dark-body .sentence-row-delete img {
-    filter: invert(100%) sepia(21%) saturate(222%) hue-rotate(211deg) brightness(105%) contrast(101%);
 }
 
 @media (max-width: 750px) {
