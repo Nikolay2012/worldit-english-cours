@@ -328,14 +328,14 @@
 }
 
 .dark-body .sentence-tokens .sentence-token {
-    border-color: #E9E8ED;
-    background-color: #0D133F;
+    border:none;
+    background-color: #252A52;
     color: #E9E8ED;
 }
 
 .dark-body .sentence-tokens .sentence-token.is-used {
     color: #B3B3C4;
-    opacity: 1;
+    opacity: 0.65;
 }
 
 .dark-body .question-step .sentence-token-grip {
@@ -358,8 +358,8 @@
 }
 
 .dark-body .sentence-build-words .sentence-token:hover {
-    border-color: #E9E8ED;
-    background-color: transparent;
+    border: none;
+    background-color: #0D133F;
 }
 
 .dark-body .sentence-build-words .sentence-token.sentence-fill-text:hover,
