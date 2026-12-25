@@ -22,3 +22,21 @@
 .task-empty-state .upload-button {
     margin-top: 4px;
 }
+
+.dark-body .task-empty-state .task-empty-title {
+    color: #E9E8ED;
+}
+
+.dark-body .task-empty-state .task-empty-text {
+    color: #B3B3C5;
+}
+
+.dark-body .task-empty-state .upload-button {
+    background-color: #252A52;
+    color: #E9E8ED;
+    border: none;
+}
+
+.dark-body .task-empty-state .upload-button:hover {
+    background-color: #1a2148;
+}
