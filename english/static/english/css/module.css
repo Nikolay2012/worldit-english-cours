@@ -249,6 +249,10 @@ body .create-english-task-button {
     height: 40px;
 }
 
+.dark-body #modalCover{
+    background-color: #0a0a0a85;
+}
+
 @media (max-width: 500px) {
     .lesson-setting-container {
         flex-wrap: wrap;

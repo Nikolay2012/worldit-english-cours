@@ -48,6 +48,25 @@
     padding-left: 24px;
 }
 
+.dark-body #moduleInfoModal {
+    border: 1px solid #E9E8ED22;
+    background-color: #0D133F;
+}
+
+.dark-body #moduleInfoModal #moduleInfoTitle,
+.dark-body #moduleInfoModal .module-info-subtitle {
+    color: #E9E8ED;
+}
+
+.dark-body #moduleInfoModal p,
+.dark-body #moduleInfoModal li {
+    color: #B3B3C4;
+}
+
+.dark-body #moduleInfoModal .closeModal {
+    filter: brightness(0) invert(92%);
+}
+
 @media (max-width: 750px) {
     #moduleInfoModal {
         width: calc(100% - 40px);

@@ -194,33 +194,86 @@
     color: var(--text-main);
 }
 
-.dark-body .task-create-required {
-    color: #FFFFFF;
+.dark-body #taskCreateModal {
+    border: 1px solid #E9E8ED22;
+    background-color: #0D133F;
 }
 
-.dark-body .task-create-type:has(.task-create-type-input:checked) {
-    border-color: #8d7ef1;
-    background-color: rgb(36 31 71 / 15%);
+.dark-body #taskCreateModal #taskCreateTitle,
+.dark-body #taskCreateModal .upload-csv-field-label,
+.dark-body #taskCreateModal .task-create-required,
+.dark-body #taskCreateModal .task-create-type-title {
+    color: #E9E8ED;
 }
 
-.dark-body #taskCreateModal .closeModal {
-    filter: invert(100%) sepia(21%) saturate(222%) hue-rotate(211deg) brightness(105%) contrast(101%);
-}
-
-.dark-body .task-create-type {
-    border-color: #FAF8FF;
-}
-
-.dark-body .task-create-type:hover {
-    background-color: rgba(255, 255, 255, 0.06);
-}
-
-.dark-body .task-create-select option {
-    background-color: var(--bg-primary);
+.dark-body #taskCreateModal .task-create-description,
+.dark-body #taskCreateModal .task-create-type-subtitle,
+.dark-body #taskCreateModal .upload-csv-hint {
+    color: #B3B3C4;
 }
 
 .dark-body #taskCreateModal img {
-    filter: none
+    filter: none;
+}
+
+.dark-body #taskCreateModal .closeModal {
+    filter: brightness(0) invert(92%);
+}
+
+.dark-body #taskCreateModal .task-create-type {
+    border-color: #E9E8ED;
+}
+
+.dark-body #taskCreateModal .task-create-type:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+.dark-body #taskCreateModal .task-create-type:has(.task-create-type-input:checked) {
+    border-color: #6557D5;
+    background-color: #14194A;
+    box-shadow: inset 0 0 0 1px #6557D5;
+}
+
+.dark-body #taskCreateModal .task-create-type:has(.task-create-type-input:focus-visible) {
+    outline-color: #E9E8ED;
+}
+
+.dark-body #taskCreateModal .upload-csv-field-input {
+    border-color: #E9E8ED;
+    color: #E9E8ED;
+}
+
+.dark-body #taskCreateModal .upload-csv-field-input::placeholder {
+    color: #B3B3C4;
+}
+
+.dark-body #taskCreateModal .task-create-select-wrapper::after {
+    border-color: #E9E8ED;
+}
+
+.dark-body #taskCreateModal .task-create-select option {
+    background-color: #0D133F;
+    color: #E9E8ED;
+}
+
+.dark-body #taskCreateModal .upload-csv-cancel {
+    border-color: #E9E8ED;
+    background-color: transparent;
+    color: #E9E8ED;
+}
+
+.dark-body #taskCreateModal .upload-csv-cancel:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+.dark-body #taskCreateModal .upload-csv-confirm {
+    border-color: transparent;
+    background-color: #E9E8ED;
+    color: #0D133F;
+}
+
+.dark-body #taskCreateModal .upload-csv-confirm:hover:not(:disabled) {
+    background-color: #FFF;
 }
 
 @media (max-width: 750px) {

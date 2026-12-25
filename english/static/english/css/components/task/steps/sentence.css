@@ -269,7 +269,7 @@
 }
 
 .dark-body .task-page-header .button:hover {
-    background-color: #192051;
+    background-color: #1a2148;
 }
 
 .dark-body .task-page-header .button img {
@@ -358,7 +358,7 @@
 }
 
 .dark-body .sentence-build-words .sentence-token:hover {
-    border: none;
+    border-color: transparent;
     background-color: #0D133F;
 }
 
