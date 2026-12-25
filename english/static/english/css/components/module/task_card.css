@@ -197,3 +197,18 @@
 .task-pill.blocked span {
     color: #B3B3C5;
 }
+
+.dark-body .lesson-card.is-editing .task-delete-button { 
+    display: flex; 
+    background-color: #252A52;
+    border: none;
+    color: #E9E8ED;
+}
+
+.dark-body .lesson-card.is-editing .task-delete-button:hover {
+    background-color: #1a2148;
+}
+
+.dark-body .lesson-card.is-editing .task-pill {
+    background-color: #252A52;
+}

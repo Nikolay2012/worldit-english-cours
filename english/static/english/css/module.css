@@ -222,8 +222,8 @@ body .create-english-task-button {
 }
 
 .dark-body .lesson-setting-container .button {
-    border: 1px solid #E9E8ED;
-    background-color: transparent;
+    border: none;
+    background-color: #252A52;
     color: #E9E8ED;
 }
 
@@ -242,6 +242,11 @@ body .create-english-task-button {
 
 .dark-body .lesson-setting-container .save-lesson-button:hover:not(:disabled) {
     background-color: #FFF;
+}
+
+.dark-body .button.change-lesson-button, .button.collapse-button {
+    width: 40px;
+    height: 40px;
 }
 
 @media (max-width: 500px) {
