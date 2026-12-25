@@ -150,10 +150,9 @@ function isTheoryImageAdded(state, file) {
     );
 }
 
-function renderTheoryImage(dropArea, image) {
+function createTheoryImageContainer(dropArea, url, fileName) {
     const container = document.createElement("div");
     container.classList.add("file-container");
-    container.dataset.newImageId = image.id;
 
     const removeButton = document.createElement("img");
     removeButton.classList.add("remove-file");
@@ -161,14 +160,26 @@ function renderTheoryImage(dropArea, image) {
     removeButton.alt = "trash";
 
     const preview = document.createElement("img");
-    preview.src = image.url;
-    preview.alt = image.file.name;
+    preview.src = url;
+    preview.alt = fileName;
 
     const name = document.createElement("p");
-    name.textContent = image.file.name.slice(0, 10);
+    name.textContent = fileName.slice(0, 10);
 
     container.append(removeButton, preview, name);
     dropArea.querySelector(".file-img-container").append(container);
+
+    return container;
+}
+
+function renderTheoryImage(dropArea, image) {
+    const container = createTheoryImageContainer(dropArea, image.url, image.file.name);
+    container.dataset.newImageId = image.id;
+}
+
+function renderSavedTheoryImage(dropArea, image) {
+    const container = createTheoryImageContainer(dropArea, image.url, image.name);
+    container.dataset.imageId = image.id;
 }
 
 function addTheoryImages(state, dropArea, files) {

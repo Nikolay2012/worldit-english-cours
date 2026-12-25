@@ -7,12 +7,25 @@ const theoryCreateAdditionalInput = theoryCreateModal.querySelector(".additional
 const cancelTheoryCreateButton = document.getElementById("cancelTheoryCreateButton");
 const closeTheoryCreateModalButton = document.getElementById("closeTheoryCreateModalButton");
 const theoryModalCover = document.getElementById("modalCover");
+const theoryCreateNewTab = document.getElementById("theoryCreateNewTab");
+const theoryCreateExistingTab = document.getElementById("theoryCreateExistingTab");
 
 let isTheoryCreateModalOpened = false;
+let isTheoryExistingMode = false;
 let theoryCreateImagesState = createTheoryImagesState();
 
 function clearTheoryCreatePreviews() {
     theoryCreateDropArea.querySelector(".file-img-container").innerHTML = "";
+}
+
+function setTheoryCreateMode(isExisting) {
+    isTheoryExistingMode = isExisting;
+
+    theoryCreateModal.classList.toggle("is-existing", isExisting);
+    theoryCreateNewTab.classList.toggle("is-active", !isExisting);
+    theoryCreateNewTab.setAttribute("aria-selected", String(!isExisting));
+    theoryCreateExistingTab.classList.toggle("is-active", isExisting);
+    theoryCreateExistingTab.setAttribute("aria-selected", String(isExisting));
 }
 
 function resetTheoryCreateModal() {
@@ -21,6 +34,8 @@ function resetTheoryCreateModal() {
     theoryCreateDropArea.classList.remove("is-dragover");
     revokeTheoryImages(theoryCreateImagesState);
     clearTheoryCreatePreviews();
+    resetTheoryExistingBlocks();
+    setTheoryCreateMode(false);
 }
 
 function openTheoryCreateModal() {
@@ -48,6 +63,45 @@ function validateTheoryCreateData(title, text) {
     }
 
     return true;
+}
+
+function createTheoryBlock() {
+    const title = theoryCreateTitleInput.value.trim();
+    const text = getTheoryEditorText(theoryCreateEditor).trim();
+
+    if (!validateTheoryCreateData(title, text)) {
+        return null;
+    }
+
+    const block = addTheoryEditBlock({
+        title,
+        text,
+        images: theoryCreateImagesState.images,
+    });
+
+    theoryCreateImagesState = createTheoryImagesState();
+    clearTheoryCreatePreviews();
+
+    return block;
+}
+
+function attachTheoryBlocks() {
+    const selectedBlocks = getSelectedTheoryBlocks();
+
+    if (!selectedBlocks.length) {
+        showMessage("Оберіть хоча б один блок теорії");
+        return null;
+    }
+
+    const blocks = selectedBlocks.map((block) => addTheoryEditBlock({
+        title: block.title,
+        text: block.text,
+        attachedId: block.id,
+        savedImages: block.images,
+        taskIds: block.task_ids,
+    }));
+
+    return blocks.at(-1);
 }
 
 document.addEventListener("click", (event) => {
@@ -121,24 +175,17 @@ theoryModalCover.addEventListener("mousedown", (event) => {
     closeTheoryCreateModal();
 });
 
+theoryCreateNewTab.addEventListener("click", () => setTheoryCreateMode(false));
+theoryCreateExistingTab.addEventListener("click", () => setTheoryCreateMode(true));
+
 theoryCreateForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    const title = theoryCreateTitleInput.value.trim();
-    const text = getTheoryEditorText(theoryCreateEditor).trim();
+    const block = isTheoryExistingMode ? attachTheoryBlocks() : createTheoryBlock();
 
-    if (!validateTheoryCreateData(title, text)) {
+    if (!block) {
         return;
     }
-
-    const block = addTheoryEditBlock({
-        title,
-        text,
-        images: theoryCreateImagesState.images,
-    });
-
-    theoryCreateImagesState = createTheoryImagesState();
-    clearTheoryCreatePreviews();
 
     closeTheoryCreateModal();
     block.scrollIntoView({

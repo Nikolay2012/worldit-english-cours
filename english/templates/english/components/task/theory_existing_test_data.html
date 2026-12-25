@@ -1,0 +1,89 @@
+{% load static %}
+
+<script type="application/json" id="theoryExistingBlocksData">
+[
+    {
+        "id": 1001,
+        "title": "Теперішній час",
+        "text": "Ствердна форма речення формується з займенника, а потім додаються дієслова.\n\nЯкщо застосовується займенник {HE} (він), {SHE} (вона) або {IT} (це), то до дієслова додається закінчення -{S}.",
+        "images": [
+            {
+                "id": 501,
+                "name": "present_simple.png",
+                "url": "{% static 'english/img/questions_placeholder/questions_placeholder.png' %}"
+            }
+        ],
+        "task_ids": [],
+        "items": [
+            {"type": "title", "text": "Теперішній час"},
+            {
+                "type": "text",
+                "parts": [
+                    {"text": "Ствердна форма речення формується з займенника, а потім додаються дієслова.", "accent": false}
+                ]
+            },
+            {
+                "type": "text",
+                "parts": [
+                    {"text": "Якщо застосовується займенник ", "accent": false},
+                    {"text": "HE", "accent": true},
+                    {"text": " (він), ", "accent": false},
+                    {"text": "SHE", "accent": true},
+                    {"text": " (вона) або ", "accent": false},
+                    {"text": "IT", "accent": true},
+                    {"text": " (це), то до дієслова додається закінчення -", "accent": false},
+                    {"text": "S", "accent": true},
+                    {"text": ".", "accent": false}
+                ]
+            },
+            {
+                "type": "image",
+                "src": "{% static 'english/img/questions_placeholder/questions_placeholder.png' %}",
+                "alt": "Теперішній час"
+            }
+        ]
+    },
+    {
+        "id": 1002,
+        "title": "Минулий час",
+        "text": "До правильних дієслів додається закінчення -{ED}.",
+        "images": [],
+        "task_ids": [],
+        "items": [
+            {"type": "title", "text": "Минулий час"},
+            {
+                "type": "text",
+                "parts": [
+                    {"text": "До правильних дієслів додається закінчення -", "accent": false},
+                    {"text": "ED", "accent": true},
+                    {"text": ".", "accent": false}
+                ]
+            }
+        ]
+    },
+    {
+        "id": 1003,
+        "title": "Майбутній час",
+        "text": "Перед дієсловом ставиться {WILL}.\n\nФорма дієслова не змінюється для жодного займенника.",
+        "images": [],
+        "task_ids": [],
+        "items": [
+            {"type": "title", "text": "Майбутній час"},
+            {
+                "type": "text",
+                "parts": [
+                    {"text": "Перед дієсловом ставиться ", "accent": false},
+                    {"text": "WILL", "accent": true},
+                    {"text": ".", "accent": false}
+                ]
+            },
+            {
+                "type": "text",
+                "parts": [
+                    {"text": "Форма дієслова не змінюється для жодного займенника.", "accent": false}
+                ]
+            }
+        ]
+    }
+]
+</script>

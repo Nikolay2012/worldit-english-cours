@@ -8,53 +8,87 @@
     </div>
 
     <div class="info-block">
+        <div class="theory-create-tabs" role="tablist">
+            <button type="button" class="theory-create-tab is-active" id="theoryCreateNewTab" role="tab" aria-selected="true">
+                Створити нову
+            </button>
+            <button type="button" class="theory-create-tab" id="theoryCreateExistingTab" role="tab" aria-selected="false">
+                Обрати існуючу
+            </button>
+        </div>
+
         <form 
             class="theory-create-form" 
             id="theoryCreateForm" 
             novalidate
         >
-
-            <div class="upload-csv-field">
-                <label class="upload-csv-field-label" for="{{ theory_form.title.id_for_label }}">{{ theory_form.title.label }}</label>
-                {{ theory_form.title }}
-            </div>
-
-            <div class="upload-csv-field">
-                <div class="theory-create-label-row">
-                    <label class="upload-csv-field-label" id="theoryCreateTextLabel">{{ theory_form.text.label }}</label>
+            <div class="theory-create-new">
+                <div class="upload-csv-field">
+                    <div class="theory-create-label-row">
+                        <label class="upload-csv-field-label" for="{{ theory_form.title.id_for_label }}">{{ theory_form.title.label }}</label>
+                        <span class="theory-create-tooltip">*</span>
+                    </div>
+                    {{ theory_form.title }}
                 </div>
-                <div
-                    class="upload-csv-field-input theory-create-editor"
-                    id="theoryCreateEditor"
-                    contenteditable="true"
-                    role="textbox"
-                    aria-multiline="true"
-                    aria-labelledby="theoryCreateTextLabel"
-                    data-placeholder="{{ theory_form.text.field.widget.attrs.placeholder }}"
-                ></div>
-                {{ theory_form.text }}
-            </div>
 
-            <div class="upload-csv-field">
-                <span class="upload-csv-field-label">{{ theory_form.images.label }}</span>
+                <div class="upload-csv-field">
+                    <div class="theory-create-label-row">
+                        <label class="upload-csv-field-label" id="theoryCreateTextLabel">{{ theory_form.text.label }}</label>
+                        <span class="theory-create-tooltip">*</span>
+                    </div>
+                    <div
+                        class="upload-csv-field-input theory-create-editor"
+                        id="theoryCreateEditor"
+                        contenteditable="true"
+                        role="textbox"
+                        aria-multiline="true"
+                        aria-labelledby="theoryCreateTextLabel"
+                        data-placeholder="{{ theory_form.text.field.widget.attrs.placeholder }}"
+                    ></div>
+                    {{ theory_form.text }}
+                </div>
 
-                <div class="row img-row drop-area" data-remove-icon="{% static 'english/img/action_icons/trash.svg' %}">
-                    <span class="image-instruction">
-                        <p>Перетягніть файл сюди або оберіть файл</p>
-                        <p>Підтримуються: .png, .jpg, .jpeg</p>
-                    </span>
-                    <div class="preview-img file-img-container"></div>
-                    {{ theory_form.images }}
-                    <input type="file" class="additional-file-input" multiple accept=".png, .jpg, .jpeg" hidden>
-                    <img src="{% static 'english/img/action_icons/plus.svg' %}" alt="plus" class="add-file">
+                <div class="upload-csv-field">
+                    <span class="upload-csv-field-label">{{ theory_form.images.label }}</span>
+
+                    <div class="row img-row drop-area" data-remove-icon="{% static 'english/img/action_icons/trash.svg' %}">
+                        <span class="image-instruction">
+                            <p>Перетягніть файл сюди або оберіть файл</p>
+                            <p>Підтримуються: .png, .jpg, .jpeg</p>
+                        </span>
+                        <div class="preview-img file-img-container"></div>
+                        {{ theory_form.images }}
+                        <input type="file" class="additional-file-input" multiple accept=".png, .jpg, .jpeg" hidden>
+                        <img src="{% static 'english/img/action_icons/plus.svg' %}" alt="plus" class="add-file">
+                    </div>
+                </div>
+
+                <div class="theory-create-hints">
+                    <p class="upload-csv-hint">{{ theory_form.text.help_text }}</p>
                 </div>
             </div>
 
-            <div class="theory-create-hints">
-                <p class="upload-csv-hint">{{ theory_form.text.help_text }}</p>
-                <p class="upload-csv-hint">
-                    Не використовуйте в тексті фігурні дужки { } - ними позначається виокремлений текст, тому дужки можуть випадково виокремити частину тексту
-                </p>
+            <div class="theory-create-existing">
+                <div class="upload-csv-field">
+                    <div class="theory-create-label-row">
+                        <label class="upload-csv-field-label" for="theoryExistingMenu">Існуючі блоки теорії</label>
+                        <span class="theory-create-tooltip">*</span>
+                    </div>
+                    <div class="theory-existing-field">
+                        <div class="upload-csv-field-input theory-existing-toggle">
+                            <p class="theory-existing-summary" id="theoryExistingSummary"></p>
+                            <img src="{% static 'english/img/action_icons/chevron-up.svg' %}" alt="chevron">
+                        </div>
+                        <select class="theory-existing-menu" id="theoryExistingMenu"></select>
+                    </div>
+                </div>
+
+                <div class="upload-csv-field">
+                    <span class="upload-csv-field-label">Передпрогляд</span>
+                    <div class="theory-existing-preview" id="theoryExistingPreview" data-placeholder="Оберіть блок теорії, щоб побачити його вигляд для студента"></div>
+                </div>
+
+                <p class="upload-csv-hint">Можна обрати декілька блоків теорії</p>
             </div>
 
             <div class="upload-csv-actions">
@@ -70,3 +104,5 @@
         </form>
     </div>
 </div>
+
+{% include 'english/components/task/theory_existing_test_data.html' %}

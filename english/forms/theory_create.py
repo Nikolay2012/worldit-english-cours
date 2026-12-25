@@ -57,8 +57,8 @@ class TheoryCreateForm(forms.ModelForm):
         model = Theory
         fields = ["title", "text"]
         labels = {
-            "title": "Назва *",
-            "text": "Текст *",
+            "title": "Назва",
+            "text": "Текст",
         }
         help_texts = {
             "text": "В тексті блоку теорії можна виокремити певну частину тексту за допомогою клавіш Ctrl+B (для macOS - Command+B)",

@@ -51,7 +51,23 @@ function clearTheoryEditBlocks() {
     theoryEditBlocks.clear();
 }
 
-function addTheoryEditBlock({title, text, images}) {
+function getAttachedTheoryIds() {
+    const inputs = theoryEditForm.querySelectorAll(
+        ".theory-edit-block:not(.is-deleted) .theory-edit-attached-id"
+    );
+
+    return Array.from(inputs, (input) => Number(input.value)).filter(Boolean);
+}
+
+function selectTheoryTasks(block, taskIds) {
+    Array.from(block.querySelector(".theory-edit-tasks").options).forEach((option) => {
+        if (taskIds.includes(Number(option.value))) {
+            option.selected = true;
+        }
+    });
+}
+
+function addTheoryEditBlock({title, text, images= [], attachedId="", savedImages=[], taskIds=[]}) { 
 
     const totalFormsInput = getTheoryTotalFormsInput();
     const index = Number(totalFormsInput.value);
@@ -66,6 +82,8 @@ function addTheoryEditBlock({title, text, images}) {
 
     block.querySelector(".theory-edit-title").value = title;
     block.querySelector(".theory-edit-text-input").value = text;
+    block.querySelector(".theory-edit-attached-id").value = attachedId;
+    selectTheoryTasks(block, taskIds);
 
     theoryEditForm.append(block);
     totalFormsInput.value = index + 1;
@@ -74,6 +92,8 @@ function addTheoryEditBlock({title, text, images}) {
 
     const state = theoryEditBlocks.get(block);
     const dropArea = block.querySelector(".theory-edit-drop-area");
+
+    savedImages.forEach((image) => renderSavedTheoryImage(dropArea, image));
 
     images.forEach((image) => {
         state.images.push(image);
@@ -171,6 +191,15 @@ editTheoryButton.addEventListener("click", enterTheoryEditMode);
 
 saveTheoryButton.addEventListener("click", () => {
     if (!prepareTheoryEditForm()) {
+        return;
+    }
+
+    // temp
+    if (getAttachedTheoryIds().length) { // ДОБАВЛЕНО (временно, до этапа 2)
+        for (const [key, value] of new FormData(theoryEditForm).entries()) {
+            console.log(key, value);
+        }
+
         return;
     }
 

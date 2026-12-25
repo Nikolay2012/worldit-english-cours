@@ -220,6 +220,117 @@
     margin-top: 8px;
 }
 
+.theory-create-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    margin-bottom: 24px;
+    padding: 4px;
+    border-radius: 6px;
+    background-color: #EDEDF2;
+}
+
+.theory-create-tab {
+    height: 32px;
+    padding: 0 12px;
+    border: none;
+    border-radius: 4px;
+    background-color: transparent;
+    font: inherit;
+    font-size: 0.875rem;
+    color: #71717A;
+    cursor: pointer;
+}
+
+.theory-create-tab.is-active {
+    background-color: #FFF;
+    color: var(--text-main);
+}
+
+.theory-create-new,
+.theory-create-existing {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+#theoryCreateModal:not(.is-existing) .theory-create-existing,
+#theoryCreateModal.is-existing .theory-create-new {
+    display: none;
+}
+
+.theory-existing-field {
+    position: relative;
+}
+
+#theoryCreateModal .theory-existing-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: auto;
+    min-height: 40px;
+}
+
+.theory-existing-toggle img {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    transform: rotate(180deg);
+}
+
+#theoryCreateModal .theory-existing-summary {
+    min-width: 0;
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    color: var(--text-main);
+}
+
+#theoryCreateModal .theory-existing-summary.is-empty {
+    color: #9994A7;
+}
+
+.theory-existing-menu {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+.theory-existing-menu:disabled {
+    cursor: default;
+}
+
+.theory-existing-preview {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-height: 120px;
+    max-height: min(360px, 45vh);
+    padding: 16px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    border-radius: 6px;
+    background-color: #EDEDF2;
+}
+
+.theory-existing-preview .theory-block {
+    flex-shrink: 0;
+}
+
+.theory-existing-preview:empty::before {
+    content: attr(data-placeholder);
+    margin: auto;
+    font-size: 0.875rem;
+    text-align: center;
+    color: #71717A;
+}
+
 .dark-body #theoryCreateModal {
     border: 1px solid #E9E8ED22;
     background-color: #0D133F;
@@ -302,6 +413,39 @@
 
 .dark-body #theoryCreateModal .upload-csv-confirm:hover:not(:disabled) {
     background-color: #FFF;
+}
+
+.dark-body .theory-create-tabs,
+.dark-body .theory-existing-preview {
+    background-color: #252A52;
+}
+
+.dark-body .theory-create-tab {
+    color: #B3B3C4;
+}
+
+.dark-body .theory-create-tab.is-active {
+    background-color: #0D133F;
+    color: #E9E8ED;
+}
+
+.dark-body #theoryCreateModal .theory-existing-toggle img {
+    filter: brightness(0) invert(92%);
+}
+
+.dark-body #theoryCreateModal .theory-existing-summary,
+.dark-body .theory-existing-preview .theory-title,
+.dark-body .theory-existing-preview .theory-text {
+    color: #E9E8ED;
+}
+
+.dark-body #theoryCreateModal .theory-existing-summary.is-empty,
+.dark-body .theory-existing-preview:empty::before {
+    color: #B3B3C4;
+}
+
+.dark-body .theory-existing-preview .theory-image {
+    filter: none;
 }
 
 @media (max-width: 750px) {
