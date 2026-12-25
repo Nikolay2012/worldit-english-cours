@@ -84,6 +84,7 @@ class TheorySaveEndpoint(View):
             
             blocks.append({
                 "id": theory_id,
+                "attached_id": data.get("attached_id") if theory_id is None else None,
                 "title": data["title"],
                 "text": data["text"],
                 "order": data["order"],

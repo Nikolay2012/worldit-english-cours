@@ -194,15 +194,6 @@ saveTheoryButton.addEventListener("click", () => {
         return;
     }
 
-    // temp
-    if (getAttachedTheoryIds().length) { // ДОБАВЛЕНО (временно, до этапа 2)
-        for (const [key, value] of new FormData(theoryEditForm).entries()) {
-            console.log(key, value);
-        }
-
-        return;
-    }
-
     saveTheoryButton.disabled = true;
     sessionStorage.setItem("openTheoryPanel", "1");
     theoryEditForm.submit();

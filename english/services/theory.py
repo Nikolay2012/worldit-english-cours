@@ -1,4 +1,6 @@
+"""
 
+"""
 
 import re
 
@@ -14,6 +16,9 @@ class TheoryService:
     ACCENT_PATTERN = re.compile(r"\{([^{}]+)\}")
     PARAGRAPH_PATTERN = re.compile(r"\n\s*\n")
     THEORY_TASK_TYPES = ["sentences"]
+    # Пока что показываем 50 блоков теории в принципе
+    # В будущем, возможно, будет добавлена пагинация с поиском
+    EXISTING_BLOCKS_LIMIT = 50
     
     def __init__(self, task: EnglishTask):
         self.task = task
@@ -64,6 +69,45 @@ class TheoryService:
         
         return blocks
     
+    def get_course_theories(self) -> QuerySet:
+        
+        if self.task.lesson_id is None:
+            return Theory.objects.none()
+        
+        return Theory.objects.filter(
+            theory_links__task__lesson__module__course_id=self.task.lesson.module.course_id
+        ).distinct()
+    
+    def get_existing_blocks(self) -> list[dict]:
+        
+        theories = self.get_course_theories().exclude(
+            theory_links__task=self.task
+        ).prefetch_related(
+            Prefetch("images", queryset=TheoryImage.objects.order_by("order")),
+            "theory_links"
+        ).order_by("-pk")[:self.EXISTING_BLOCKS_LIMIT]
+        
+        return [
+            self._get_existing_block(theory=theory) for theory in theories
+        ]
+    
+    def _get_existing_block(self, theory: Theory) -> dict: 
+        
+        return {
+            "id": theory.pk,
+            "title": theory.title,
+            "text": theory.text,
+            "images": [
+                {
+                    "id": image.pk,
+                    "name": image.file_name,
+                    "url": image.image.url
+                } for image in theory.images.all()
+            ],
+            "task_ids": [link.task_id for link in theory.theory_links.all()],
+            "items": self._get_theory_blocks(theory=theory)
+        }
+    
     # будет использован в форме theory edit для отбора заданий текущего урока
     # и во вьюшке (при формировании её контекста)
     def get_lesson_tasks(self) -> QuerySet:
@@ -72,7 +116,6 @@ class TheoryService:
             return EnglishTask.objects.filter(
                 pk=self.task.pk
             )
-        
         
         return EnglishTask.objects.filter(
             lesson_id=self.task.lesson_id,

@@ -51,6 +51,13 @@ class TheoryBlockForm(forms.ModelForm):
         }),
     )
     
+    attached_id = forms.IntegerField(
+        required=False,
+        widget=forms.HiddenInput(attrs={
+            "class": "theory-edit-attached-id",
+        }),
+    )
+    
     tasks = TheoryTasksField(
         queryset=None,
         required=False,

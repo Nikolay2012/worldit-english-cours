@@ -105,4 +105,5 @@
     </div>
 </div>
 
-{% include 'english/components/task/theory_existing_test_data.html' %}
+{# Преобразовываем данные из Python в JSON. Далее, в theory_existing_blocks.js они будут прочитаны через JSON.parse() #}
+{{ theory_existing_blocks|json_script:"theoryExistingBlocksData" }}

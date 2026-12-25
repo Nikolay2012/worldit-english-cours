@@ -10,7 +10,7 @@ from english.models.english_task import EnglishTask
 from english.models.task_theory import TaskTheory
 from english.models.theory import Theory
 from english.models.theory_image import TheoryImage
-from english.services.exceptions import NotFoundError
+from english.services.exceptions import NotFoundError, ValidationError
 from english.services.theory import TheoryService
 
 
@@ -41,35 +41,52 @@ class TheoryEditService:
         new_blocks = [
             (order, block)
             for order, block in enumerate(ordered_blocks)
-            if block["id"] is None
+            if block["id"] is None and block["attached_id"] is None
         ]
+        
+        attached_blocks = [
+            (order, block)
+            for order, block in enumerate(ordered_blocks)
+            if block["attached_id"] is not None
+        ]
+        
+        theory_ids = [
+            block["id"] for _, block in existing_blocks
+        ]
+        theory_ids += [block["attached_id"] for _, block in attached_blocks]
+        
+        if len(theory_ids) != len(set(theory_ids)):
+            raise ValidationError("Один і той самий блок теорії додано двічі")
         
         lesson_task_ids = self._get_lesson_task_ids()
         
         with transaction.atomic():
             self._lock_tasks(task_ids=lesson_task_ids)
+            self._lock_theories(theory_ids=theory_ids + deleted_ids)
             
             # Получаем картинки TheoryImage, чтобы не оставлять их в медиа сервера
             file_names = self._unlink_blocks(
-                theory_ids=deleted_ids
-            )
+                theory_ids=deleted_ids)
             
             self._shift_orders(
                 blocks_count=len(ordered_blocks))
             
+            existing_blocks += self._attach_blocks(
+                blocks=attached_blocks)
+            
             file_names += self._update_blocks(
                 blocks=existing_blocks)
             
-            theory_ids = {
+            theory_ids_by_order = {
                 order: block["id"] for order, block in existing_blocks
             }
             
             for order, block in new_blocks:
-                theory_ids[order] = self._create_block(block=block, order=order).pk
+                theory_ids_by_order[order] = self._create_block(block=block, order=order).pk
             
             self._sync_task_links(
                 blocks=[
-                    (theory_ids[order], block["task_ids"])
+                    (theory_ids_by_order[order], block["task_ids"])
                     for order, block in enumerate(ordered_blocks)
                 ],
                 lesson_task_ids=lesson_task_ids
@@ -86,7 +103,6 @@ class TheoryEditService:
             text=block["text"]
         )
         
-        # так как промежуточная модель своя, то и запись делае вручную
         TaskTheory.objects.create(
             task=self.task,
             theory=theory,
@@ -99,6 +115,46 @@ class TheoryEditService:
         )
         
         return theory
+    
+    def _attach_blocks(
+            self,
+            blocks: list[tuple[int, dict]]
+        ) -> list[tuple[int, dict]]:
+        
+        if not blocks:
+            return []
+        
+        attached_ids = {block["attached_id"] for _, block in blocks}
+        
+        available_ids = set(
+            TheoryService(task=self.task).get_course_theories().filter(
+                pk__in=attached_ids
+            ).values_list("pk", flat=True)
+        )
+        
+        if attached_ids - available_ids:
+            raise NotFoundError("Блок теорії не знайдено")
+        
+        linked_ids = set(
+            TaskTheory.objects.filter(
+                task=self.task,
+                theory_id__in=attached_ids
+            ).values_list("theory_id", flat=True)
+        )
+        
+        TaskTheory.objects.bulk_create([
+            TaskTheory(
+                task=self.task,
+                theory_id=block["attached_id"],
+                order=order
+            ) for order, block in blocks
+            if block["attached_id"] not in linked_ids
+        ])
+        
+        return [
+            (order, {**block, "id": block["attached_id"]})
+            for order, block in blocks
+        ]
     
     def _update_blocks(
             self, 
@@ -209,9 +265,7 @@ class TheoryEditService:
             
             TaskTheory.objects.filter(query).delete()
         
-        added = [
-            link for link in desired if link not in existing
-        ]
+        added = [link for link in desired if link not in existing]
         
         if not added:
             return
@@ -250,18 +304,23 @@ class TheoryEditService:
     
     def _get_lesson_task_ids(self) -> set[int]:
         
-        lesson_tasks = TheoryService(
-            task=self.task).get_lesson_tasks()
+        lesson_tasks = TheoryService(task=self.task).get_lesson_tasks()
         
-        return set(
-            lesson_tasks.values_list("pk", flat=True)
-        ) | {self.task.pk}
+        return set(lesson_tasks.values_list("pk", flat=True)) | {self.task.pk}
     
     def _lock_tasks(self, task_ids: set[int]):
         
         list(
             EnglishTask.objects.select_for_update().filter(
                 pk__in=task_ids
+            ).order_by("pk").values_list("pk", flat=True)
+        )
+    
+    def _lock_theories(self, theory_ids: list[int]):
+        
+        list(
+            Theory.objects.select_for_update().filter(
+                pk__in=theory_ids
             ).order_by("pk").values_list("pk", flat=True)
         )
     

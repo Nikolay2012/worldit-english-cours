@@ -28,14 +28,18 @@ class SentencesTaskContentMixin(TaskContentBase):
     
     def _get_sentences_context(self, has_steps: bool):
         
+        is_staff = self._is_staff()
+        theory_service = TheoryService(task=self.object)
+        
         return {
-            "can_edit_theory": self._is_staff(),
-            "theory_form": TheoryCreateForm() if self._is_staff() else None,
-            "theory_formset": get_theory_formset(task=self.object) if self._is_staff() else None,
-            "theory_lesson_tasks": TheoryService(task=self.object).get_lesson_tasks() if self._is_staff() else None, 
+            "can_edit_theory": is_staff,
+            "theory_existing_blocks": theory_service.get_existing_blocks() if is_staff else None,
+            "theory_form": TheoryCreateForm() if is_staff else None,
+            "theory_formset": get_theory_formset(task=self.object) if is_staff else None,
+            "theory_lesson_tasks": theory_service.get_lesson_tasks() if is_staff else None, 
             "can_open_answers_list": has_steps,
-            "can_edit_sentences": self._is_staff(),
-            "theory_blocks": TheoryService(task=self.object).get_blocks(),
+            "can_edit_sentences": is_staff,
+            "theory_blocks": theory_service.get_blocks(),
             "import_title": "Завантажте список речень",
             "import_text": [
                 "Увага!",
