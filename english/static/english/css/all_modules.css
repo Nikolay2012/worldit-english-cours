@@ -154,10 +154,6 @@ main {
     gap: 8px;
 }
 
-.dark-body .module-container img {
-    filter: invert(100%) sepia(21%) saturate(222%) hue-rotate(211deg) brightness(105%) contrast(101%);
-}
-
 .pagination-container {
     display: flex;
     align-items: center;
@@ -211,16 +207,93 @@ main {
     display: none;
 }
 
+.dark-body main {
+    background-color: #252A52;
+}
+
+.dark-body #headerPart #back,
+.dark-body #headerPart #notification,
+.dark-body #headerPart #changeTheme {
+    border-color: transparent;
+    background-color: #0D133F;
+}
+
+.dark-body #headerPart #page-path a {
+    color: #B3B3C4;
+}
+
+.dark-body #headerPart #page-path a.dissable {
+    color: #64738B;
+}
+
+.dark-body .page-title,
+.dark-body .card .card-header {
+    color: #E9E8ED;
+}
+
+.dark-body .card-container > .card {
+    border-color: transparent;
+    background-color: #0D133F;
+}
+
+.dark-body .module-container p {
+    color: #E9E8ED;
+}
+
+.dark-body .module-container .pill-container p {
+    color: #F98232;
+}
+
+.dark-body .module-container img {
+    filter: brightness(0) invert(92%);
+}
+
+.dark-body .module-container .nav-buttons-container .button {
+    border-color: transparent;
+    background-color: #252A52;
+}
+
+.dark-body .module-container:hover {
+    background-color: #252A52;
+}
+
+.dark-body .module-container:hover .nav-buttons-container .button {
+    background-color: #0D133F;
+}
+
+.dark-body .module-container:hover .nav-buttons-container .button:hover {
+    background-color: #1a2148;
+}
+
+.dark-body .module-container.blocked {
+    filter: none;
+    opacity: 1;
+}
+
+.dark-body .module-container.blocked:hover {
+    background-color: transparent;
+}
+
+.dark-body .module-container.blocked p,
+.dark-body .module-container.blocked .pill-container p {
+    color: #B3B3C4;
+}
+
+.dark-body .pagination-info {
+    color: #E9E8ED;
+}
+
 .dark-body .pagination-button {
-    border-color: white;
+    background-color: #252A52;
+    border: none;
 }
 
 .dark-body .pagination-button:hover {
-    background-color: rgba(255, 255, 255, 0.06);
+    background-color: #1a2148;
 }
 
 .dark-body .pagination-button img {
-    filter: invert(100%) sepia(21%) saturate(222%) hue-rotate(211deg) brightness(105%) contrast(101%);
+    filter: brightness(0) invert(92%);
 }
 
 @media (max-width: 750px) {

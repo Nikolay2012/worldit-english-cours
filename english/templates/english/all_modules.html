@@ -31,7 +31,7 @@ World IT
                                 <img 
                                 src="{% static 'english/img/info_icons/lock-open-1.svg' %}"
                                 alt="lock">
-                                <p class="module-title" title="Модуль №{{ module.id }} {{ module.name }}">
+                                <p class="module-title" title="Модуль №{{ module.order_number|add:1 }} {{ module.name }}">
                                     <span class="module-number">Модуль №{{ module.order_number|add:1 }}.</span> 
                                     <span class="module-name">{{ module.name }}</span>
                                 </p>
